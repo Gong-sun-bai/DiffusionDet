@@ -19,7 +19,7 @@ DATA = ROOT / 'LPI_COCO'
 NAMES = ['LFM', 'NLFM', 'BPSK', 'BFSK', 'Frank']
 SEED = 40244023
 PYTHONS = {k: Path('/home/troy/anaconda3/envs') / k / 'bin/python' for k in ('Difdet', 'yolo')}
-CONFIGS = {**{f'lpi-{i:03d}': ROOT / f'configs/experiments/lpi/lpi-{i:03d}.yaml' for i in (1, 2)},
+CONFIGS = {**{f'lpi-{i:03d}': ROOT / f'configs/experiments/lpi/lpi-{i:03d}.yaml' for i in (0, 1, 2)},
            **{f'yolo-lpi-{i:03d}': ROOT / f'configs/yolo/lpi/yolo-lpi-{i:03d}.yaml' for i in (1, 2, 3)}}
 PROTOCOL = {'version': 1, 'imgsz': 640, 'batch': 1, 'max_det': 100, 'conf': 0.0,
             'seed': SEED, 'matching_iou': 0.5, 'score_comparison': '>=',

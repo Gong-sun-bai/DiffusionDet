@@ -5,8 +5,46 @@ from pathlib import Path
 import sys
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
 import train_net
-from tools.lpi_common import read_json, write_json
-from detectron2.engine import default_argument_parser, launch
+from tools.lpi_common import sha256, write_json
+from detectron2.engine import default_argument_parser
+from detectron2.utils.file_io import PathManager
+
+
+def initialization_record(cfg, model):
+    """Describe effective initialization only after the native weight loader succeeds."""
+    h = hashlib.sha256()
+    for name, tensor in sorted(model.backbone.state_dict().items()):
+        value = tensor.detach().cpu().contiguous()
+        h.update(name.encode())
+        h.update(str(value.dtype).encode())
+        h.update(str(tuple(value.shape)).encode())
+        h.update(value.numpy().tobytes())
+    timm = cfg.MODEL.BACKBONE.NAME == 'build_timm_fpn_backbone'
+    record = {
+        'backbone': cfg.MODEL.TIMM.NAME if timm else f'resnet{cfg.MODEL.RESNETS.DEPTH}',
+        'backbone_builder': cfg.MODEL.BACKBONE.NAME,
+        'pretrained': bool(cfg.MODEL.WEIGHTS) or (timm and cfg.MODEL.TIMM.PRETRAINED),
+        'initial_weights': cfg.MODEL.WEIGHTS,
+        'effective_backbone_state_sha256': h.hexdigest(),
+        'parameter_count': sum(p.numel() for p in model.parameters()),
+        'capture_phase': 'after_initial_weights_loaded_before_training',
+        'note': '首次训练预训练加载成功后、首个优化步骤前的有效 backbone（含 FPN）指纹；恢复不改写。',
+    }
+    if cfg.MODEL.WEIGHTS:
+        local = PathManager.get_local_path(cfg.MODEL.WEIGHTS)
+        record.update(initial_weights_local_path=str(local), initial_weights_sha256=sha256(local))
+    return record
+
+
+class InitializationProvenanceMixin:
+    def resume_or_load(self, resume=True):
+        result = super().resume_or_load(resume=resume)
+        path = Path(self.cfg.OUTPUT_DIR) / 'lpi_initialization.json'
+        # A resumed checkpoint can never stand in for the original initialization,
+        # including older runs whose initialization record is absent.
+        if not resume and not path.exists():
+            write_json(path, initialization_record(self.cfg, self.model))
+        return result
 
 
 def main():
@@ -15,21 +53,8 @@ def main():
     known,rest=pre.parse_known_args()
     original_setup=train_net.setup
     native_trainer=train_net.Trainer
-    class ProvenanceTrainer(native_trainer):
-        @classmethod
-        def build_model(cls,cfg):
-            model=super().build_model(cfg)
-            path=Path(cfg.OUTPUT_DIR)/'lpi_initialization.json'
-            if not path.exists():
-                h=hashlib.sha256()
-                for name,tensor in sorted(model.backbone.state_dict().items()):
-                    value=tensor.detach().cpu().contiguous()
-                    h.update(name.encode());h.update(str(value.dtype).encode());h.update(str(tuple(value.shape)).encode());h.update(value.numpy().tobytes())
-                write_json(path,{'backbone':cfg.MODEL.TIMM.NAME,'pretrained':cfg.MODEL.TIMM.PRETRAINED,
-                                  'effective_backbone_state_sha256':h.hexdigest(),
-                                  'parameter_count':sum(p.numel() for p in model.parameters()),
-                                  'note':'模型构建后、恢复完整训练检查点前的有效 backbone 初始化指纹。'})
-            return model
+    class ProvenanceTrainer(InitializationProvenanceMixin, native_trainer):
+        pass
     train_net.Trainer=ProvenanceTrainer
     def setup(args):
         cfg,context,existing=original_setup(args)

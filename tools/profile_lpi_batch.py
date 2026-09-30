@@ -121,7 +121,13 @@ def main():
             cfg=get_cfg();add_diffusiondet_config(cfg);add_mobilenetv4_config(cfg);add_model_ema_configs(cfg)
             cfg.merge_from_file(str(config));cfg.SOLVER.IMS_PER_BATCH=a.batch
             cfg.SOLVER.BASE_LR=.000035*a.batch/25
-            model=build_model(cfg).train();optimizer=Trainer.build_optimizer(cfg,model)
+            model=build_model(cfg).train()
+            if cfg.MODEL.WEIGHTS:
+                from detectron2.checkpoint import DetectionCheckpointer
+                DetectionCheckpointer(model).load(cfg.MODEL.WEIGHTS)
+            result['parameter_count']=sum(p.numel() for p in model.parameters())
+            result['initial_weights']=cfg.MODEL.WEIGHTS
+            optimizer=Trainer.build_optimizer(cfg,model)
             result['optimizer']=type(optimizer).__name__;result['accumulate']=1
             mapper=DiffusionDetDatasetMapper(cfg,is_train=True)
             def cpu_batch(ids):

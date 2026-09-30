@@ -238,3 +238,13 @@ git diff --check
 - 4,950 测试噪声窗零虚警的上限约 6.05e-4，不能认证 1e-6；纯噪声没有 SNR。详见实验日志第 5.8 节。
 - 本轮 LPI 冒烟使用独立 `lpi-test-*` / `yolo-lpi-test-*`，已完成目录不得覆盖。实际占用和下个测试编号以实验日志第 6.10 节与运行目录为准。
 - 新测试包含 `tests/test_lpi_metrics.py`、`tests/test_lpi_integration.py`；涉及 Torch/COCO 的完整测试使用 `Difdet` Python，系统 `python3` 无 Torch。
+
+## LPI 原始 R50 基线（2026-09-30）
+
+- 当前训练状态：原五模型均已训练完成（用户提供）；YOLO26 统一评价状态未核验，历史日期记录不代表当前训练状态。
+- 新增 `configs/experiments/lpi/lpi-000.yaml`：原始 R50、FPN/HIDDEN256、六级独立头、500 proposals、ImageNet 初始化、无蒸馏；110,557,686 参数（含冻结参数、不含 buffers）。
+- `lpi-000` 为 planned，已完成冒烟但未启动正式训练；Batch12、LR1.68e-5、660000 iter、warmup2083、milestones462000/594000，每16500 iter验证/保存，LPI其余协议沿用。
+- 一键入口：`bash tools/train_lpi.sh lpi-000`；预检加 `--check-only`，未完成恢复加 `--resume`；正式训练完成后 `bash tools/evaluate_lpi.sh lpi-000`。
+- 初始化记录在首次预训练加载成功后写入；恢复不改写、不补造初始指纹。R50 不能按 timm 默认名称记录，也不能跳过 ImageNet 权重加载。
+- 容量证据为 `lpi-test-008`，Batch16 OOM、Batch12长测通过；原生全链路证据为 `lpi-test-009`。两目录不得覆盖，下一未占用测试编号为 `lpi-test-010`；后续正式编号仍从 `lpi-003` 开始。
+- 106 项测试、全量预检和冒烟通过；详细参数、限制、命令和证据见 [实验日志](docs/实验日志.md) 第 5.8、6.14 节。正式 AP 尚无结果，勿将冒烟指标纳入排名。

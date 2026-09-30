@@ -21,7 +21,7 @@ class LpiIntegrationTests(unittest.TestCase):
         from diffusiondet.datasets import DATASETS
         for split in ['train','val','test']:
             self.assertEqual(DATASETS['lpi_'+split],(f'LPI_COCO/annotations/instances_{split}.json','LPI_COCO'))
-        for i in ['lpi-001','lpi-002','yolo-lpi-001','yolo-lpi-002','yolo-lpi-003']:
+        for i in ['lpi-000','lpi-001','lpi-002','yolo-lpi-001','yolo-lpi-002','yolo-lpi-003']:
             _,cfg,run,w=experiment(i)
             self.assertIn('/lpi/',str(run))
             self.assertTrue(w.name in ['best.pt','model_best.pth'])

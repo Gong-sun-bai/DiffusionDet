@@ -1,6 +1,6 @@
 """One explicitly selected LPI model: tiny train, empty/mixed backward, export and metrics smoke.
 
-Never trains the five formal experiment IDs. Example:
+Never trains the formal experiment IDs. Example:
   PYTHONNOUSERSITE=1 /home/troy/anaconda3/envs/Difdet/bin/python tools/smoke_lpi.py lpi-001 --test-id lpi-test-001
 """
 from __future__ import annotations

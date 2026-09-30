@@ -1,0 +1,61 @@
+# 原始 R50 DiffusionDet 的 LPI 基线；Batch 在首次正式启动前经容量测试冻结。
+_BASE_: ../../diffdet.coco.res50.yaml
+EXPERIMENT:
+  ID: lpi-000
+  NAME: r50-fpn256-h256-independent-img640-bs12-ep200-seed40244023
+  DATASET: lpi
+  DESCRIPTION: 原始 ResNet-50、FPN/HIDDEN=256、六级独立动态头、500 proposals 的 LPI 基线；ImageNet backbone 预训练，五类、640、无增强、保留纯噪声、FP32、200 epoch；不加载 SAR 检测权重。
+  OUTPUT_ROOT: ./runs
+MODEL:
+  WEIGHTS: detectron2://ImageNetPretrained/torchvision/R-50.pkl
+  BACKBONE:
+    NAME: build_resnet_fpn_backbone
+    FREEZE_AT: 2
+  RESNETS:
+    DEPTH: 50
+    STRIDE_IN_1X1: false
+    RES2_OUT_CHANNELS: 256
+  FPN:
+    OUT_CHANNELS: 256
+  DiffusionDet:
+    NUM_CLASSES: 5
+    NUM_PROPOSALS: 500
+    HIDDEN_DIM: 256
+    NUM_HEADS: 6
+    HEAD_SHARING: none
+    INFERENCE_HEAD_STAGE: -1
+    SAMPLE_STEP: 1
+    DISTILLATION:
+      ENABLED: false
+DATASETS:
+  TRAIN: ("lpi_train",)
+  TEST: ("lpi_val",)
+DATALOADER:
+  NUM_WORKERS: 4
+  FILTER_EMPTY_ANNOTATIONS: false
+INPUT:
+  MIN_SIZE_TRAIN: (640,)
+  MAX_SIZE_TRAIN: 640
+  MIN_SIZE_TEST: 640
+  MAX_SIZE_TEST: 640
+  RANDOM_FLIP: none
+  CROP:
+    ENABLED: false
+SOLVER:
+  IMS_PER_BATCH: 12
+  BASE_LR: 1.68e-05
+  MAX_ITER: 660000
+  STEPS: (462000, 594000)
+  WARMUP_ITERS: 2083
+  OPTIMIZER: ADAMW
+  CHECKPOINT_PERIOD: 16500
+  CHECKPOINT_RETENTION: latest
+  AMP:
+    ENABLED: false
+TEST:
+  EVAL_PERIOD: 16500
+  BEST_CHECKPOINT:
+    ENABLED: true
+    METRIC: bbox/AP
+    MODE: max
+SEED: 40244023

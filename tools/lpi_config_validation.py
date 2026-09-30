@@ -1,4 +1,4 @@
-"""Static invariants for the five LPI configurations; usable without ML libraries."""
+"""Static invariants for the LPI configurations; usable without ML libraries."""
 from pathlib import Path
 
 NAMES = ['LFM','NLFM','BPSK','BFSK','Frank']
@@ -12,19 +12,25 @@ def validate_lpi_configs(root):
         for key,value in expected.items():
             actual=normalized_value(nested_value(cfg,key))
             if actual!=value:raise ValueError(f'LPI {key}: expected={value!r}, actual={actual!r}')
-    for i,model,indices in [(1,'repvit_m0_9.dist_450e_in1k',(0,1,2,3)),(2,'mobilenetv4_conv_small.e3600_r256_in1k',(1,2,3,4))]:
+    for i,model,indices in [(0,None,None),(1,'repvit_m0_9.dist_450e_in1k',(0,1,2,3)),(2,'mobilenetv4_conv_small.e3600_r256_in1k',(1,2,3,4))]:
         cfg=resolved_config(root/f'configs/experiments/lpi/lpi-{i:03d}.yaml')
-        batch = {1:16,2:24}[i]
+        batch = {0:12,1:16,2:24}[i]
         max_iter = 39600*200//batch
         period = 39600*5//batch
-        check(cfg,{'EXPERIMENT.ID':f'lpi-{i:03d}','EXPERIMENT.DATASET':'lpi',
-                   'MODEL.WEIGHTS':'','MODEL.TIMM.NAME':model,'MODEL.TIMM.PRETRAINED':True,'MODEL.TIMM.OUT_INDICES':indices,
-                   'MODEL.FPN.OUT_CHANNELS':128,'MODEL.DiffusionDet.NUM_CLASSES':5,'MODEL.DiffusionDet.HIDDEN_DIM':128,
-                   'MODEL.DiffusionDet.NUM_PROPOSALS':500,'MODEL.DiffusionDet.NUM_HEADS':6,'MODEL.DiffusionDet.HEAD_SHARING':'full','MODEL.DiffusionDet.SAMPLE_STEP':1,
+        structure = {'MODEL.WEIGHTS':'','MODEL.TIMM.NAME':model,'MODEL.TIMM.PRETRAINED':True,'MODEL.TIMM.OUT_INDICES':indices,
+                     'MODEL.FPN.OUT_CHANNELS':128,'MODEL.DiffusionDet.HIDDEN_DIM':128,'MODEL.DiffusionDet.HEAD_SHARING':'full'} if i else {
+                     'MODEL.WEIGHTS':'detectron2://ImageNetPretrained/torchvision/R-50.pkl',
+                     'MODEL.BACKBONE.NAME':'build_resnet_fpn_backbone','MODEL.BACKBONE.FREEZE_AT':2,
+                     'MODEL.RESNETS.DEPTH':50,'MODEL.RESNETS.STRIDE_IN_1X1':False,'MODEL.RESNETS.RES2_OUT_CHANNELS':256,
+                     'MODEL.FPN.OUT_CHANNELS':256,'MODEL.DiffusionDet.HIDDEN_DIM':256,'MODEL.DiffusionDet.HEAD_SHARING':'none',
+                     'MODEL.DiffusionDet.INFERENCE_HEAD_STAGE':-1,'MODEL.DiffusionDet.DISTILLATION.ENABLED':False,'SOLVER.OPTIMIZER':'ADAMW'}
+        check(cfg,{'EXPERIMENT.ID':f'lpi-{i:03d}','EXPERIMENT.DATASET':'lpi',**structure,
+                   'MODEL.DiffusionDet.NUM_CLASSES':5,
+                   'MODEL.DiffusionDet.NUM_PROPOSALS':500,'MODEL.DiffusionDet.NUM_HEADS':6,'MODEL.DiffusionDet.SAMPLE_STEP':1,
                    'DATASETS.TRAIN':('lpi_train',),'DATASETS.TEST':('lpi_val',),'DATALOADER.FILTER_EMPTY_ANNOTATIONS':False,
                    'INPUT.MIN_SIZE_TRAIN':(640,),'INPUT.MAX_SIZE_TRAIN':640,'INPUT.MIN_SIZE_TEST':640,'INPUT.MAX_SIZE_TEST':640,
                    'INPUT.RANDOM_FLIP':'none','INPUT.CROP.ENABLED':False,'SEED':40244023,
-                   'SOLVER.IMS_PER_BATCH':batch,'SOLVER.MAX_ITER':max_iter,'SOLVER.BASE_LR':{16:.0000224,24:.0000336}[batch],
+                   'SOLVER.IMS_PER_BATCH':batch,'SOLVER.MAX_ITER':max_iter,'SOLVER.BASE_LR':round(.000035*batch/25,12),
                    'SOLVER.STEPS':(max_iter*7//10,max_iter*9//10),'SOLVER.WARMUP_ITERS':round(25000/batch),'SOLVER.AMP.ENABLED':False,
                    'SOLVER.CHECKPOINT_PERIOD':period,'SOLVER.CHECKPOINT_RETENTION':'latest',
                    'TEST.EVAL_PERIOD':period,'TEST.BEST_CHECKPOINT.ENABLED':True,'TEST.BEST_CHECKPOINT.METRIC':'bbox/AP'})
