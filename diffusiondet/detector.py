@@ -91,10 +91,15 @@ class DiffusionDet(nn.Module):
                 f"[1, {self.num_heads}], got {inference_head_stage}"
             )
 
+        # 原生流程：图像仅在 backbone/FPN 提取条件特征，扩散不发生在图像像素上。
+        # 本地结构替换由 BACKBONE_REGISTRY 和配置选择，禁止按实验 ID 写分支。
         # Build Backbone.
         self.backbone = build_backbone(cfg)
         self.size_divisibility = self.backbone.size_divisibility
 
+        # 原生框扩散：x_t 的形状是 [B, N, 4]，坐标为归一化 cx/cy/w/h。
+        # 训练使用 1000 个时间步；SAMPLE_STEP 控制推理的 DDIM 步数，
+        # 与 NUM_HEADS=6 次级联框细化是两个独立概念。
         # build diffusion
         timesteps = 1000
         sampling_timesteps = cfg.MODEL.DiffusionDet.SAMPLE_STEP
@@ -114,6 +119,8 @@ class DiffusionDet(nn.Module):
         self.scale = cfg.MODEL.DiffusionDet.SNR_SCALE
         self.box_renewal = bool(cfg.MODEL.DiffusionDet.BOX_RENEWAL)
         self.renewal_threshold = float(cfg.MODEL.DiffusionDet.RENEWAL_THRESHOLD)
+        # 本地采样开关：legacy_nonfinal 保持历史上游行为（多步集成不含最终步），
+        # all_steps 包含最终步，final_only 仅取最终步；默认不能静默改变。
         self.ensemble_mode = str(cfg.MODEL.DiffusionDet.ENSEMBLE_MODE)
         if self.ensemble_mode not in {
             "legacy_nonfinal",
@@ -178,6 +185,8 @@ class DiffusionDet(nn.Module):
         self.distillation_cls_weight = float(distillation.CLS_WEIGHT)
         self.distillation_l1_weight = float(distillation.L1_WEIGHT)
         self.distillation_giou_weight = float(distillation.GIOU_WEIGHT)
+        # 本地蒸馏：直接存入 __dict__，避免把教师注册为学生的子模块。
+        # 教师冻结且仅训练时加载，学生部署 state_dict 不携带教师权重。
         self.__dict__["_distillation_teacher"] = None
         self.__dict__["_distillation_teacher_cfg"] = (
             self._teacher_cfg(cfg) if self.distillation_enabled else None
@@ -289,6 +298,8 @@ class DiffusionDet(nn.Module):
         )
 
     def model_predictions(self, backbone_feats, images_whwh, x, t, x_self_cond=None, clip_x_start=False):
+        # 扩散空间 [-scale, scale] → [0, 1] cxcywh → 像素 xyxy → RoIAlign。
+        # head 返回各 stage 输出；随后预测框再映回扩散空间用于下一次采样。
         x_boxes = torch.clamp(x, min=-1 * self.scale, max=self.scale)
         x_boxes = ((x_boxes / self.scale) + 1) / 2
         x_boxes = box_cxcywh_to_xyxy(x_boxes)
@@ -319,6 +330,8 @@ class DiffusionDet(nn.Module):
         times = list(reversed(times.int().tolist()))
         time_pairs = list(zip(times[:-1], times[1:]))  # [(T-1, T-2), (T-2, T-3), ..., (1, 0), (0, -1)]
 
+        # img 是历史变量名，实际代表随机框状态而非图像。保留随机调用次序，
+        # 使相同 seed、checkpoint 和采样设置仍可得到逐字节相同的预测。
         img = torch.randn(shape, device=self.device)
 
         ensemble_score = [[] for _ in range(batch)]
@@ -369,6 +382,8 @@ class DiffusionDet(nn.Module):
             sigma = eta * ((1 - alpha / alpha_next) * (1 - alpha_next) / (1 - alpha)).sqrt()
             c = (1 - alpha_next - sigma ** 2).sqrt()
 
+            # 本地 batch-safe renewal：每张图独立筛掉低置信 query 并补足 N 个。
+            # 更新保留框与生成补充框的随机数调用顺序属于复现协议的一部分。
             if self.box_renewal:
                 next_images = []
                 scores = torch.sigmoid(outputs_class[-1]).amax(dim=-1)
@@ -436,6 +451,7 @@ class DiffusionDet(nn.Module):
             box_cls = output["pred_logits"]
             box_pred = output["pred_boxes"]
             results = self.inference(box_cls, box_pred, images.image_sizes)
+        # 原生后处理：把网络输入尺度的框映射回各图片请求的输出高宽。
         if do_postprocess:
             processed_results = []
             for results_per_image, input_per_image, image_size in zip(results, batched_inputs, images.image_sizes):
@@ -475,6 +491,7 @@ class DiffusionDet(nn.Module):
         if isinstance(images, (list, torch.Tensor)):
             images = nested_tensor_from_tensor_list(images)
 
+        # 图像分支：按配置顺序取 p2～p5；p6 是 FPN 输出，但默认不送入动态头。
         # Feature Extraction.
         src = self.backbone(images.tensor)
         features = list()
@@ -487,47 +504,52 @@ class DiffusionDet(nn.Module):
             results = self.ddim_sample(batched_inputs, features, images_whwh, images)
             return results
 
-        if self.training:
-            gt_instances = [x["instances"].to(self.device) for x in batched_inputs]
-            targets, x_boxes, noises, t = self.prepare_targets(gt_instances)
-            t = t.squeeze(-1)
-            x_boxes = x_boxes * images_whwh[:, None, :]
+        # 推理分支已返回，下面直接阅读训练流程，避免重复 self.training 条件。
+        # GT 框补齐/采样为 N 个 query，再在随机时间步加噪；纯噪声图也保留。
+        gt_instances = [x["instances"].to(self.device) for x in batched_inputs]
+        targets, x_boxes, noises, t = self.prepare_targets(gt_instances)
+        t = t.squeeze(-1)
+        x_boxes = x_boxes * images_whwh[:, None, :]
 
-            outputs_class, outputs_coord = self.head(features, x_boxes, t, None)
-            output = {'pred_logits': outputs_class[-1], 'pred_boxes': outputs_coord[-1]}
+        outputs_class, outputs_coord = self.head(features, x_boxes, t, None)
+        output = {'pred_logits': outputs_class[-1], 'pred_boxes': outputs_coord[-1]}
 
-            if self.deep_supervision:
-                output['aux_outputs'] = [{'pred_logits': a, 'pred_boxes': b}
-                                         for a, b in zip(outputs_class[:-1], outputs_coord[:-1])]
+        # 原生深监督：最终 stage 与中间 stage 都参与匹配、分类和框回归损失。
+        if self.deep_supervision:
+            output['aux_outputs'] = [{'pred_logits': a, 'pred_boxes': b}
+                                     for a, b in zip(outputs_class[:-1], outputs_coord[:-1])]
 
-            loss_dict = self.criterion(output, targets)
-            weight_dict = self.criterion.weight_dict
-            for k in loss_dict.keys():
-                if k in weight_dict:
-                    loss_dict[k] *= weight_dict[k]
-            if self.distillation_enabled:
-                teacher = self._get_distillation_teacher()
-                with torch.no_grad():
-                    teacher_src = teacher.backbone(images.tensor)
-                    teacher_features = [
-                        teacher_src[name] for name in teacher.in_features
-                    ]
-                    teacher_class, teacher_coord = teacher.head(
-                        teacher_features,
-                        x_boxes,
-                        t,
-                        None,
-                    )
-                loss_dict.update(
-                    self._distillation_losses(
-                        outputs_class[-1],
-                        outputs_coord[-1],
-                        teacher_class[-1],
-                        teacher_coord[-1],
-                        images_whwh,
-                    )
+        loss_dict = self.criterion(output, targets)
+        weight_dict = self.criterion.weight_dict
+        for k in loss_dict.keys():
+            if k in weight_dict:
+                loss_dict[k] *= weight_dict[k]
+        # 本地可选蒸馏：共享同一次数据映射、同一初始 noisy boxes 和时间步，
+        # 最终 query 按索引传递分类与定位知识；后续 stage 的框可各自演化。
+        # sar-014 的该方案已淘汰，lpi-000/001/002 均未启用。
+        if self.distillation_enabled:
+            teacher = self._get_distillation_teacher()
+            with torch.no_grad():
+                teacher_src = teacher.backbone(images.tensor)
+                teacher_features = [
+                    teacher_src[name] for name in teacher.in_features
+                ]
+                teacher_class, teacher_coord = teacher.head(
+                    teacher_features,
+                    x_boxes,
+                    t,
+                    None,
                 )
-            return loss_dict
+            loss_dict.update(
+                self._distillation_losses(
+                    outputs_class[-1],
+                    outputs_coord[-1],
+                    teacher_class[-1],
+                    teacher_coord[-1],
+                    images_whwh,
+                )
+            )
+        return loss_dict
 
     def prepare_diffusion_repeat(self, gt_boxes):
         """

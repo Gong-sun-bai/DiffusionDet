@@ -1,0 +1,135 @@
+{
+  "date": "2026-10-13",
+  "scope": "仓库可读性重构与六模型历史结果核验；不重新训练或正式推理",
+  "equivalence": {
+    "status": "passed",
+    "device": "cpu",
+    "deterministic": true,
+    "input_size": 128,
+    "num_proposals": 32,
+    "real_model_architectures": [
+      "lpi-000",
+      "lpi-001",
+      "lpi-002"
+    ],
+    "head_sharing": [
+      "none",
+      "full",
+      "heavy"
+    ],
+    "training_batches": [
+      "mixed-positive-and-noise",
+      "all-noise"
+    ],
+    "sampling": [
+      "1/legacy_nonfinal",
+      "2/legacy_nonfinal",
+      "2/final_only",
+      "2/all_steps"
+    ],
+    "checks": [
+      "state keys/shapes/tensor hashes",
+      "raw outputs",
+      "individual losses",
+      "gradients",
+      "one optimizer update per batch",
+      "torch RNG state",
+      "student-only distillation gradients",
+      "five complex waveforms",
+      "all eleven SNR rendered PNGs",
+      "noise scene",
+      "free/forced-overlap exports with all eleven SNRs",
+      "YOLO labels",
+      "deterministic scene planning"
+    ],
+    "before_capture_sha256": "72ebad8bb209d06f7f4ad6657b7b8de2a942c4307ddf634aad17e0423a2747c0",
+    "after_capture_sha256": "72ebad8bb209d06f7f4ad6657b7b8de2a942c4307ddf634aad17e0423a2747c0",
+    "local_reference": "/tmp/diffusiondet-before-20261013-swizm196",
+    "local_before_capture": "/tmp/diffusiondet-equivalence-before.json",
+    "local_after_capture": "/tmp/diffusiondet-equivalence-after.json",
+    "limits": "小输入CPU固定种子数值对照，不声称重新复现完整训练AP或证明所有GPU/非确定算子的数值一致性"
+  },
+  "execution_ast_equivalence": {
+    "dataser_process/lpi_sim/validation.py": true,
+    "dataser_process/lpi_sim/planning.py": true,
+    "dataser_process/lpi_sim/signals.py": true,
+    "dataser_process/lpi_sim/common.py": true,
+    "dataser_process/lpi_sim/workflow.py": true,
+    "dataser_process/lpi_sim/generation.py": true,
+    "dataser_process/lpi_sim/time_frequency.py": true,
+    "dataser_process/lpi_sim/__init__.py": true,
+    "tools/lpi_train.py": true,
+    "tools/lpi_common.py": true,
+    "tools/lpi_evaluate.py": true,
+    "tools/lpi_predict.py": true,
+    "tools/lpi_metrics.py": true,
+    "tools/lpi_yolo.py": true,
+    "tools/lpi_diffusion_train.py": true,
+    "tools/lpi_source_snapshot.py": true,
+    "tools/profile_lpi_batch.py": true,
+    "tools/smoke_lpi.py": true
+  },
+  "unit_tests": {
+    "project": {
+      "count": 112,
+      "seconds": 13.08,
+      "status": "passed"
+    },
+    "simulation": {
+      "count": 15,
+      "seconds": 12.25,
+      "status": "passed"
+    }
+  },
+  "best_checkpoint_load": {
+    "status": "passed",
+    "diffusiondet_loading": "strict=True",
+    "yolo_loading": "native YOLO best loader; five-class mapping checked",
+    "parameter_counts": {
+      "lpi-000": 110557686,
+      "lpi-001": 9438953,
+      "lpi-002": 6038121,
+      "yolo-lpi-001": 2505750,
+      "yolo-lpi-002": 2590815,
+      "yolo-lpi-003": 3011823
+    }
+  },
+  "report_audit": {
+    "status": "passed",
+    "bundles": 12,
+    "images": 356400,
+    "predictions": 35429512,
+    "metric_rows": 864,
+    "checks": [
+      "prediction hashes/complete image IDs",
+      "weight/config/annotation/dataset hashes",
+      "recorded val/test implementation identity",
+      "source snapshot archive/manifest hashes",
+      "validation-frozen thresholds",
+      "raw background window counts/one-sided95% limits",
+      "JSON/CSV/metric arithmetic",
+      "six models rendered",
+      "report threshold/prediction hash references",
+      "per-class and SNR TP/FN/N arithmetic (noise excluded from SNR)"
+    ],
+    "limitations": "AP与目标匹配沿用固定评价报告，不重新计算正式COCOeval或目标匹配"
+  },
+  "static_checks": {
+    "configs": "passed:40 YAML/22 DiffusionDet IDs/6 YOLO IDs",
+    "sar_source": "passed:check-only; no writes",
+    "shell_syntax": "passed",
+    "markdown_links_and_inventory": "passed",
+    "git_diff_check": "passed",
+    "historical_migration": {
+      "status": "failed_existing_missing_evidence",
+      "path": "runs/panda/panda-000__r50-fpn256-h256-bs16-it49063-pretrain",
+      "panda_dataset_available": false,
+      "rule_relaxed": false
+    }
+  },
+  "artifacts_modified": "源码、文档与新报告资源；历史runs/数据/权重保持只读；保留旧四模型数据和图表",
+  "historical_four_model_assets_unchanged": {
+    "count": 15,
+    "byte_identical": true
+  }
+}

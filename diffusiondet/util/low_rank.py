@@ -1,3 +1,8 @@
+"""未接入训练的低秩研究草稿；当前正式模型没有调用 LowRankLinear。
+
+SVD 拆分可降低矩阵参数，但既有能量诊断不足以支持直接压到低 rank。
+保留用于后续研究，不能在论文中计作已验证改进。
+"""
 import torch
 import torch.nn as nn
 import math

@@ -54,6 +54,8 @@ from experiment_manager import (
     validate_output_state,
 )
 
+# 原生 Detectron2 训练框架 + 本地实验保障：模型/优化器/loader 构建顺序保留，
+# 本地 hooks 管理 latest/best、训练图和 exact-rung 暂停，实验清单另管生命周期。
 class Trainer(DefaultTrainer):
     """ Extension of the Trainer class adapted to DiffusionDet. """
 
@@ -342,6 +344,8 @@ class Trainer(DefaultTrainer):
         return getattr(self, "_last_eval_results", None)
 
 
+# 先合并配置、注册扩展，再检查实验身份和输出目录；评估输出进入时间戳目录。
+# 模型结构由配置控制，不能在本入口按实验 ID 注入模型改动。
 def setup(args):
     """
     Create configs and perform basic setups.

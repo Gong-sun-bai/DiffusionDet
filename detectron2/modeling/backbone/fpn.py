@@ -14,6 +14,8 @@ from .resnet import build_resnet_backbone
 __all__ = ["build_resnet_fpn_backbone", "build_retinanet_resnet_fpn_backbone", "FPN"]
 
 
+# 原生 FPN：四级 bottom-up 特征经 lateral 1×1、top-down 融合与输出 3×3。
+# 本地轻量模型仍沿用此模块，只通过配置改变输入特征名与统一输出宽度。
 class FPN(Backbone):
     """
     此模块实现了 :paper:`FPN`。

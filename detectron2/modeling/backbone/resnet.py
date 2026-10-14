@@ -29,6 +29,8 @@ __all__ = [
 ]
 
 
+# BasicBlock 用于 R18/R34，BottleneckBlock 用于 R50 及更深网络；
+# 本地 R18 适配是 backbone 深度/通道选择，不能据此声称新增残差单元。
 class BasicBlock(CNNBlockBase):
     """
     在 :paper:`ResNet` 中定义的 ResNet-18 和 ResNet-34 的基本残差块，

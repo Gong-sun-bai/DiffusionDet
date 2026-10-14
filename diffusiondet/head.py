@@ -85,6 +85,9 @@ class DynamicHead(nn.Module):
         dropout = cfg.MODEL.DiffusionDet.DROPOUT
         activation = cfg.MODEL.DiffusionDet.ACTIVATION
         num_heads = cfg.MODEL.DiffusionDet.NUM_HEADS
+        # 本地轻量化：none 保留原生六套独立参数；full 注册一套 RCNNHead，
+        # 仍连续执行六次；heavy 只复用 DynamicConv 和 FFN 的参数对象。
+        # 模块名称与注册方式直接决定 checkpoint 键，整理代码时不能改名。
         head_sharing = cfg.MODEL.DiffusionDet.HEAD_SHARING
         rcnn_head = RCNNHead(cfg, d_model, num_classes, dim_feedforward, nhead, dropout, activation)
         if head_sharing == "none":
@@ -161,6 +164,8 @@ class DynamicHead(nn.Module):
         return box_pooler
 
     def forward(self, features, init_bboxes, t, init_features):
+        # features: p2～p5 的 [B,H,h,w]；框: [B,N,4] 像素 xyxy；t: [B]。
+        # 时间编码供全部 stage 使用；共享头压缩参数量，但不减少执行次数。
         # assert t shape (batch_size)
         time = self.time_mlp(t)
 
@@ -187,6 +192,8 @@ class DynamicHead(nn.Module):
             if self.return_intermediate:
                 inter_class_logits.append(class_logits)
                 inter_pred_bboxes.append(pred_bboxes)
+            # 原生级联：框坐标在 stage 边界停止梯度，proposal feature 继续传递。
+            # 不能为“简洁”去掉 detach，否则前面 stage 的梯度路径会改变。
             bboxes = pred_bboxes.detach()
 
         if self.return_intermediate:
@@ -260,6 +267,8 @@ class RCNNHead(nn.Module):
 
         N, nr_boxes = bboxes.shape[:2]
         
+        # 原生 RoIAlign：每个候选框从 FPN 取 [H,R,R] 特征。
+        # 最初没有 proposal feature 时，先由 RoI 空间均值初始化。
         # roi_feature.
         proposal_boxes = list()
         for b in range(N):
@@ -271,6 +280,8 @@ class RCNNHead(nn.Module):
 
         roi_features = roi_features.view(N * nr_boxes, self.d_model, -1).permute(2, 0, 1)
 
+        # [N,B,H] 是 MultiheadAttention 的 sequence/batch/channel 顺序；
+        # 后面再转换到 [1,B*N,H] 做动态矩阵与 RoI token 交互。
         # self_att.
         pro_features = pro_features.view(N, nr_boxes, self.d_model).permute(1, 0, 2)
         pro_features2 = self.self_attn(pro_features, pro_features, value=pro_features)[0]
@@ -290,6 +301,7 @@ class RCNNHead(nn.Module):
         
         fc_feature = obj_features.transpose(0, 1).reshape(N * nr_boxes, -1)
 
+        # 时间嵌入生成每通道 scale/shift，作用于分类与回归分支的共同输入。
         scale_shift = self.block_time_mlp(time_emb)
         scale_shift = torch.repeat_interleave(scale_shift, nr_boxes, dim=0)
         scale, shift = scale_shift.chunk(2, dim=1)
@@ -349,6 +361,8 @@ class RCNNHead(nn.Module):
 
 
 class DynamicConv(nn.Module):
+    # 原生 DynamicConv 用 query 生成矩阵，再以 bmm 处理 RoI token，
+    # 并非普通 Conv2d；flatten 后的 out_layer 是历史参数量的重要来源。
 
     def __init__(self, cfg):
         super().__init__()

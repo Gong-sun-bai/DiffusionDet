@@ -25,6 +25,7 @@ def add_diffusiondet_config(cfg):
     cfg.MODEL.DiffusionDet.NUM_CLS = 1
     cfg.MODEL.DiffusionDet.NUM_REG = 3
     cfg.MODEL.DiffusionDet.NUM_HEADS = 6
+    # 本地扩展默认兼容原生模型：none仍注册六套独立头；full/heavy需显式选择。
     cfg.MODEL.DiffusionDet.HEAD_SHARING = "none"
     cfg.MODEL.DiffusionDet.INFERENCE_HEAD_STAGE = -1
 
@@ -70,6 +71,7 @@ def add_diffusiondet_config(cfg):
 
     # Optional query-consistent teacher distillation. The teacher is created
     # lazily during training and is excluded from the student state_dict.
+    # 本地查询一致蒸馏默认关闭。sar-014曾验证但淘汰，当前LPI模型不启用。
     cfg.MODEL.DiffusionDet.DISTILLATION = CN()
     cfg.MODEL.DiffusionDet.DISTILLATION.ENABLED = False
     cfg.MODEL.DiffusionDet.DISTILLATION.TEACHER_WEIGHTS = ""

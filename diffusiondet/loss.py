@@ -19,6 +19,8 @@ from .util.box_ops import box_cxcywh_to_xyxy, box_xyxy_to_cxcywh, generalized_bo
 
 
 class SetCriterionDynamicK(nn.Module):
+    # 原生检测损失：对 query 做 Dynamic-K 匹配，再计算分类、L1 和 GIoU。
+    # 中间头沿用同一损失定义。纯噪声图仍有负样本分类监督，框损失为零。
     """ This class computes the loss for DiffusionDet.
     The process happens in two steps:
         1) we compute hungarian assignment between ground truth boxes and the outputs of the model
@@ -269,6 +271,8 @@ class SetCriterionDynamicK(nn.Module):
 
 
 class HungarianMatcherDynamicK(nn.Module):
+    # 名称沿用上游；这里实际采用 Dynamic-K 分配，不是标准的一对一 Hungarian。
+    # 每个 GT 的匹配数由候选 IoU 决定，冲突 query 再按最小代价消解。
     """This class computes an assignment between the targets and the predictions of the network
     For efficiency reasons, the targets don't include the no_object. Because of this, in general,
     there are more predictions than targets. In this case, we do a 1-to-k (dynamic) matching of the best predictions,

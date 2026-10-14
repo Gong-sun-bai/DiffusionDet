@@ -3,6 +3,8 @@
 # 参考：https://arxiv.org/abs/2404.10518
 # ========================================
 
+# 本地历史 MobileNetV4 实现，服务 sar-003/004 与早期筛选；
+# 它不是 timm 标准 MobileNetV4-Conv-Small，不能直接套用标准预训练权重。
 import torch
 import torch.nn as nn
 import torch.nn.functional as F

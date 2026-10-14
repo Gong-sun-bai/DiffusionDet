@@ -1,4 +1,8 @@
-"""Generic timm features-only backbone adapter for Detectron2 FPN."""
+"""本地改进：将标准 timm 预训练特征提取器接入原生 Detectron2 FPN。
+
+与 mobilenetv4.py 的本地历史实现分开；两者结构与预训练权重不能混用。
+方法、配置与实验对应关系见 docs/改进过程与实验结果分析.md。
+"""
 
 from __future__ import annotations
 
@@ -26,6 +30,8 @@ class TimmBackbone(Backbone):
         self.model_name = name
         self.pretrained = bool(cfg.MODEL.TIMM.PRETRAINED)
         self.out_features = out_features
+        # features_only 去掉分类器；输出级数、stride 和通道以实际 feature_info 为准。
+        # LPI 完整 checkpoint 推理时关闭 PRETRAINED，避免重复下载初始化权重。
         self.bottom_up = timm.create_model(
             name,
             pretrained=self.pretrained,
@@ -68,6 +74,7 @@ class TimmBackbone(Backbone):
 
 @BACKBONE_REGISTRY.register()
 def build_timm_fpn_backbone(cfg, input_shape: ShapeSpec):
+    # 本地适配结束后仍使用原生 lateral/top-down FPN，而非新增 BiFPN 等 neck。
     bottom_up = TimmBackbone(cfg)
     return FPN(
         bottom_up=bottom_up,

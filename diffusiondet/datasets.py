@@ -29,6 +29,8 @@ DATASETS = {
 }
 
 
+# 本地数据入口：一次注册 SAR/PANDA/LPI，路径以仓库根目录解析。
+# 任务选择由配置 DATASETS.* 决定，不能靠注释注册语句切换。
 def register_project_datasets(repository_root):
     """Register SAR, PANDA and LPI datasets using absolute local paths."""
     repository_root = Path(repository_root).resolve()

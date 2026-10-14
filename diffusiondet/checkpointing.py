@@ -12,6 +12,8 @@ from pathlib import Path
 from detectron2.engine.train_loop import HookBase
 
 
+# 本地实验保障：latest 携带 optimizer/scheduler/iteration 用于恢复。
+# best 依据验证指标保存，不应替代 last_checkpoint 指向的 latest。
 class LatestCheckpointer(HookBase):
     """Overwrite one resumable checkpoint periodically and at the final step."""
 
