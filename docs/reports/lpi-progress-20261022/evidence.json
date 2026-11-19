@@ -1,0 +1,273 @@
+{
+  "report_date": "2026-10-22",
+  "result_date": "2026-10-13",
+  "fixed_summary_sha256": "f52101600a7e6851f388e66f6429213f2ba99377292f0a70e7d6f47986a7225c",
+  "small_files": [
+    {
+      "logical_path": "runs/lpi/lpi-000__r50-fpn256-h256-independent-img640-bs12-ep200-seed40244023/evaluations/20261013T122945.872146Z/evaluation.json",
+      "sha256": "a1790e71cace69d21916e670fd5be4625c03fb5fc6b2e63168f87c298203fe92"
+    },
+    {
+      "logical_path": "runs/lpi/lpi-000__r50-fpn256-h256-independent-img640-bs12-ep200-seed40244023/evaluations/20261013T122945.872146Z/thresholds.json",
+      "sha256": "adb9972d42020410c65c3e60909b00a1f31b2c6ee5e816b40fdd0913318f8916"
+    },
+    {
+      "logical_path": "runs/lpi/lpi-000__r50-fpn256-h256-independent-img640-bs12-ep200-seed40244023/evaluations/20261013T122945.872146Z/report/metrics.json",
+      "sha256": "afd723c82a9eb66d1ff67db525857639fcc0441409d4ab78ad990d61dec95e83"
+    },
+    {
+      "logical_path": "runs/lpi/lpi-000__r50-fpn256-h256-independent-img640-bs12-ep200-seed40244023/evaluations/20261013T122945.872146Z/report/metrics.csv",
+      "sha256": "bb280620bba9fac337a7f644a7feb2e1145d2734f7a890ee20273f2af11ac070"
+    },
+    {
+      "logical_path": "runs/lpi/lpi-000__r50-fpn256-h256-independent-img640-bs12-ep200-seed40244023/config.yaml",
+      "sha256": "edd504bd4606dab2a2693cfada391ca3aa0d866493b30b934c208589c00f168a"
+    },
+    {
+      "logical_path": "runs/lpi/lpi-001__repvit-m09-shared-img640-bs16-ep200-seed40244023/evaluations/20260928T063256.875998Z/evaluation.json",
+      "sha256": "861cd6509d9e5d032da1abb4dbeeb7537751b6c16dc60d0696ac2e1d3e515ec6"
+    },
+    {
+      "logical_path": "runs/lpi/lpi-001__repvit-m09-shared-img640-bs16-ep200-seed40244023/evaluations/20260928T063256.875998Z/thresholds.json",
+      "sha256": "23d813f975470e00077ffb290a3e412704c7104c0bffd8a6f7c41d9be66d80d4"
+    },
+    {
+      "logical_path": "runs/lpi/lpi-001__repvit-m09-shared-img640-bs16-ep200-seed40244023/evaluations/20260928T063256.875998Z/report/metrics.json",
+      "sha256": "c4570636b70fd0ec8c741754e69c0b18cfb016e8dd6a1756f13e292e5c497aef"
+    },
+    {
+      "logical_path": "runs/lpi/lpi-001__repvit-m09-shared-img640-bs16-ep200-seed40244023/evaluations/20260928T063256.875998Z/report/metrics.csv",
+      "sha256": "9977c4cae9c5fadcce38a8a4fbec8b7c524a6e9784338e864428a9f3d6022b91"
+    },
+    {
+      "logical_path": "runs/lpi/lpi-001__repvit-m09-shared-img640-bs16-ep200-seed40244023/config.yaml",
+      "sha256": "8cdc3c5dcb4bdaa6d164b4d1fc69449e0fb21f1bcebd6052deeab3ba2b1bf35f"
+    },
+    {
+      "logical_path": "runs/lpi/lpi-002__timm-mnv4-shared-img640-bs24-ep200-seed40244023/evaluations/20260928T073309.460774Z/evaluation.json",
+      "sha256": "ac095b0d728ef3afa61d0a1cfe52a3058ad2c556b3ab3b88f63d8f8fb27ee6a4"
+    },
+    {
+      "logical_path": "runs/lpi/lpi-002__timm-mnv4-shared-img640-bs24-ep200-seed40244023/evaluations/20260928T073309.460774Z/thresholds.json",
+      "sha256": "0e413319b5e56362024373e564848b5e2af567947fca29d75cec6d7a7d9849ec"
+    },
+    {
+      "logical_path": "runs/lpi/lpi-002__timm-mnv4-shared-img640-bs24-ep200-seed40244023/evaluations/20260928T073309.460774Z/report/metrics.json",
+      "sha256": "f8a5e7289f1a9bc914981034bdfbdf7604939699b44059f584cfc459d475b78d"
+    },
+    {
+      "logical_path": "runs/lpi/lpi-002__timm-mnv4-shared-img640-bs24-ep200-seed40244023/evaluations/20260928T073309.460774Z/report/metrics.csv",
+      "sha256": "dfb58089e5d979422b19a143f5a42b7dee8e2e0865e77cf8febafec6c9d0f59e"
+    },
+    {
+      "logical_path": "runs/lpi/lpi-002__timm-mnv4-shared-img640-bs24-ep200-seed40244023/config.yaml",
+      "sha256": "17ec3e97b075857f8a212dacf0fa69f2181f899dcabb32eb7e4bb0439d9ecadd"
+    },
+    {
+      "logical_path": "runs/yolo/lpi/yolo-lpi-001__yolo26n-pretrained-img640-bs72-ep200-seed40244023/evaluations/20260930T104451.123523Z/evaluation.json",
+      "sha256": "3ec42f1ce1709c49228583c12af3b6e76d89364eceab02991a7fe3abd19bed4e"
+    },
+    {
+      "logical_path": "runs/yolo/lpi/yolo-lpi-001__yolo26n-pretrained-img640-bs72-ep200-seed40244023/evaluations/20260930T104451.123523Z/thresholds.json",
+      "sha256": "715ced1b864aeeb3453fb54d899189c84d5af301bedbc9dd73cfe22b3a83a9a6"
+    },
+    {
+      "logical_path": "runs/yolo/lpi/yolo-lpi-001__yolo26n-pretrained-img640-bs72-ep200-seed40244023/evaluations/20260930T104451.123523Z/report/metrics.json",
+      "sha256": "8548d548b7ac9f378fc0cb9918a06e55692531a03619b859bc5100db17ee01d9"
+    },
+    {
+      "logical_path": "runs/yolo/lpi/yolo-lpi-001__yolo26n-pretrained-img640-bs72-ep200-seed40244023/evaluations/20260930T104451.123523Z/report/metrics.csv",
+      "sha256": "6c6e728a0c5360d177b53e7f083d8de778e94dc06d0e1797af41dcfc283eca7e"
+    },
+    {
+      "logical_path": "runs/yolo/lpi/yolo-lpi-001__yolo26n-pretrained-img640-bs72-ep200-seed40244023/config.yaml",
+      "sha256": "fa13739b34adae25a3a3835928047ef3c993d9f44757b7404900085cba638dbb"
+    },
+    {
+      "logical_path": "runs/yolo/lpi/yolo-lpi-002__yolo11n-pretrained-img640-bs80-ep200-seed40244023/evaluations/20260928T080857.251857Z/evaluation.json",
+      "sha256": "66c410aa69958ad1b0b58fd7458ea7b1016d956683e63c76d03e75acf8ffcddc"
+    },
+    {
+      "logical_path": "runs/yolo/lpi/yolo-lpi-002__yolo11n-pretrained-img640-bs80-ep200-seed40244023/evaluations/20260928T080857.251857Z/thresholds.json",
+      "sha256": "eee2bd77dfbda37f7b2c64dfca658e0c9c423e0a7ede22770b0fe861fba3a175"
+    },
+    {
+      "logical_path": "runs/yolo/lpi/yolo-lpi-002__yolo11n-pretrained-img640-bs80-ep200-seed40244023/evaluations/20260928T080857.251857Z/report/metrics.json",
+      "sha256": "36d1464b21154376da23f8c4973c4af27c4c56201120c7a3b4cd9415d14bb5ff"
+    },
+    {
+      "logical_path": "runs/yolo/lpi/yolo-lpi-002__yolo11n-pretrained-img640-bs80-ep200-seed40244023/evaluations/20260928T080857.251857Z/report/metrics.csv",
+      "sha256": "bcaa78022de26a6c7d5e25bfaa45bcb0aa8e0b7f005fb4274cdfac191518e814"
+    },
+    {
+      "logical_path": "runs/yolo/lpi/yolo-lpi-002__yolo11n-pretrained-img640-bs80-ep200-seed40244023/config.yaml",
+      "sha256": "14122602839dbde610391c095af7a50df7f49b2f8f7c2833c4331fa5d0d26c91"
+    },
+    {
+      "logical_path": "runs/yolo/lpi/yolo-lpi-003__yolov8n-pretrained-img640-bs96-ep200-seed40244023/evaluations/20260928T083352.306229Z/evaluation.json",
+      "sha256": "e203c12c868d65be773a77fa8a577ae821d0244b63806fe9a08dee07e4bd36f6"
+    },
+    {
+      "logical_path": "runs/yolo/lpi/yolo-lpi-003__yolov8n-pretrained-img640-bs96-ep200-seed40244023/evaluations/20260928T083352.306229Z/thresholds.json",
+      "sha256": "ea4af7b0a2836941de11d46b4db654a89c108758f4f8b4f26b314bc341e96cba"
+    },
+    {
+      "logical_path": "runs/yolo/lpi/yolo-lpi-003__yolov8n-pretrained-img640-bs96-ep200-seed40244023/evaluations/20260928T083352.306229Z/report/metrics.json",
+      "sha256": "8961ab39ec98d90c35b809149d715fb81399ea03fc780a36f3c9f86350e167e6"
+    },
+    {
+      "logical_path": "runs/yolo/lpi/yolo-lpi-003__yolov8n-pretrained-img640-bs96-ep200-seed40244023/evaluations/20260928T083352.306229Z/report/metrics.csv",
+      "sha256": "5027b3c9660f792cb261248bc08200a98e8d8e5c5f0e5d9ef8840c9a17bbb7d5"
+    },
+    {
+      "logical_path": "runs/yolo/lpi/yolo-lpi-003__yolov8n-pretrained-img640-bs96-ep200-seed40244023/config.yaml",
+      "sha256": "fdc3cdcdcae4af0c33f163a70bc6dc6d2b83d74da9c2c674fa7c3503d02d69e6"
+    }
+  ],
+  "prediction_files": [
+    {
+      "id": "lpi-000",
+      "path": "runs/lpi/lpi-000__r50-fpn256-h256-independent-img640-bs12-ep200-seed40244023_orgin/evaluations/20261013T122945.872146Z/test/predictions.jsonl",
+      "sha256": "0a7ffeca9506ffb32766d2753c420949bfabdedf4ded425e63f09cb8d98e653f",
+      "image_count": 49500
+    },
+    {
+      "id": "lpi-001",
+      "path": "runs/lpi/lpi-001__repvit-m09-shared-img640-bs16-ep200-seed40244023/evaluations/20260928T063256.875998Z/test/predictions.jsonl",
+      "sha256": "e181db02be5ca20fdd994ae880b51624551de40787825397dfccaf3438235f58",
+      "image_count": 49500
+    },
+    {
+      "id": "lpi-002",
+      "path": "runs/lpi/lpi-002__timm-mnv4-shared-img640-bs24-ep200-seed40244023/evaluations/20260928T073309.460774Z/test/predictions.jsonl",
+      "sha256": "d8397c41ed042bb77b6ab0e2a1a39de0fee152a4a1d5086b701e1c6790632192",
+      "image_count": 49500
+    },
+    {
+      "id": "yolo-lpi-001",
+      "path": "runs/yolo/lpi/yolo-lpi-001__yolo26n-pretrained-img640-bs72-ep200-seed40244023/evaluations/20260930T104451.123523Z/test/predictions.jsonl",
+      "sha256": "f242fa5e75f1217824e003430fd8fcde6793c16c291df2bc08bc111510a8291e",
+      "image_count": 49500
+    }
+  ],
+  "resolved_runs": {
+    "lpi-000": "runs/lpi/lpi-000__r50-fpn256-h256-independent-img640-bs12-ep200-seed40244023_orgin",
+    "lpi-001": "runs/lpi/lpi-001__repvit-m09-shared-img640-bs16-ep200-seed40244023",
+    "lpi-002": "runs/lpi/lpi-002__timm-mnv4-shared-img640-bs24-ep200-seed40244023",
+    "yolo-lpi-001": "runs/yolo/lpi/yolo-lpi-001__yolo26n-pretrained-img640-bs72-ep200-seed40244023",
+    "yolo-lpi-002": "runs/yolo/lpi/yolo-lpi-002__yolo11n-pretrained-img640-bs80-ep200-seed40244023",
+    "yolo-lpi-003": "runs/yolo/lpi/yolo-lpi-003__yolov8n-pretrained-img640-bs96-ep200-seed40244023"
+  },
+  "dataset_manifest_sha256": "1865dd7f799e4535c9f6bb5f89c97b7ed10737b7c68360d522e27ec6a1efc932",
+  "dataset_artifacts": {
+    "metadata/images.jsonl": "359878cc1505cf33211d224494c8a07fdbff441bd1d40c8cb81788b95f5d7945",
+    "metadata/scenes.jsonl": "a17b215651c9984770c1e2849f4aa1691ef4e70eba54f6e2452c338e9113fde4",
+    "annotations/instances_train.json": "2315d0f31e4d3286fa214c8e46cb55909bd845a55e094f8be9d30488bafc39ef",
+    "annotations/instances_val.json": "d9d51e0a3b69fc9197edb09d2129326b0f83afd9befb9b2611a5799108968779",
+    "annotations/instances_test.json": "7005d4ab8d856f48660363aede9f3975f43fc92d60b063abea91b77d4da98771"
+  },
+  "input_images": [
+    {
+      "image_id": 353,
+      "sha256": "e7ee634d2d7b64bf52b8fe011b3999771024dc99f5956f5ceeef6816ee41f096",
+      "frozen_shard_sha256": "673d9143ffec81522080db0caa54541c82fa93ea279b291ec4cc9bc821c089e4"
+    },
+    {
+      "image_id": 358,
+      "sha256": "dfa95f57d33e3c37148d14692fc4cdd15b90e6f1a4162f1a197a9e8fde220a94",
+      "frozen_shard_sha256": "673d9143ffec81522080db0caa54541c82fa93ea279b291ec4cc9bc821c089e4"
+    },
+    {
+      "image_id": 363,
+      "sha256": "f6c21491b49409aaaf1ebb2fbd84e9e9b84708aeec36433d62c651cac40aef7d",
+      "frozen_shard_sha256": "673d9143ffec81522080db0caa54541c82fa93ea279b291ec4cc9bc821c089e4"
+    },
+    {
+      "image_id": 1,
+      "sha256": "2162f674bd44e37982d844507d31a40005e293d652511087a815407b74f212b7",
+      "frozen_shard_sha256": "e0afe0f8672f470fae09e094a40e8b0f1baf351674df7feed169f960f7d404cd"
+    },
+    {
+      "image_id": 6,
+      "sha256": "05c427624e33fdc2fb658111e1afc7cf4440a822602fb6129f4f9fdad63d0932",
+      "frozen_shard_sha256": "e0afe0f8672f470fae09e094a40e8b0f1baf351674df7feed169f960f7d404cd"
+    },
+    {
+      "image_id": 11,
+      "sha256": "11dfd423e80fa90c93a6b51b323eec725f264da637a938c303f23e8f1d82a793",
+      "frozen_shard_sha256": "e0afe0f8672f470fae09e094a40e8b0f1baf351674df7feed169f960f7d404cd"
+    },
+    {
+      "image_id": 100,
+      "sha256": "770a47f7fd6a6627de197615563f0350707ba0820ea102994a383f190e8f1890",
+      "frozen_shard_sha256": "628d48a43078a72f72f408f8396e91c8ea067b9ae0a53c1deaa2520b3cfbd5f4"
+    },
+    {
+      "image_id": 105,
+      "sha256": "a4f8660aab02cfaf6742606c17dac25e71006c786cef7743c4a695a29123a27c",
+      "frozen_shard_sha256": "628d48a43078a72f72f408f8396e91c8ea067b9ae0a53c1deaa2520b3cfbd5f4"
+    },
+    {
+      "image_id": 110,
+      "sha256": "8137ee05d3b63bf5ace57bc0216551d1b790fb29e3678fd1f2828b2bf8a22c3d",
+      "frozen_shard_sha256": "628d48a43078a72f72f408f8396e91c8ea067b9ae0a53c1deaa2520b3cfbd5f4"
+    },
+    {
+      "image_id": 23,
+      "sha256": "95ac76b94a3f28a8948241a07e9cbe65fae912e7202b877b7c405bc2f5b3ac63",
+      "frozen_shard_sha256": "dcd1ec7216a82a186fc509139cf7f9dd62f70421de24e40923d68a0bd753bf79"
+    },
+    {
+      "image_id": 28,
+      "sha256": "8addf113a74502869c3d64a5dc5b5daebe01452ab24141282be63cd5541df2ac",
+      "frozen_shard_sha256": "dcd1ec7216a82a186fc509139cf7f9dd62f70421de24e40923d68a0bd753bf79"
+    },
+    {
+      "image_id": 33,
+      "sha256": "72b8d8fe3e504a41c60ecb0b3c60b599509e2405e56ca2c867c3bb9e2edc006d",
+      "frozen_shard_sha256": "dcd1ec7216a82a186fc509139cf7f9dd62f70421de24e40923d68a0bd753bf79"
+    },
+    {
+      "image_id": 111,
+      "sha256": "afa110d26a828ae307cdf2cef4ff4465312b91095e2626aa5a2d2a84d8ce21ec",
+      "frozen_shard_sha256": "ac6ec8803b6b89702e461a68be4d6ed2fd46608887f1864ce61fb4e2df275b92"
+    },
+    {
+      "image_id": 116,
+      "sha256": "63a2bc98b7c9acec5fef7ad9a8bf710e6db42e6a0db92e155ff0b63b026e963a",
+      "frozen_shard_sha256": "ac6ec8803b6b89702e461a68be4d6ed2fd46608887f1864ce61fb4e2df275b92"
+    },
+    {
+      "image_id": 121,
+      "sha256": "70eeb33e25d15f7eaac95c4dfdc57ca9c5bedeb99e3b8fcce126f7916f61af5f",
+      "frozen_shard_sha256": "ac6ec8803b6b89702e461a68be4d6ed2fd46608887f1864ce61fb4e2df275b92"
+    },
+    {
+      "image_id": 67,
+      "sha256": "37f6cba93c7335dc84580820855ca3d816a4ddf92bc15a15dcf595d448f47df2",
+      "frozen_shard_sha256": "c5957b4c0809b48b4d0d5cf645045ee31f2933a108be18da8e43e4dea1059004"
+    },
+    {
+      "image_id": 89,
+      "sha256": "205a4be2a23536458b51061176c92cdba7703bf111585377f5c1609e92d6d61e",
+      "frozen_shard_sha256": "5ff933f6181bb16748526c57c3d3e729aa5549cb8f69b72176aecc5b594f37ed"
+    },
+    {
+      "image_id": 35641,
+      "sha256": "354ea90f3c9a1ac1a06df092b70cdf940b4e0623a24d349149a12861a630362c",
+      "frozen_shard_sha256": "26fdf41883889edab9e0d8f9a5ae8c744f9d7232a44e0c9041f86599e730ad1d"
+    },
+    {
+      "image_id": 49512,
+      "sha256": "0c98bd6c8d651f15e00803c3726882d11d66a167942cf5be3e4ef02d12e85641",
+      "frozen_shard_sha256": "77d837e8114abb4c2e96eb5c5cf9ac09f458433b6b5e406c74859f43d8f3cd50"
+    },
+    {
+      "image_id": 49528,
+      "sha256": "7a2ba97d31c8bc0becdc0ec4cf58b224c40ebd9ad61d1cadfc6a8ab3acc71f19",
+      "frozen_shard_sha256": "78db2a25870e7f20ad52ce1d253b058d7c5e5c5595b0c3c94c8c102a2509f83b"
+    }
+  ],
+  "scope": "固定小文件哈希、数据清单、四份完整test预测哈希和ID覆盖、所选样例独立匹配；未重算总体AP/匹配或重新推理。",
+  "report_data_sha256": "f7e98493193bfb26ec46fc5ecb55d4a84296d3fee0cfcc28121b6742f22396b0"
+}

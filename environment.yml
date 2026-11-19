@@ -8,9 +8,11 @@ dependencies:
   - setuptools=80.9.0
   - wheel=0.45.1
   - ninja=1.13.1
+  - cxx-compiler
   - numpy=2.2.6
   - typing_extensions=4.15.0
   - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu128
       - cloudpickle==3.1.2
       - fvcore==0.1.5.post20221221
       - future==1.0.0
@@ -30,8 +32,8 @@ dependencies:
       - tensorboard==2.20.0
       - termcolor==3.3.0
       - timm==1.0.24
-      - torch==2.10.0
-      - torchvision==0.25.0
+      - torch==2.10.0+cu128
+      - torchvision==0.25.0+cu128
       - tqdm==4.67.1
       - yacs==0.1.8
 variables:

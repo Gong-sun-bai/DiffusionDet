@@ -1,0 +1,85 @@
+{
+  "source": "项目报告.md",
+  "source_sha256": "ede238dee37baa9cc71c87fb9f06c41e93fca4a21f755ab41acd841693b7f0df",
+  "output": "项目报告.docx",
+  "body_font_pt": 9.5,
+  "table_font_pt": "8.2–8.5",
+  "display_equations": 3,
+  "inline_equation_types": 4,
+  "embedded_images": [
+    {
+      "path": "figures/01_network.png",
+      "width_cm": 17.8
+    },
+    {
+      "path": "figures/02_weight_sharing.png",
+      "width_cm": 17.8
+    },
+    {
+      "path": "figures/03_synthesis.png",
+      "width_cm": 17.8
+    },
+    {
+      "path": "figures/04_five_classes.png",
+      "width_cm": 10.15
+    },
+    {
+      "path": "figures/05_overlap_noise.png",
+      "width_cm": 17.8
+    },
+    {
+      "path": "figures/06_parameters_ap.png",
+      "width_cm": 13.8
+    },
+    {
+      "path": "figures/07_snr.png",
+      "width_cm": 17.8
+    },
+    {
+      "path": "figures/08_class_ap.png",
+      "width_cm": 13.8
+    },
+    {
+      "path": "figures/09_training.png",
+      "width_cm": 16.2
+    },
+    {
+      "path": "figures/10_operating_points.png",
+      "width_cm": 17.8
+    },
+    {
+      "path": "figures/11_predictions.png",
+      "width_cm": 17.8
+    }
+  ],
+  "tables": 12,
+  "formula_repairs_in_export_only": [
+    {
+      "kind": "diffusion",
+      "source": "x\\_t=\\sqrt{\\bar\\alpha\\_t}x\\_0+\\sqrt{1-\\bar\\alpha\\_t},\\epsilon,\n\\qquad \\epsilon\\sim\\mathcal N(0,I).",
+      "normalized_latex": "x_t=\\sqrt{\\bar\\alpha_t}x_0+\\sqrt{1-\\bar\\alpha_t}\\,\\epsilon,\n\\qquad \\epsilon\\sim\\mathcal N(0,I)."
+    },
+    {
+      "kind": "sharing",
+      "source": "(F\\_k,b\\_k)=h\\_\\theta(P\\_{2:5},F\\_{k-1},b\\_{k-1},t),\\qquad k=1,\\ldots,6.",
+      "normalized_latex": "(F_k,b_k)=h_\\theta(P_{2:5},F_{k-1},b_{k-1},t),\\qquad k=1,\\ldots,6."
+    },
+    {
+      "kind": "confidence",
+      "source": "U\\_{95}=1-0.05^{1/4950}=0.0006050153.",
+      "normalized_latex": "U_{95}=1-0.05^{1/4950}=0.0006050153."
+    }
+  ],
+  "source_markdown_unchanged": true,
+  "docx_sha256": "3489ace6fef78c68c4c969a5528bd6cad8f857a8bfe2c6980b7ad653222ca6b8",
+  "rendered_pages": 11,
+  "render_engine": "LibreOffice 7.3 PDF export",
+  "all_source_body_text_preserved": true,
+  "all_11_embedded_png_bytes_match_source": true,
+  "formulas_editable_native_OMML": true,
+  "rendered_text_outside_page": [],
+  "preview_pdf": "../../../.cache/lpi-word-export-20261022/项目报告.pdf",
+  "checks": "正文、用户新增计划、3个显示公式/4个内联公式、11张图、12张表和页面文字边界通过",
+  "visual_review": "11页渲染总览、公式根号/上下标/上划线、图片比例、短表同页及新增计划已检查。",
+  "document_links_and_whitespace": "passed"
+}

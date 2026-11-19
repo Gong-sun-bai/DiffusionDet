@@ -337,6 +337,8 @@ def main():
         result["gpu_peak_utilization"] = max((r[2] for r in gpu_samples), default=None)
         result["gpu_samples"] = gpu_samples
         write_json(a.output / "result.json", result)
+        from tools.summarize_experiments import safe_refresh
+        safe_refresh(ROOT)
         print(
             json.dumps(
                 {k: v for k, v in result.items() if k not in ["gpu_samples", "step_seconds"]},

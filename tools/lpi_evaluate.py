@@ -17,6 +17,7 @@ from tools.lpi_common import (
     load_predictions,
     write_json,
     read_json,
+    evaluation_run,
 )
 
 
@@ -28,8 +29,11 @@ def main():
     )
     p.add_argument("--snr-bin-edges", type=float, nargs="+")
     p.add_argument("--external-noise", type=Path)
+    p.add_argument("--run-dir", type=Path, help="显式读取迁移后的历史运行，核对身份与冻结配置")
     a = p.parse_args()
-    config, cfg, run, weights = experiment(a.experiment_id)
+    config, cfg, run, weights = (
+        evaluation_run(a.experiment_id, a.run_dir) if a.run_dir else experiment(a.experiment_id)
+    )
     if not weights.is_file():
         raise ValueError(f"最佳权重不存在：{weights}")
     import fcntl
@@ -110,6 +114,9 @@ def main():
             },
         )
         print(f"评价完成：{output}/report/report.md")
+        from tools.summarize_experiments import safe_refresh
+
+        safe_refresh(ROOT)
 
 
 if __name__ == "__main__":

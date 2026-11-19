@@ -1,4 +1,4 @@
-path: /home/troy/workspace/DiffusionDet/LPI_COCO
+path: LPI_COCO
 train: images/train
 val: images/val
 test: images/test

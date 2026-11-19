@@ -1,253 +1,139 @@
-# Codex 项目上下文
+# AI 项目入口：DiffusionDet / LPI
 
-本文件适用于整个仓库，是 Codex 重新进入项目时的第一入口。默认使用简体中文协作，命令、路径、配置键和代码标识符保留原文。
+适用于全仓库。默认简体中文协作；命令、路径、配置键与代码标识符保留原文。
 
-## 开始工作前
+## 先读什么
 
-依次阅读：
+1. 读本文件与根 [summary.json](summary.json)：了解目标、模块、当前状态、实验 ID 和证据位置。
+2. 按任务阅读：上手看 [README](README.md)，数据看[数据集说明](docs/数据集说明.md)，研究看[分析文档](docs/改进过程与实验结果分析.md)，事实与规则看[实验日志](docs/实验日志.md)。无需每次扫描全仓库或通读旧日志。
+3. 历史原文与移出的教学 / 故障排查材料在[归档索引](docs/archive/20261119/index.md)；固定论文结果在[六模型报告](docs/reports/lpi-six-models-20261013/README.md)。
 
-1. `AGENTS.md`
-2. `docs/实验日志.md`
-3. `docs/数据集说明.md`
-4. `docs/改进过程与实验结果分析.md`
-
-先执行只读检查：
+开始先做只读检查：
 
 ```bash
 git status --short --branch
 python3 tools/validate_experiment_configs.py
+python3 tools/summarize_experiments.py --check
 python3 tools/migrate_historical_runs.py --verify
 ```
 
-不要默认当前 shell 已激活训练环境。DiffusionDet 训练、评估和统一 COCOeval 使用 `/home/troy/anaconda3/envs/Difdet`；Ultralytics 对比实验单独使用 `/home/troy/anaconda3/envs/yolo`，两个环境不得混用。激活 `Difdet` 后必须验证：
+本机 PANDA 历史目录缺失，最后一项已知失败。明确报告缺失，不能伪造目录、静默跳过或把已完成历史实验改成 planned。保留用户已有未跟踪材料。
+
+## 研究目标与当前进展
+
+主线是**轻量化 DiffusionDet 用于 LPI 雷达时频信号检测**：保留原生框空间扩散，用标准预训练 RepViT / MobileNetV4、H128 窄 FPN / 动态头、六级参数共享降低体量。SAR 为前期筛选，PANDA 为历史探索。当前没有新的扩散机制或 LPI 独立模块消融结论。
+
+六模型均完成 200 epochs 与 best 统一 val/test，禁止原地重跑、恢复或延长。固定主批次为 `docs/reports/lpi-six-models-20261013/comparison.json`；旧四模型报告仅为 2026-09-28 截点，不能覆盖。
+
+| ID | 模型 | 融合前参数 | 统一 test AP / % |
+| --- | --- | ---: | ---: |
+| lpi-000 | 原始 R50 | 110,557,686 | 92.4616 |
+| lpi-001 | RepViT-M0.9 | 9,438,953 | 93.5208 |
+| lpi-002 | MNV4-Conv-Small | 6,038,121 | 93.4801 |
+| yolo-lpi-001 | YOLO26n | 2,505,750 | 89.6468 |
+| yolo-lpi-002 | YOLO11n | 2,590,815 | 89.5376 |
+| yolo-lpi-003 | YOLOv8n | 3,011,823 | 89.1073 |
+
+原生 best val、final val、统一 best test 必须分开。R50 原生 best val AP 92.3150%（iter 379499）、final 91.8125%。LPI 参数为融合前 `model.parameters()`，含冻结参数、不含 buffers；SAR 历史 state_dict 全张量元素数和 trainable 参数另注明，不能混比。
+
+f1 工作点六者背景均 `0/4950`，95% 单侧上限 `0.0006050153`；low_fa 的 R50 / YOLO26n 为 1 窗、YOLO11n 为 3 窗，其余 0。R50 / MNV4 low_fa 的目标级 `FP_obj` 为 95,806 / 21,706，不能与纯噪声观测窗 Pfa 混用；不能认证 `Pfa < 10⁻⁶`。
+
+SAR：`sar-006` 为固定种子 / 固定 256 基线（best AP 67.7707%）；`sar-007`～`014` 为筛选；正式 `sar-015` RepViT / `016` MNV4 best AP 67.8786% / 67.2254%，均单种子且禁止原地重跑。`sar-002` invalid；`yolo-sar-001/002/003` 仍 planned。全部历史限制查索引，不以新规则追溯修改旧运行。
+
+下一阶段方法论实验**待开展**；不把低秩、额外 neck、flow 等候选方向写成已实现贡献。下一正式 ID：`lpi-003`、`yolo-lpi-004`、`sar-017`、`yolo-sar-004`。本次验证使用 `lpi-test-010` 与 `yolo-lpi-test-012`，下一测试候选为 `lpi-test-011` / `yolo-lpi-test-013`；使用前仍需复查配置、索引和目录。
+
+## 模块职责与数据流
+
+```text
+dataser_process/generate_lpi_dataset.py
+  → lpi_sim/{planning,signals,time_frequency,generation,validation,workflow}
+  → LPI_COCO：图像 / COCO与YOLO标签 / 场景元数据 / 冻结清单
+
+train_lpi.sh → lpi_train.py：环境、配置、数据、显存、状态预检与源码快照
+  → Difdet：lpi_diffusion_train.py → train_net.Trainer
+      → datasets.py → dataset_mapper.py → backbone / FPN
+      → detector.py（加噪 / 采样）→ head.py（动态头）→ loss.py
+  → yolo：lpi_yolo.LpiDetectionTrainer（保留空标注、固定输入与Batch）
+  → best / latest、冻结配置、初始化指纹、训练清单 / 源码快照
+
+evaluate_lpi.sh → lpi_evaluate.py
+  → lpi_predict.py：固定逐图输入、顺序与随机种子，导出完整预测
+  → lpi_metrics.py：val冻结f1/low_fa → test按SNR/类别与背景窗统计
+  → 时间戳评价目录 → summarize_experiments.py → 根summary.json
+```
+
+| 入口 / 模块 | 职责 |
+| --- | --- |
+| `train_net.py` / `experiment_manager.py` | DiffusionDet 训练 / 原生评价，目录与清单生命周期保护 |
+| `diffusiondet/detector.py` / `head.py` / `loss.py` | 原生框扩散、动态头、匹配与损失 |
+| `diffusiondet/timm_backbone.py` / `mobilenetv4.py` | 标准 timm / 本地轻骨干适配 |
+| `detectron2/modeling/backbone/{resnet,fpn}.py` | ResNet 与 FPN |
+| `diffusiondet/dataset_mapper.py` / `datasets.py` | 映射增强，集中注册 LPI / SAR / PANDA |
+| `configs/experiments/lpi/` / `configs/yolo/lpi/` | 当前六模型与新增独立实验配置 |
+| `tools/new_lpi_experiment.py` / `lpi_common.py` | 新 ID 克隆、动态发现、跨环境执行、身份与数据校验 |
+| `tools/lpi_train.py` / `lpi_yolo.py` | LPI 两框架预检及训练适配 |
+| `tools/lpi_predict.py` / `lpi_metrics.py` | 可追溯完整预测、统一指标与置信上限 |
+| `tools/smoke_lpi.py` / `profile_lpi_batch.py` | 独立测试 ID 的链路 / 容量验证 |
+| `demo.py` | 单图 / 目录可视化与 JSON；完整权重、固定 seed、输出保护 |
+| `tools/summarize_experiments.py` | 增量统一索引、只读检查、显式文档表格刷新 |
+| `tools/report_lpi_results.py` | 固定主批次的论文汇总 / 图表，不默认改选最新评价 |
+| `tools/prepare_sar_yolo_dataset.py` / `evaluate_yolo_coco.py` | 历史 SAR 标签桥接与统一 COCOeval |
+| `docs/` / `runs/` | 人工文档与报告资源 / 本地运行证据和权重 |
+
+上游 COCO / LVIS 配置留在 configs 根目录，不批量改写。禁止在源码中按实验 ID 写模型条件分支；新行为用语义明确的配置开关并保持默认行为。
+
+## 环境与数据
+
+不要假设 shell 已激活训练环境。便携入口优先接受 `DIFFUSIONDET_PYTHON` / `YOLO_PYTHON`，否则解析相应 Conda 环境；不写死本机绝对路径。
+
+| 环境 | 固定关键版本 | 本机 Python（仅供定位） |
+| --- | --- | --- |
+| Difdet | torch 2.10.0+cu128 / torchvision 0.25.0+cu128 / timm 1.0.24 | `/home/troy/anaconda3/envs/Difdet/bin/python` |
+| yolo | torch 2.9.1+cu128 / torchvision 0.24.1+cu128 / ultralytics 8.4.91 | `/home/troy/anaconda3/envs/yolo/bin/python` |
+
+Difdet 使用本仓库 Detectron2 CPU-only `_C`；普通 ROIAlign / NMS 走 TorchVision CUDA。YOLO 环境不用于导入本仓库 Detectron2。安装、扩展构建和两环境导入命令以 README 为准，训练前必须验证 CUDA / 导入路径；生成器和统一指标使用 Difdet。
+
+LPI 固定 `LPI_COCO/`，99,000 图 / 237,600 框，五类、11 档 SNR（−10～10 dB，步长 2）、10% 纯噪声，train / val / test = 39,600 / 9,900 / 49,500。场景先划分、再展开 SNR；纯噪声 `snr_db=null`，不得赋 SNR。COCO image_root 为仓库 `LPI_COCO`，file_name 自带 `images/<split>/`；类 ID 1～5，YOLO 为 0～4。注册 `lpi_train/val/test`，保留空标注。
+
+历史数据 `SAR_COCO_ship` 为 31,783 / 7,946 张单类 ship；PANDA 历史 3,925 / 562 张四类，本机缺失。SAR YOLO 用硬链接，不能用会破坏 Ultralytics `/images/` 语义的目录软链接；不改原 COCO JSON。数据和权重不提交 Git。
+
+LPI 固定 640、无增强、通用预训练、FP32、seed40244023。Batch 为 R50 / RepViT / MNV4 / YOLO26 / 11 / v8 = 12 / 16 / 24 / 72 / 80 / 96，可用显存预检下限 20 GiB。OOM 不自动降 Batch，不得绕过 LPI 适配用通用 YOLO 入口。
+
+## 实验与证据保护
+
+- 运行目录 `runs/<DATASET>/<ID>__<NAME>/`；YOLO 为 `runs/yolo/<DATASET>/...`。已占用 ID 永不复用，创建时检查配置 / 索引 / 目录。smoke 不进正式排名。
+- 普通训练发现非空规范目录则退出且不改写；未完成实验显式 resume，检查 latest、last_checkpoint、配置、数据、状态。已完成实验不可恢复 / 延长。eval-only 与 resume 互斥。
+- 训练固定非负 seed；每个 STEPS 小于 MAX_ITER。更改 Batch 时同步记录 LR / 迭代 / warmup / milestones，已启动实验需新 ID。
+- 评价显式指定 best / latest / final 模型权重；预测列表永远不是模型权重。best 用于主评价；last_checkpoint 保持指向 latest 用于续训。评价输出为 UTC 时间戳子目录。
+- R50 现存目录有 `_orgin` 后缀。历史评价显式 `--run-dir` 并校验身份 / 冻结配置；不重命名旧目录、不创建兼容软链接。
+- 历史 config、log、metrics、权重、预测与指纹均不可追溯改写。注释也改变实现指纹；旧报告只证明当时内部一致性，不将旧预测改标为当前源码。
+- 生成器 resume 与评价 reuse 继续严格核验实现指纹；训练恢复核验配置 / 数据 / 状态 / checkpoint 并追加源码快照。初始化指纹仅首次预训练成功加载后写入，恢复不覆盖、不补造。
+- SAR/PANDA 正式训练先提交再逐个启动；LPI 允许先训练验证再提交，保存未提交源码快照，不使用自动正式队列。
+- summary 增量保留缺失历史；状态与文件可用性分开，未知为 null 并注明原因；新评价不自动替换固定六模型主批次。自动汇总失败只报告，不能改变训练完成状态。
+
+## 验证与维护
+
+普通文档修改做链接、数值和 diff 检查；入口 / 索引变更需保护行为测试。涉及模型执行时按导入 → 构建 / shape / 权重 → 独立测试 ID 短训练 → 正式实验递进，本次文档整理不启动正式训练。
 
 ```bash
 conda activate Difdet
-python -c "import torch, torchvision, fvcore, pycocotools, timm; print(torch.__version__, torch.cuda.is_available())"
-python -c "import detectron2; from detectron2 import _C; print(detectron2.__file__, _C.__file__)"
-```
-
-运行 YOLO 对比实验前改为验证独立环境：
-
-```bash
-conda activate yolo
 export PYTHONNOUSERSITE=1
-python -c "import torch, ultralytics; print(torch.__version__, torch.cuda.is_available(), ultralytics.__version__)"
-```
-
-当前固定口径为 PyTorch `2.9.1+cu128`、Ultralytics `8.4.91`；`yolo` 环境不用于导入本仓库 Detectron2。
-
-`Difdet` 已于 2026-07-23 完成 Batch 16、20 iter 的 `sar-test-001` 冒烟训练；当前 `_C` 为 CPU-only，普通 ROIAlign/NMS 由 TorchVision CUDA 实现。环境重建与限制见 `docs/实验日志.md`。
-
-## 项目定位
-
-本仓库是 DiffusionDet 的本地研究分支，主要研究：
-
-- SAR 船舶单类别检测；
-- PANDA 四类别检测；
-- ResNet-50、ResNet-18、MobileNetV4 与 RepViT 的精度/体量权衡；
-- 六级动态头共享、`timm` 轻量 backbone、扩散采样和查询一致蒸馏；
-- 固定基线后的单因素模型与训练策略消融。
-- YOLO26n、YOLO11n 与 YOLOv8n 的统一预训练 SAR 对比。
-
-核心入口：
-
-| 路径 | 用途 |
-| --- | --- |
-| `train_net.py` | 训练、恢复、评估 |
-| `experiment_manager.py` | 实验元数据校验、目录保护、清单生命周期 |
-| `diffusiondet/datasets.py` | SAR/PANDA 集中注册 |
-| `configs/experiments/` | 本地历史、基线与消融配置 |
-| `configs/yolo/sar_ship/` | SAR YOLO 数据描述与三代 nano 训练配置 |
-| `tools/prepare_sar_yolo_dataset.py` | 从原始 SAR COCO 标注幂等生成 YOLO TXT 标签和图片硬链接 |
-| `tools/evaluate_yolo_coco.py` | 把 YOLO 预测映射回原始 ID 并执行统一 COCOeval |
-| `docs/实验日志.md` | 结果、假设、限制和后续队列的唯一人工日志 |
-| `runs/` | 本地结果和权重；被 Git 忽略 |
-
-上游 COCO/LVIS 配置保留在 `configs/` 根目录，不应为了本地实验批量改写。
-
-## 数据集
-
-新增五类雷达时频仿真工具位于 `dataser_process/`，说明与一键生成命令见
-`docs/数据集说明.md`。默认输出 `LPI_COCO/`，不提交数据。
-设计为 99,000 张、LFM/NLFM/BPSK/BFSK/Frank 五类、−10～10 dB 共 11 档 SNR，
-train/val/test=39600/9900/49500，含 10% 纯噪声。2026-09-12 正式全量已通过只读核验：
-99,000 张图片、237,600 个框，300 张抽样重建哈希一致；已接入六模型配置与分 SNR 评价；截至2026-10-13，lpi-000/001/002与yolo-lpi-001/002/003均完成训练及best统一评价。纯噪声不赋 SNR；虚警率按纯噪声观测窗 FP/(FP+TN) 统计，
-不能混用错误框数与负图片数。生成器使用 `Difdet` 的 Python 与 CPU，不使用 YOLO 环境。
-
-实际本地目录：
-
-- `SAR_COCO_ship/`：31,783 张训练图、7,946 张验证图，单类 `ship`；
-- `panda_coco_data/`：3,925 张训练图、562 张验证图，四类别。
-
-YOLO 训练继续复用 `SAR_COCO_ship/train2017` 与 `val2017` 图片；生成的 TXT 标签、图片硬链接和数据清单位于被 Git 忽略的 `SAR_COCO_ship/yolo/`，不得改写原始 COCO JSON。这里不能使用目录软链接，因为 Ultralytics 会解析真实路径并丢失 `/images/` 标签映射语义。
-
-`diffusiondet/datasets.py` 会基于仓库根目录同时注册：
-
-- `sar_ship_train` / `sar_ship_val`
-- `panda_yolo_train` / `panda_yolo_val`
-
-禁止再靠注释注册语句切换数据集。数据集和权重均不提交 Git。
-
-## 实验目录与 ID
-
-目录由 `EXPERIMENT.*` 自动解析：
-
-```text
-runs/<DATASET>/<ID>__<NAME>/
-```
-
-当前 ID：
-
-- `sar-000`：历史 R50/256；
-- `sar-001`：历史 R18/128，AP 66.94，`SEED=-1`；
-- `sar-002`：历史 R18/64，调度无效；
-- `sar-003`：历史 MobileNetV4-Small；
-- `sar-004`：历史 MobileNetV4-Medium；
-- `sar-005`：已完成的固定种子、多尺度 Batch 25 基线，AP 58.84；目录名与实际 Batch/Iter 不一致，以冻结配置为准；
-- `sar-006`：已完成的固定 256 可重复基线，最佳 AP 67.77，沿用 `sar-005` 的 Batch 25 和 254264 iter；
-- `sar-test-001`：已完成的 RTX 2080 Ti Batch 16 / 20 iter 冒烟，不含 AP；
-- `sar-007`～`sar-010`：本地 MobileNetV4 与 head sharing 的 20k screening，均已淘汰；
-- `sar-011`：标准 MobileNetV4 scratch 50k 对照，已淘汰；
-- `sar-012`：标准 MobileNetV4 预训练 50k finalist，AP 57.36、6.04M 参数；
-- `sar-013`：RepViT-M0.9 预训练 50k finalist，AP 61.98、9.44M 参数；
-- `sar-014`：查询一致蒸馏 50k screening，AP 60.36，已淘汰；
-- `sar-015` / `sar-016`：两名 finalist 的固定种子完整训练均已完成，最佳 AP 分别为 67.8786 / 67.2254；
-- `panda-000`：历史 PANDA 四类别基线。
-- `yolo-sar-001`：计划中的 YOLO26n 预训练统一对比；
-- `yolo-sar-002`：计划中的 YOLO11n 预训练统一对比；
-- `yolo-sar-003`：计划中的 YOLOv8n 预训练统一对比。
-
-下一未占用正式 DiffusionDet SAR 序号为 `sar-017`，下一测试序号为 `sar-test-002`，下一 YOLO 对比序号为 `yolo-sar-004`。YOLO 使用独立编号，不占用 `sar-NNN`。正式 DiffusionDet ID 使用 `<dataset>-NNN`，测试实验直接使用 `<dataset>-test-NNN`；测试 ID 只用于 smoke，不进入正式实验排名。NAME 只允许小写字母、数字和连字符，不得包含 AP 或结论。
-
-历史迁移映射只在 `docs/实验日志.md` 和 `tools/migrate_historical_runs.py` 中维护；不要恢复旧 `output*` 目录或创建兼容软链接。
-
-## 运行安全规则
-
-- 普通非 resume 训练发现规范目标目录非空时会打印绝对路径并正常退出，不会改写原结果；未完成实验必须显式使用 `--resume`。
-- `--resume` 只允许在已有规范目录中使用，且 `last_checkpoint` 必须指向现有检查点。
-- `--eval-only` 不能与 `--resume` 同时使用。
-- 评估必须通过命令行显式指定 `MODEL.WEIGHTS`，文件名只允许 `model_final.pth`、`model_latest.pth` 或 `model_best.pth`。
-- `inference/instances_predictions.pth` 是逐图预测列表，永远不是模型权重。
-- 评估输出自动进入 `<run>/evaluations/<UTC时间戳>/`。
-- 所有训练和 `--resume` 都必须固定非负 `SEED`，默认 `40244023`；评估旧配置时不检查训练种子。
-- 所有训练和 `--resume` 的每个 `SOLVER.STEPS` 必须小于 `SOLVER.MAX_ITER`；评估旧配置时允许保留历史调度错误。
-- `SOLVER.CHECKPOINT_RETENTION=latest` 会周期性覆盖 `model_latest.pth`；启用 `TEST.BEST_CHECKPOINT` 时按验证指标覆盖 `model_best.pth`，`last_checkpoint` 仍必须指向 latest 以用于续训。
-- 不修改历史 `config.yaml`、`log.txt`、`metrics.json` 和权重；运行清单使用 schema v2 的 `description` 汇总说明，新结论写入实验日志。
-
-`sar-015`、`sar-016` 已完成，不得原地重跑、恢复或延长。SAR/PANDA 正式训练沿用提交后逐个启动的规则；LPI 按用户 2026-09-12 的新要求允许先训练验证再提交，保存源码快照，不使用自动正式训练队列。YOLO 对比须先按 `docs/实验日志.md` 第 5.7 节准备数据，再分别运行：
-
-```bash
-yolo detect train cfg=configs/yolo/sar_ship/yolo-sar-001-yolo26n-pretrained.yaml
-yolo detect train cfg=configs/yolo/sar_ship/yolo-sar-002-yolo11n-pretrained.yaml
-yolo detect train cfg=configs/yolo/sar_ship/yolo-sar-003-yolov8n-pretrained.yaml
-```
-
-标准复评：
-
-```bash
-python train_net.py --num-gpus 1 \
-  --config-file configs/experiments/sar_ship/sar-001.yaml \
-  --eval-only \
-  MODEL.WEIGHTS runs/sar_ship/sar-001__r18-fpn128-h128-bs16-it397288-scratch/model_final.pth
-```
-
-## 消融规范
-
-新消融配置使用可选的统一说明字段：
-
-```yaml
-EXPERIMENT:
-  ID: "sar-XYZ"
-  NAME: "..."
-  DATASET: "sar_ship"
-  DESCRIPTION: "以 sar-006 为对照，将 NUM_PROPOSALS 从 500 改为 300，用于检验减少 proposal 对精度和开销的影响。"
-  OUTPUT_ROOT: "./runs"
-```
-
-`DESCRIPTION` 是不参与运行逻辑的可选自由文本，建议简要写明对照实验、主要改动、目的和重要限制。一次实验只验证一个假设；FPN/HIDDEN 等因结构兼容必须一起变化时，可作为一个“检测头宽度”概念因素，并在 `DESCRIPTION` 和日志中说明。不要在模型源码中按实验 ID 写条件分支；应新增语义清晰的配置开关并保持默认行为不变。
-
-当前 DiffusionDet 顺序：需要跨种子复现时另建从 `sar-017` 开始的新配置，先复现 `sar-015`，再按资源决定是否复现 `sar-016`。YOLO 对比按 `yolo-sar-001`～`yolo-sar-003` 顺序独立执行。若正式结果仍不满足目标，再以正式最佳结果为基线依次检查 proposal 数、sample step、输入尺度/裁剪和损失权重。
-
-## 历史结果速查
-
-| ID | 数据集 | 参数量 | AP | 关键限制 |
-| --- | --- | ---: | ---: | --- |
-| `sar-000` | SAR | 110.67M | 64.53 | 冻结配置的权重字段曾被失败评估覆盖 |
-| `sar-001` | SAR | 34.49M | 66.94 | `SEED=-1` |
-| `sar-002` | SAR | 17.88M | 60.96 | `STEPS > MAX_ITER`，状态 `invalid` |
-| `sar-003` | SAR | 7.70M | 54.96 | 无端侧速度证据 |
-| `sar-004` | SAR | 20.58M | 57.61 | 延长训练后 milestones 未重算 |
-| `sar-005` | SAR | 34.46M | 58.84 | 固定种子但为 Batch 25、多尺度，不是 `sar-001` 严格复现 |
-| `sar-006` | SAR | 34.46M | 67.77 | 固定种子、Batch 25、固定 256；当前可重复基线 |
-| `sar-012` | SAR screening | 6.04M | 57.36 | 50k、单种子、未进入 LR milestones；正式候选 |
-| `sar-013` | SAR screening | 9.44M | 61.98 | 50k、单种子、未进入 LR milestones；正式候选 |
-| `sar-014` | SAR screening | 9.44M | 60.36 | 蒸馏低于无蒸馏学生，已淘汰 |
-| `sar-015` | SAR | 9.44M | 67.88 | 单种子；当前 10M 以下精度优先方案 |
-| `sar-016` | SAR | 6.04M | 67.23 | 单种子；当前体量与验证速度优先方案 |
-| `panda-000` | PANDA | 110.67M | 13.24 | 四类别，不可与 SAR 横比 |
-
-最终指标读取metrics.json最后一条bbox/AP并与log.txt复核；最佳指标另外核对best_checkpoint.json和实际best权重。LPI论文主表采用固定best统一test，参数为融合前model.parameters()；历史state_dict全张量元素数另列。
-
-## 修改位置
-
-- backbone：`diffusiondet/mobilenetv4.py`、`diffusiondet/timm_backbone.py`、`detectron2/modeling/backbone/resnet.py`
-- FPN：`detectron2/modeling/backbone/fpn.py`
-- 检测器/采样：`diffusiondet/detector.py`
-- 动态头：`diffusiondet/head.py`
-- 损失：`diffusiondet/loss.py`
-- 数据映射和增强：`diffusiondet/dataset_mapper.py`
-- 实验安全规则：`experiment_manager.py`
-- 分层筛选：`tools/run_under10m_screening.py`、`tools/run_under10m_remaining_screening.py`
-- 正式配置：`configs/experiments/sar_ship/sar-015-under10m-repvit-full-seed40244023.yaml`、`sar-016-under10m-timm-mnv4-full-seed40244023.yaml`
-- 数据注册：`diffusiondet/datasets.py`
-- YOLO 配置与数据桥接：`configs/yolo/sar_ship/`、`tools/prepare_sar_yolo_dataset.py`
-- YOLO 统一评估：`tools/evaluate_yolo_coco.py`
-
-完成实验或修正关键事实后，更新 `docs/实验日志.md`；若影响上手方式，同时更新数据/分析文档中受影响的说明和 README。
-
-## 验证层级
-
-静态验证：
-
-```bash
-/home/troy/anaconda3/envs/Difdet/bin/python -m unittest discover -s tests -p 'test_*.py' -v
-python3 tools/validate_experiment_configs.py
-python3 tools/migrate_historical_runs.py --verify
-python3 tools/prepare_sar_yolo_dataset.py --check-only
+python -m unittest discover -s tests -p 'test_*.py' -v
+python -m unittest discover -s dataser_process/tests -p 'test_*.py' -v
+python tools/validate_experiment_configs.py
+python tools/summarize_experiments.py --check
+python tools/prepare_sar_yolo_dataset.py --check-only
+python tools/migrate_historical_runs.py --verify
+python tools/check_project_docs.py
 git diff --check
 ```
 
-激活 `Difdet` 后按风险递进：
+代码可读性重构须保留公开签名、配置键、注册名、state_dict 键 / shape、参数共享、随机调用和算子次序；先保存改前源码，再用 `tools/verify_readability_refactor.py` 在临时目录比较输出、损失、梯度、一次优化更新、RNG 与仿真图像 / 标签，不等价则撤回。
 
-1. 导入配置、注册数据集并查询 Catalog；
-2. 构建模型，检查特征名/shape 和 checkpoint 加载；
-3. 用全新测试 ID 做短迭代 smoke test；`sar-test-001` 已完成，不得覆盖；
-4. 正式训练或时间戳目录复评。
+完成实验或修正关键事实后刷新 summary，并更新实验日志的一条简短维护记录；影响上手时同步 README，影响数据或研究结论时更新对应段落。`--update-docs` 只改 README / 日志的标记表格，人工结论由事实审核后维护。
 
-`sar-test-001` 的 R18/FPN128 Batch 16 实测峰值显存为 12,626 MB；`sar-006` 固定 256 Batch 25 的完整训练峰值为 15,620 MB。历史其他结构曾达 24–27 GB。正式训练前仍需检查显存；调整 Batch 时按复现记录同步缩放学习率、MAX_ITER、WARMUP_ITERS 和 STEPS；已启动实验必须使用新 ID。LPI 本轮在首次正式启动前完成 Batch 校准，保留原 planned ID。
+## 后续 AI 必须遵守的文档要求
 
-## LPI 六模型：2026-10-13当前状态
+> 除面向 AI 的上下文文档和实验日志外，所有面向人的项目文档必须简洁明了、重点突出，让读者快速了解实验内容、当前进展和关键结论。避免重复叙述、无关细节和结果堆砌；详细配置、完整指标与溯源证据通过链接查阅。新增内容应整合、替换已有表述，避免持续追加造成冗杂。
 
-- lpi-000/001/002分别为原始R50、RepViT-M0.9、标准MNV4；yolo-lpi-001/002/003为YOLO26n/11n/v8n。六者全部完成200epoch与best统一val/test评价，不得原地重跑、恢复或延长。
-- test AP依次92.4616%、93.5208%、93.4801%、89.6468%、89.5376%、89.1073%；参数110557686/9438953/6038121/2505750/2590815/3011823，统一融合前model.parameters()，含冻结参数、不含buffers。历史SAR state_dict元素数单独标注。
-- lpi-000最佳原生val AP92.3150%（best_iter379499），最终91.8125%；主对比用best统一test，不能混用原生val或SAR数值。
-- 六者f1工作点背景均0/4950、95%上限0.0006050153；low_fa下R50/YOLO26为1、YOLO11为3，其余0。R50/MNV4 low_fa的FP_obj为95806/21706，必须与背景窗Pfa分开。无法认证Pfa<10⁻⁶。
-- 数据注册lpi_train/val/test，COCO image_root为LPI_COCO；五类、640、无增强、保留空标注、通用预训练、FP32、seed40244023。生成器使用Difdet Python与CPU，不使用YOLO环境。
-- 一键入口tools/train_lpi.sh与tools/evaluate_lpi.sh；训练支持--resume/--check-only。默认允许脏工作区且保存源码快照；--require-clean-git为可选严格模式。逐个启动，不自动组正式队列。
-- 校准Batch为R50 12、RepViT16、MNV4 24、YOLO26/11/v8 72/80/96；可用显存预检下限20GiB。OOM禁止自动降Batch；不能用通用yolo detect train绕过lpi_yolo适配。
-- lpi_predict固定逐图输入/顺序/seed，导出完整覆盖；lpi_metrics在val冻结f1/low_fa、test给出11档SNR×类别AP/Pd、背景Pfa和单侧95%上限；JSON/CSV为0～1。
-- lpi-000直接继承原R50配置：FPN/HIDDEN256、六级独立头、500 proposals、ImageNet、FREEZE_AT=2、无蒸馏。Batch12/LR1.68e-5/660000iter/warmup2083/steps462000,594000，每16500iter验证。
-- 初始化指纹只在首次预训练成功加载后写入；恢复不覆盖、不补造初始化记录。R50不能按timm默认名称记录，也不能跳过预训练。
-- 容量与原生链路证据为lpi-test-008/009，目录不得覆盖；下个未占用测试编号lpi-test-010、YOLO测试yolo-lpi-test-012，执行前复查实际目录；下个正式LPI从lpi-003开始。
-- 论文主对比固定于docs/reports/lpi-six-models-20261013/comparison.json中的六次评价；旧四模型资源是2026-09-28历史截点，保留原汇总/图表，不覆盖。
-
-## 文档与可读性维护
-
-- docs顶层仅保留实验日志、数据集说明、改进过程与实验结果分析、question.md；根README是简短入口，AGENTS是操作规则，reports保存数据/图表/生成资源。
-- 模型中文说明区分原生框扩散、本地骨干/共享/采样/蒸馏及实验保障，与分析文档的动机—配置—代码—实验映射对应。低秩/额外neck/flow等未采用方案不可写成已实现创新。
-- 重构以数据流直观为准：展开密集语句、改善局部命名、删除冗余条件；不为了缩短代码增加重复包装。保留公开签名、配置键、模块注册名、state_dict键/shape、参数共享、随机调用及算子次序。
-- 先保存改前源码，再固定输入比较输出、损失、梯度、一次优化更新、RNG与仿真图像/标签；不等价的执行逻辑改动撤回。工具为tools/verify_readability_refactor.py，使用临时目录，不创建正式运行。
-- 注释也改变生成器/推理源码指纹。历史报告核验记录内部一致性，不将旧预测改标为当前源码；训练恢复保持配置/数据/状态/checkpoint检查并记录每次源码快照；生成器--resume和评价--reuse继续严格核验实现指纹，禁止放宽或伪造旧指纹。
-- 完整测试使用Difdet Python：tests当前覆盖模型/实验/评价，dataser_process/tests覆盖仿真不变量。系统python3适用于无ML依赖的静态验证。
-- 本机缺失runs/panda/panda-000__r50-fpn256-h256-bs16-it49063-pretrain；migrate_historical_runs.py --verify当前因此失败。记录证据缺失，不伪造目录或静默跳过。
+实验日志可以详尽，但总览必须清楚、条目统一、证据可定位。README 负责使用，实验日志负责事实，分析文档负责问题—方案—证据—局限，数据说明负责定义；阶段章节只作导航，不重复逐项记录。维护改动用“日期＋一句话概括＋必要链接”。规范已持久化于实验日志第 6.1 节，后续 AI 同样执行。

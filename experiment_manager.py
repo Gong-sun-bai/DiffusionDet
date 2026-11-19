@@ -557,3 +557,10 @@ def finish_experiment(
                 "results": _json_safe(results),
             },
         )
+    # Index failures must never change the completed experiment's status.
+    try:
+        from tools.summarize_experiments import safe_refresh
+        safe_refresh(context.repository_root)
+    except Exception as index_error:
+        import warnings
+        warnings.warn(f"实验索引未更新，运行记录已保存：{index_error}", RuntimeWarning)

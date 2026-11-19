@@ -1,0 +1,147 @@
+{
+  "date": "2026-11-19",
+  "project_tests": {
+    "status": "passed",
+    "count": 135
+  },
+  "simulation_tests": {
+    "status": "passed",
+    "count": 15
+  },
+  "config_validation": {
+    "status": "passed",
+    "yaml_count": 40
+  },
+  "summary": {
+    "status": "passed",
+    "experiment_count": 50,
+    "fixed_six_model_metrics": "exactly_equal_to_original_comparison.json"
+  },
+  "archive": {
+    "status": "passed",
+    "count": 5,
+    "checks": "original Git source hash and archived content hash"
+  },
+  "smokes": {
+    "lpi-test-010": {
+      "status": "completed",
+      "elapsed_seconds": 25.716038074344397,
+      "evidence": "runs/lpi/lpi-test-010__img640-short-smoke/smoke_summary.json",
+      "scope": "仅短训练与8图val/8图test链路，不用于正式指标"
+    },
+    "yolo-lpi-test-012": {
+      "status": "completed",
+      "elapsed_seconds": 20.066839354112744,
+      "evidence": "runs/yolo/lpi/yolo-lpi-test-012__img640-short-smoke/smoke_summary.json",
+      "scope": "仅短训练与8图val/8图test链路，不用于正式指标"
+    }
+  },
+  "demo": {
+    "status": "passed",
+    "model": "lpi-001 best",
+    "two_process_json_identical": true,
+    "detections": 5,
+    "existing_output_rejected_without_change": true,
+    "output": "/tmp/diffusiondet-demo-ehdmb8kd"
+  },
+  "installation": {
+    "scope": "Existing Conda environments cloned into /tmp; temporary vendored Detectron2 source rebuilt. No original environment or repository extension modified.",
+    "difdet": {
+      "environment": "/tmp/diffusiondet-docs-verify-difdet",
+      "torch_runtime": "2.10.0+cu128",
+      "torch_distribution_metadata": "2.10.0",
+      "torchvision_runtime": "0.25.0+cu128",
+      "timm": "1.0.24",
+      "cpu_extension_build": "passed",
+      "extension_source_root": "/tmp/diffusiondet-docs-verify-source",
+      "cuda_roi_align": "passed",
+      "cuda_nms": "passed",
+      "pip_check": "passed"
+    },
+    "yolo": {
+      "environment": "/tmp/diffusiondet-docs-verify-yolo",
+      "torch_runtime": "2.9.1+cu128",
+      "torchvision_runtime": "0.24.1+cu128",
+      "ultralytics": "8.4.91",
+      "pinned_requirement_satisfaction": "passed (--no-index install, cloned dependencies)",
+      "pip_check": "passed",
+      "cuda_available": true
+    },
+    "new_machine_installation": {
+      "status": "not_completed",
+      "official_cu128_index": "confirmed torch 2.10.0+cu128 is available",
+      "reason": "Exact official wheel download was stopped after 3.4 MB of 916.7 MB at 81.8 kB/s (estimated 3 hours). Existing environment uses a PyPI metadata version of 2.10.0 with the same runtime cu128 version. No claim of a fresh network installation."
+    },
+    "entrypoint_tests": {
+      "count": 8,
+      "status": "passed",
+      "log": "/tmp/diffusiondet-docs-entrypoint-tests.log"
+    },
+    "original_extension_sha256_check": "passed",
+    "logs": [
+      "/tmp/diffusiondet-docs-install-build.log",
+      "/tmp/diffusiondet-docs-install-clone.log",
+      "/tmp/diffusiondet-docs-install-cu128.log",
+      "/tmp/diffusiondet-docs-install-difdet-check.log",
+      "/tmp/diffusiondet-docs-install-difdet-import.log",
+      "/tmp/diffusiondet-docs-install-difdet-pip.log",
+      "/tmp/diffusiondet-docs-install-torch-index.log",
+      "/tmp/diffusiondet-docs-install-yolo-check.log",
+      "/tmp/diffusiondet-docs-install-yolo-clone.log",
+      "/tmp/diffusiondet-docs-install-yolo-import.log",
+      "/tmp/diffusiondet-docs-install-yolo-pip.log"
+    ]
+  },
+  "relocation": {
+    "temporary_checkout": "/tmp/diffusiondet-relocation-lx2qh7w3",
+    "scope": "复制当前源码；沿用显式Python与只读数据链接；从仓库外执行新ID创建、动态发现与预检；未启动训练",
+    "commands": [
+      {
+        "command": [
+          "/usr/bin/python3",
+          "/tmp/diffusiondet-relocation-lx2qh7w3/tools/new_lpi_experiment.py",
+          "--from",
+          "lpi-001",
+          "--id",
+          "lpi-003"
+        ],
+        "exit_code": 0,
+        "output": "配置已创建：configs/experiments/lpi/lpi-003.yaml；训练须另行显式启动。\n"
+      },
+      {
+        "command": [
+          "/usr/bin/python3",
+          "/tmp/diffusiondet-relocation-lx2qh7w3/tools/lpi_train.py",
+          "--help"
+        ],
+        "exit_code": 0,
+        "output": "usage: lpi_train.py [-h] [--resume] [--check-only] [--require-clean-git]\n                    {lpi-000,lpi-001,lpi-002,lpi-003,yolo-lpi-001,yolo-lpi-002,yolo-lpi-003}\n\nRun one LPI experiment, with explicit environment, provenance and resume\nguards.\n\npositional arguments:\n  {lpi-000,lpi-001,lpi-002,lpi-003,yolo-lpi-001,yolo-lpi-002,yolo-lpi-003}\n\noptions:\n  -h, --help            show this help message and exit\n  --resume\n  --check-only          检查环境、配置和数据，不启动训练、不要求干净 Git\n  --require-clean-git   可选：要求提交全部修改后才训练；默认允许先验证再提交\n"
+      },
+      {
+        "command": [
+          "bash",
+          "/tmp/diffusiondet-relocation-lx2qh7w3/tools/train_lpi.sh",
+          "lpi-003",
+          "--check-only"
+        ],
+        "exit_code": 0,
+        "output": "静态配置验证通过：解析 41 个 YAML，检查 23 个 DiffusionDet 实验 ID 和 6 个 YOLO 实验 ID（含 3 个 LPI）。\n{\"torch\": \"2.10.0+cu128\", \"cuda\": true, \"device\": \"NVIDIA GeForce RTX 2080 Ti\", \"torchvision\": \"0.25.0+cu128\", \"timm\": \"1.0.24\", \"detectron2\": \"/tmp/diffusiondet-relocation-lx2qh7w3/detectron2/__init__.py\", \"extension\": \"/tmp/diffusiondet-relocation-lx2qh7w3/detectron2/_C.cpython-310-x86_64-linux-gnu.so\", \"free_memory_mb\": 21223.9375, \"total_memory_mb\": 21999.0625}\n{'manifest_sha256': '1865dd7f799e4535c9f6bb5f89c97b7ed10737b7c68360d522e27ec6a1efc932', 'counts': {'train': (39600, 95040, 3960), 'val': (9900, 23760, 990), 'test': (49500, 118800, 4950)}}\n"
+      }
+    ]
+  },
+  "sar_data_check": "passed_read_only",
+  "lpi_preflight": "passed_read_only",
+  "documents": "links and anchors passed",
+  "historical_migration": {
+    "status": "failed_missing_evidence",
+    "missing": "runs/panda/panda-000__r50-fpn256-h256-bs16-it49063-pretrain",
+    "action": "未伪造目录或跳过"
+  },
+  "protection": {
+    "formal_training_started": false,
+    "six_model_full_evaluation_rerun": false,
+    "user_report_directory": "docs/reports/lpi-progress-20261022/ preserved",
+    "git_commit_or_push": false
+  },
+  "temporary_environment_cleanup": "临时克隆环境、构建源码和迁移副本已清理；命令/构建日志与demo产物保留在/tmp，核验结果已持久化。"
+}

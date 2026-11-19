@@ -1,0 +1,66 @@
+{
+  "report_date": "2026-10-22",
+  "status": "passed",
+  "main_numeric_cells_checked": 42,
+  "operating_models_checked": 6,
+  "training_models_checked": 6,
+  "figure_count": 11,
+  "unchanged_source_png_count": 20,
+  "canonical_matching_examples": {
+    "difficult": {
+      "lpi-000": {
+        "TP": 5,
+        "FP": 1,
+        "FN": 0
+      },
+      "lpi-001": {
+        "TP": 5,
+        "FP": 0,
+        "FN": 0
+      },
+      "lpi-002": {
+        "TP": 4,
+        "FP": 0,
+        "FN": 1
+      },
+      "yolo-lpi-001": {
+        "TP": 3,
+        "FP": 1,
+        "FN": 2
+      }
+    },
+    "success": {
+      "lpi-000": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0
+      },
+      "lpi-001": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0
+      },
+      "lpi-002": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0
+      },
+      "yolo-lpi-001": {
+        "TP": 1,
+        "FP": 0,
+        "FN": 0
+      }
+    }
+  },
+  "doc_links_and_anchors": "passed",
+  "source_summary_sha256": "f52101600a7e6851f388e66f6429213f2ba99377292f0a70e7d6f47986a7225c",
+  "report_sha256": "f289b5ece494ec1f8bb5262ff9313db100408c944db7de2ae2f187d3269ef044",
+  "evidence_sha256": "3f5d30c9d7a5393be49305b787946345f6fc0970feeb2c1229faf26e4b5cfef1",
+  "python_syntax": "passed",
+  "font_rendering": "11 figures generated with UserWarning treated as error",
+  "visual_review": "11 figures inspected",
+  "scope": "文档与绘图验收；未运行正式模型训练、推理或重算总体COCOeval。",
+  "source_png_against_frozen_shards": "20/20 passed",
+  "final_visual_review": "11组图已检查；重叠标签与等比例预测裁剪修正后复查通过",
+  "git_diff_check": "passed"
+}

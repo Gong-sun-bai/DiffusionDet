@@ -22,6 +22,7 @@ from tools.lpi_common import (
     read_json,
     check_dataset,
     resolved_config,
+    runtime_yolo_data,
 )
 
 
@@ -106,6 +107,7 @@ def train_yolo(config, resume=False, preflight=None):
         trainer._oom_retries = 3
         actual = {
             "optimizer": type(trainer.optimizer).__name__,
+            "parameter_count_before_fusion": sum(p.numel() for p in trainer.model.parameters()),
             "accumulate": trainer.accumulate,
             "nominal_batch_size": trainer.args.nbs,
             "batch": trainer.batch_size,
@@ -150,7 +152,7 @@ def train_yolo(config, resume=False, preflight=None):
         else:
             args = {k: v for k, v in cfg.items() if k not in {"model", "mode", "task"}}
             args["project"] = str((ROOT / cfg["project"]).resolve())
-            args["data"] = str((ROOT / cfg["data"]).resolve())
+            args["data"] = str(runtime_yolo_data(ROOT / cfg["data"]))
             args["augmentations"] = []
             model.train(trainer=LpiDetectionTrainer, **args)
         r = read_json(record)
@@ -234,6 +236,9 @@ def worker(experiment_id, resume=False):
                 persist_preflight(preflight, provenance)
             else:
                 persist_preflight(preflight, run / f"lpi_preflight-{timestamp()}.json")
+        from tools.summarize_experiments import safe_refresh
+
+        safe_refresh(ROOT)
 
 
 def main():

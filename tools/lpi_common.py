@@ -6,6 +6,9 @@ import hashlib
 import json
 import math
 import os
+import re
+import shutil
+from collections.abc import Mapping
 from pathlib import Path
 import subprocess
 import sys
@@ -19,11 +22,63 @@ from tools.validate_experiment_configs import resolved_config
 DATA = ROOT / "LPI_COCO"
 NAMES = ["LFM", "NLFM", "BPSK", "BFSK", "Frank"]
 SEED = 40244023
-PYTHONS = {k: Path("/home/troy/anaconda3/envs") / k / "bin/python" for k in ("Difdet", "yolo")}
-CONFIGS = {
-    **{f"lpi-{i:03d}": ROOT / f"configs/experiments/lpi/lpi-{i:03d}.yaml" for i in (0, 1, 2)},
-    **{f"yolo-lpi-{i:03d}": ROOT / f"configs/yolo/lpi/yolo-lpi-{i:03d}.yaml" for i in (1, 2, 3)},
-}
+
+def environment_python(env):
+    """Resolve only the requested environment; importing static tools needs no Conda."""
+    variable = {"Difdet": "DIFFUSIONDET_PYTHON", "yolo": "YOLO_PYTHON"}[env]
+    override = os.environ.get(variable)
+    if override:
+        candidate = Path(override).expanduser().absolute()
+        if not candidate.is_file() or not os.access(candidate, os.X_OK):
+            raise ValueError(f"{variable} 不是可执行 Python：{candidate}")
+        return candidate
+    if Path(sys.prefix).name == env:
+        return Path(sys.executable).absolute()
+    conda = os.environ.get("CONDA_EXE") or shutil.which("conda")
+    if not conda:
+        # A direct env/bin/python invocation does not always initialize Conda's shell hook.
+        candidate = Path(sys.prefix).parent.parent / "bin/conda"
+        if candidate.is_file():
+            conda = str(candidate)
+    if not conda:
+        raise ValueError(f"找不到 Conda；请激活 {env} 或设置 {variable}")
+    environments = json.loads(subprocess.check_output([conda, "env", "list", "--json"], text=True))
+    matches = [Path(p) / "bin/python" for p in environments["envs"] if Path(p).name == env]
+    if len(matches) != 1 or not matches[0].is_file():
+        raise ValueError(f"无法唯一定位 Conda 环境 {env}；请设置 {variable}")
+    return matches[0]
+
+
+class EnvironmentPythons(Mapping):
+    def __getitem__(self, key):
+        return environment_python(key)
+
+    def __iter__(self):
+        return iter(("Difdet", "yolo"))
+
+    def __len__(self):
+        return 2
+
+
+def discover_configs(root=ROOT):
+    configs = {}
+    for directory, yolo in (("configs/experiments/lpi", False), ("configs/yolo/lpi", True)):
+        for path in sorted((Path(root) / directory).glob("*.yaml")):
+            cfg = resolved_config(path)
+            identity = cfg.get("name", "").split("__")[0] if yolo else cfg.get("EXPERIMENT", {}).get("ID", "")
+            pattern = r"yolo-lpi-\d{3}" if yolo else r"lpi-\d{3}"
+            if not re.fullmatch(pattern, identity):
+                if path.name != "dataset.yaml":
+                    raise ValueError(f"LPI 配置的实验 ID 无效：{path}")
+                continue
+            if identity in configs:
+                raise ValueError(f"重复 LPI 实验 ID：{identity}")
+            configs[identity] = path
+    return configs
+
+
+PYTHONS = EnvironmentPythons()
+CONFIGS = discover_configs()
 PROTOCOL = {
     "version": 1,
     "imgsz": 640,
@@ -106,6 +161,48 @@ def experiment(experiment_id):
     )
     weights = run / ("weights/best.pt" if yolo else "model_best.pth")
     return path, cfg, run.resolve(), weights
+
+
+def evaluation_run(experiment_id, run_dir):
+    """Explicit relocated historical run, authenticated without modifying its files."""
+    path, cfg, _, _ = experiment(experiment_id)
+    run = Path(run_dir).resolve()
+    if not run.name.startswith(experiment_id + "__"):
+        raise ValueError("运行目录与实验 ID 不一致")
+    frozen = run / "config.yaml"
+    if not frozen.is_file():
+        raise ValueError("运行目录缺少冻结 config.yaml")
+    old = resolved_config(frozen)
+    yolo = experiment_id.startswith("yolo-")
+    identity = old.get("name", "").split("__")[0] if yolo else old.get("EXPERIMENT", {}).get("ID")
+    if identity != experiment_id:
+        raise ValueError("冻结配置与实验 ID 不一致")
+    provenance = run / ("lpi_training.json" if yolo else "lpi_preflight.json")
+    if not provenance.is_file() or read_json(provenance).get("config_sha256") != digest(cfg):
+        raise ValueError("运行目录配置指纹不匹配")
+    # Frozen native configs include defaults; compare the source-config leaves as well.
+    from tools.validate_experiment_configs import flattened_leaves, normalized_value
+
+    leaves = flattened_leaves(old)
+    for key, value in flattened_leaves(cfg).items():
+        if key not in leaves or normalized_value(leaves[key]) != normalized_value(value):
+            raise ValueError(f"冻结配置不匹配：{key}")
+    weights = run / ("weights/best.pt" if yolo else "model_best.pth")
+    return path, cfg, run, weights
+
+
+def runtime_yolo_data(path):
+    """Materialize a repository-relative descriptor in cache, never in frozen data."""
+    import yaml
+
+    data = resolved_config(Path(path))
+    data["path"] = str((ROOT / data.get("path", "LPI_COCO")).resolve())
+    cache = ROOT / ".cache/lpi_data"
+    cache.mkdir(parents=True, exist_ok=True)
+    target = cache / (digest(data) + ".yaml")
+    if not target.exists():
+        target.write_text(yaml.safe_dump(data, allow_unicode=True, sort_keys=False))
+    return target
 
 
 def load_annotations(data_root, split):

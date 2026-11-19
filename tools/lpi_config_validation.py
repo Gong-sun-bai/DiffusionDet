@@ -34,7 +34,7 @@ def validate_lpi_configs(root):
                    'SOLVER.STEPS':(max_iter*7//10,max_iter*9//10),'SOLVER.WARMUP_ITERS':round(25000/batch),'SOLVER.AMP.ENABLED':False,
                    'SOLVER.CHECKPOINT_PERIOD':period,'SOLVER.CHECKPOINT_RETENTION':'latest',
                    'TEST.EVAL_PERIOD':period,'TEST.BEST_CHECKPOINT.ENABLED':True,'TEST.BEST_CHECKPOINT.METRIC':'bbox/AP'})
-    expected_data={'path':str(root/'LPI_COCO'),'train':'images/train','val':'images/val','test':'images/test','names':dict(enumerate(NAMES))}
+    expected_data={'path':'LPI_COCO','train':'images/train','val':'images/val','test':'images/test','names':dict(enumerate(NAMES))}
     if resolved_config(root/'configs/yolo/lpi/dataset.yaml')!=expected_data:
         raise ValueError('LPI YOLO 数据映射不一致')
     reference=None

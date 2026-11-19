@@ -1,7 +1,7 @@
 """One explicitly selected LPI model: tiny train, empty/mixed backward, export and metrics smoke.
 
 Never trains the formal experiment IDs. Example:
-  PYTHONNOUSERSITE=1 /home/troy/anaconda3/envs/Difdet/bin/python tools/smoke_lpi.py lpi-001 --test-id lpi-test-001
+  python tools/smoke_lpi.py lpi-001 --test-id lpi-test-NNN
 """
 
 from __future__ import annotations
@@ -30,6 +30,10 @@ from tools.lpi_common import (
     run_python,
     SEED,
 )
+
+
+ACTIVE_RUN = None
+ACTIVE_STARTED = None
 
 
 # 从正式数据只读抽样并硬链接图片/标签，覆盖极端 SNR、多类、多目标和纯噪声。
@@ -230,6 +234,8 @@ def backward_diagnostics(config, data_root, weights):
 
 
 def main():
+    global ACTIVE_RUN, ACTIVE_STARTED
+    ACTIVE_RUN = ACTIVE_STARTED = None
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("experiment_id", choices=CONFIGS)
     p.add_argument("--test-id", required=True)
@@ -289,6 +295,8 @@ def main():
     )
     if run.exists():
         raise ValueError(f"smoke 目录已存在：{run}")
+    ACTIVE_RUN = run
+    ACTIVE_STARTED = time.monotonic()
     if yolo:
         cfg.update(
             name=run.name,
@@ -397,5 +405,23 @@ def main():
     print(f"Smoke completed: {run}", flush=True)
 
 
+def cli():
+    try:
+        main()
+    except BaseException as error:
+        if ACTIVE_RUN is not None and ACTIVE_RUN.is_dir():
+            write_json(ACTIVE_RUN / "smoke_summary.json", {
+                "status": "interrupted" if isinstance(error, KeyboardInterrupt) else "failed",
+                "error": f"{type(error).__name__}: {error}",
+                "elapsed_seconds": time.monotonic() - ACTIVE_STARTED,
+                "warning": "链路验证未完成，不进入正式排名。",
+            })
+        raise
+    finally:
+        if ACTIVE_RUN is not None:
+            from tools.summarize_experiments import safe_refresh
+            safe_refresh(ROOT)
+
+
 if __name__ == "__main__":
-    main()
+    cli()
