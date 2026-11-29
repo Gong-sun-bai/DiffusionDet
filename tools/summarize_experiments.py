@@ -116,11 +116,13 @@ def run_directories(root):
 def source_files(run):
     names = ('experiment_manifest.json', 'result_summary.json', 'config.yaml', 'best_checkpoint.json',
              'metrics.json', 'log.txt', 'lpi_training.json', 'lpi_preflight.json', 'smoke_summary.json',
-             'profile_summary.json', 'lpi_initialization.json', 'results.csv', 'last_checkpoint', 'model_best.pth', 'weights/best.pt')
+             'profile_summary.json', 'flow_pilot_training.json', 'lpi_initialization.json',
+             'results.csv', 'last_checkpoint', 'model_best.pth', 'weights/best.pt')
     files = [run / name for name in names if (run / name).is_file()]
     files += sorted(run.glob('evaluations/*/experiment_manifest.json'))
     files += sorted(run.glob('evaluations/*/result_summary.json'))
     files += sorted(run.glob('evaluations/*/evaluation.json'))
+    files += sorted(run.glob('evaluations/*/flow_pilot.json'))
     files += sorted(run.glob('evaluations/*/report/metrics.json'))
     files += sorted(run.glob('evaluations/*/val/manifest.json'))
     files += sorted(run.glob('evaluations/*/test/manifest.json'))
@@ -269,6 +271,11 @@ def run_entry(run, base, root, fixed=None):
         e.update(kind='smoke', status=smoke['status'])
         e['timing'] = {'seconds': smoke.get('elapsed_seconds'), 'basis': 'smoke_end_to_end'}
         e['source_experiment'] = smoke.get('source_experiment')
+    if (run / 'flow_pilot_training.json').is_file():
+        pilot = read(run / 'flow_pilot_training.json')
+        e.update(kind='screening', source_experiment=pilot.get('source_experiment'))
+        if pilot.get('seconds') is not None:
+            e['timing'] = {'seconds': pilot['seconds'], 'basis': 'flow_pilot_training_elapsed'}
     if 'batch-profile' in run.name or (run / 'profile_summary.json').is_file():
         e['kind'] = 'profile'
         profile = read(run / 'profile_summary.json') if (run / 'profile_summary.json').is_file() else None

@@ -1,0 +1,36 @@
+[
+  {
+    "path": "笔记本的重要数据/成电数据/30号数据/1546/prt200tp30bw20default20210730154622.dat",
+    "read_bytes": 8388608,
+    "read_prefix_sha256": "5e681a8c82a054740e01fa122558cb1ffb1233f21441451fa4744440ee68a247",
+    "complete_frames": 57,
+    "first_header": {
+      "offset": 44048,
+      "header_bytes": 288,
+      "channel_fields": 4,
+      "bitwidth": 16,
+      "frame_len": 18000
+    },
+    "channel": "first real ADC field, as local signleRun.m",
+    "sampling_rate_status": "script value; hardware confirmation pending",
+    "assumed_fs_hz": 200000000.0,
+    "samples_decoded": 1026000,
+    "finite": true,
+    "diagnostic_crop_start_sample": 18056,
+    "diagnostic_crop_us": 100,
+    "int16_rail_fraction": 0.0
+  },
+  {
+    "path": "实测数据/20241215morning/RPA_LFM_34_b5Mhz_0.bin",
+    "read_bytes": 2097152,
+    "read_prefix_sha256": "d9636a09545efc46cdd5277999e2ef838330497323a6c0b8260107f78cdfe70f",
+    "channel": "I0+jQ0, fields 8 and 7",
+    "sampling_rate_status": "script value; hardware confirmation pending",
+    "assumed_fs_hz": 125000000.0,
+    "samples_decoded": 131072,
+    "finite": true,
+    "diagnostic_crop_start_sample": 47437,
+    "diagnostic_crop_us": 100,
+    "int16_rail_fraction": 0.0
+  }
+]

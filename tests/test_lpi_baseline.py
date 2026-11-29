@@ -69,6 +69,7 @@ class LpiBaselineTests(unittest.TestCase):
             self.assertEqual(record['initial_weights_sha256'], sha256(source))
             self.assertEqual(record['effective_backbone_state_sha256'], initialization_record(cfg, trainer.model)['effective_backbone_state_sha256'])
             self.assertNotEqual(record['effective_backbone_state_sha256'], before['effective_backbone_state_sha256'])
+            self.assertNotEqual(record['effective_parameter_state_sha256'], before['effective_parameter_state_sha256'])
             trainer.resume_or_load(resume=True)
             self.assertEqual(path.read_bytes(), original)
             path.unlink()

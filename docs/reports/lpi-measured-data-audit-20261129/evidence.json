@@ -1,0 +1,3849 @@
+{
+  "date": "2026-11-29",
+  "source_root": "/media/troy/移动",
+  "scope": "read-only audit; no disk scripts executed; no model inference or training",
+  "candidate_csv_rows": 639,
+  "candidate_priority_counts": {
+    "条件候选": 279,
+    "补充待核": 5,
+    "P1": 8,
+    "背景待溯源": 1,
+    "待分类": 233,
+    "未知波形": 43,
+    "P2": 68,
+    "条件候选（仅包内清点）": 2
+  },
+  "checks": {
+    "validate_experiment_configs": {
+      "exit_code": 0,
+      "message": "41 YAML, 23 DiffusionDet IDs and 6 YOLO IDs checked"
+    },
+    "summarize_experiments_check": {
+      "exit_code": 0,
+      "experiments": 56
+    },
+    "migrate_historical_runs_verify": {
+      "exit_code": 1,
+      "missing": "runs/panda/panda-000__r50-fpn256-h256-bs16-it49063-pretrain"
+    }
+  },
+  "source_evidence": [
+    {
+      "path": "/media/troy/移动/笔记本的重要数据/成电数据/30号数据/uestc_offline/uestc_app/signleRun.m",
+      "original_file_sha256": "ebf0b54439f4a13a3a8b852b1d6a754eb099767652a50d10e612f571b8de6b56",
+      "line_basis": "decoded source lines",
+      "excerpts": [
+        {
+          "line": 8,
+          "text": "%% 数据参数"
+        },
+        {
+          "line": 9,
+          "text": "PRT = 200e-6;"
+        },
+        {
+          "line": 10,
+          "text": "Tp = 30e-6;"
+        },
+        {
+          "line": 11,
+          "text": "M = 1520;"
+        },
+        {
+          "line": 12,
+          "text": "M_use = M - 20;"
+        },
+        {
+          "line": 13,
+          "text": "use_data_begin_time = 7; % unit: s"
+        },
+        {
+          "line": 14,
+          "text": "B = 20e6;                                                %带宽"
+        },
+        {
+          "line": 15,
+          "text": "begin_drop_point = 120 * 200;"
+        },
+        {
+          "line": 16,
+          "text": "% data_bit = 35954688e3;"
+        },
+        {
+          "line": 17,
+          "text": "% data_total_time = data_bit/(200e6*2*4);"
+        },
+        {
+          "line": 18,
+          "text": ""
+        },
+        {
+          "line": 19,
+          "text": ""
+        },
+        {
+          "line": 20,
+          "text": ""
+        },
+        {
+          "line": 21,
+          "text": ""
+        },
+        {
+          "line": 22,
+          "text": "%%"
+        },
+        {
+          "line": 23,
+          "text": "num_point_per_PRT = round(PRT * 200e6);"
+        },
+        {
+          "line": 24,
+          "text": "num_point_per_pulse = round(Tp * 200e6);"
+        },
+        {
+          "line": 25,
+          "text": "read_time_use = M * PRT;"
+        },
+        {
+          "line": 26,
+          "text": "read_size = round(read_time_use * 200e6 * 2 * 4);  % num of bit"
+        },
+        {
+          "line": 27,
+          "text": "read_num = round(read_time_use * 200e6 * 4);  % num of coloum"
+        },
+        {
+          "line": 28,
+          "text": "use_data_begin_pointer = use_data_begin_time * 200e6 * 2 * 4;"
+        },
+        {
+          "line": 29,
+          "text": ""
+        },
+        {
+          "line": 30,
+          "text": "%% 读取文件设置"
+        },
+        {
+          "line": 31,
+          "text": "filePath = 'C:\\Users\\lenovo\\30号数据';"
+        },
+        {
+          "line": 32,
+          "text": "dataPath = fullfile(filePath, 'prt200tp30bw20default20210730154622');"
+        },
+        {
+          "line": 33,
+          "text": "dataDatPath = strcat(dataPath, '.dat');"
+        },
+        {
+          "line": 34,
+          "text": "fip_ch1 = fopen(dataDatPath, 'r');"
+        },
+        {
+          "line": 35,
+          "text": "s1 = fseek(fip_ch1, use_data_begin_pointer, 'bof');"
+        },
+        {
+          "line": 45,
+          "text": "x = fread(fip_ch1, [1,read_num], 'short');"
+        },
+        {
+          "line": 46,
+          "text": "x = x';"
+        },
+        {
+          "line": 47,
+          "text": "frame_head_ptr = find(x == 17576);"
+        },
+        {
+          "line": 48,
+          "text": "if isempty(frame_head_ptr)"
+        },
+        {
+          "line": 49,
+          "text": "    flag_file = 1;"
+        },
+        {
+          "line": 50,
+          "text": "    return;"
+        },
+        {
+          "line": 51,
+          "text": "end"
+        },
+        {
+          "line": 52,
+          "text": "last_frame_head_ptr = frame_head_ptr(end);"
+        },
+        {
+          "line": 53,
+          "text": "frame_num = length(frame_head_ptr) - 1;"
+        },
+        {
+          "line": 54,
+          "text": ""
+        },
+        {
+          "line": 55,
+          "text": "frame_head_ptr_offset = last_frame_head_ptr*2 - read_num*2-4;       % numder to byte"
+        },
+        {
+          "line": 56,
+          "text": "fseek(fip_ch1, frame_head_ptr_offset, 'cof');                       % reverse order porbe"
+        },
+        {
+          "line": 57,
+          "text": ""
+        },
+        {
+          "line": 58,
+          "text": "%%"
+        },
+        {
+          "line": 59,
+          "text": "frame_length_lower_byte = x(frame_head_ptr + 14);"
+        },
+        {
+          "line": 60,
+          "text": "frame_length_upper_byte = x(frame_head_ptr + 15);"
+        },
+        {
+          "line": 61,
+          "text": "if(frame_length_lower_byte<0)"
+        },
+        {
+          "line": 62,
+          "text": "    frame_length_lower_byte = 65536 + frame_length_lower_byte;"
+        },
+        {
+          "line": 63,
+          "text": "end"
+        },
+        {
+          "line": 64,
+          "text": "if(frame_length_upper_byte<0)"
+        },
+        {
+          "line": 65,
+          "text": "    frame_length_upper_byte = 65536 + frame_length_upper_byte;"
+        },
+        {
+          "line": 66,
+          "text": "end"
+        },
+        {
+          "line": 67,
+          "text": "frame_length = frame_length_lower_byte + frame_length_upper_byte.*(2^16);"
+        },
+        {
+          "line": 68,
+          "text": "FRAME_LENGTH = mode(frame_length);"
+        },
+        {
+          "line": 69,
+          "text": ""
+        },
+        {
+          "line": 70,
+          "text": "%%"
+        },
+        {
+          "line": 71,
+          "text": "cpi_num_lower_byte = x(frame_head_ptr + 10);"
+        },
+        {
+          "line": 72,
+          "text": "cpi_num_upper_byte = x(frame_head_ptr + 11);"
+        },
+        {
+          "line": 132,
+          "text": "%% 数据处理"
+        },
+        {
+          "line": 133,
+          "text": "data_ch2 = zeros(FRAME_LENGTH, frame_num);"
+        },
+        {
+          "line": 134,
+          "text": "data_ch1 = zeros(FRAME_LENGTH, frame_num);"
+        },
+        {
+          "line": 135,
+          "text": "for col = 1:frame_num"
+        },
+        {
+          "line": 136,
+          "text": "    for i = 1:FRAME_LENGTH"
+        },
+        {
+          "line": 137,
+          "text": "        data_ch1(i,col) = data(1 + (i-1)*CHANNEL_NUM,col);"
+        },
+        {
+          "line": 138,
+          "text": "        data_ch2(i,col) = data(2 + (i-1)*CHANNEL_NUM,col);"
+        },
+        {
+          "line": 139,
+          "text": "    end"
+        },
+        {
+          "line": 140,
+          "text": "end"
+        },
+        {
+          "line": 141,
+          "text": "sr_ch1 = data_ch1(:);"
+        },
+        {
+          "line": 142,
+          "text": "sr_ch2 = data_ch2(:);"
+        },
+        {
+          "line": 143,
+          "text": ""
+        },
+        {
+          "line": 144,
+          "text": ""
+        },
+        {
+          "line": 145,
+          "text": "clear data_ch1 data_ch1"
+        },
+        {
+          "line": 146,
+          "text": "%% 信号处理 -  构造匹配滤波函数                                         %载频"
+        },
+        {
+          "line": 147,
+          "text": "K = B/Tp;                                               %调频率"
+        },
+        {
+          "line": 148,
+          "text": "t = 0:1/200e6:Tp;"
+        },
+        {
+          "line": 149,
+          "text": "function_PC = exp(1j*pi*K*t.^2);"
+        },
+        {
+          "line": 150,
+          "text": ""
+        },
+        {
+          "line": 151,
+          "text": ""
+        },
+        {
+          "line": 152,
+          "text": "function_PC_to = conj(flip(function_PC));"
+        },
+        {
+          "line": 153,
+          "text": "%% 去直流"
+        },
+        {
+          "line": 154,
+          "text": "fre = linspace(-100e6,100e6,length(sr_ch1));"
+        },
+        {
+          "line": 155,
+          "text": ""
+        },
+        {
+          "line": 156,
+          "text": ""
+        },
+        {
+          "line": 157,
+          "text": "sr_ch1 = sr_ch1 - mean(sr_ch1);"
+        },
+        {
+          "line": 158,
+          "text": "sr_ch2 = sr_ch2 - mean(sr_ch2);"
+        },
+        {
+          "line": 159,
+          "text": "%% 下变频"
+        },
+        {
+          "line": 160,
+          "text": "f0 = -60e6;"
+        },
+        {
+          "line": 161,
+          "text": "total_t = length(sr_ch1) / 200e6;"
+        },
+        {
+          "line": 162,
+          "text": "t1 = linspace(0,total_t,length(sr_ch1));"
+        },
+        {
+          "line": 163,
+          "text": ""
+        },
+        {
+          "line": 164,
+          "text": ""
+        },
+        {
+          "line": 165,
+          "text": "downconvert_ch1_1_I =  sr_ch1 .* cos(-2 * pi * f0 * t1.');"
+        },
+        {
+          "line": 166,
+          "text": "downconvert_ch1_1_Q =  sr_ch1 .* sin(-2 * pi * f0 * t1.');"
+        },
+        {
+          "line": 167,
+          "text": "analysig_ch1           =  downconvert_ch1_1_I + 1i * downconvert_ch1_1_Q;"
+        },
+        {
+          "line": 168,
+          "text": ""
+        },
+        {
+          "line": 169,
+          "text": "downconvert_ch1_2_I =  sr_ch2 .* cos(-2 * pi * f0 * t1.');"
+        },
+        {
+          "line": 170,
+          "text": "downconvert_ch1_2_Q =  sr_ch2 .* sin(-2 * pi * f0 * t1.');"
+        },
+        {
+          "line": 171,
+          "text": "analysig_ch2           =  downconvert_ch1_2_I + 1i * downconvert_ch1_2_Q;"
+        },
+        {
+          "line": 172,
+          "text": "%% 构造低通滤波器滤除谐波"
+        },
+        {
+          "line": 173,
+          "text": "Hd = Test_LowPass;"
+        },
+        {
+          "line": 174,
+          "text": ""
+        },
+        {
+          "line": 175,
+          "text": "ddc_LP_1_output = filter(Hd, analysig_ch1);"
+        },
+        {
+          "line": 176,
+          "text": "ddc_LP_2_output = filter(Hd, analysig_ch2);"
+        },
+        {
+          "line": 177,
+          "text": ""
+        },
+        {
+          "line": 178,
+          "text": ""
+        },
+        {
+          "line": 179,
+          "text": "sr_ch1 = ddc_LP_1_output;"
+        },
+        {
+          "line": 180,
+          "text": "sr_ch2 = ddc_LP_2_output;"
+        },
+        {
+          "line": 181,
+          "text": "%% 开始处理 - 寻找开始点 - 再间隔2/5个脉冲时间"
+        },
+        {
+          "line": 182,
+          "text": "[sr_2_self] = conv(sr_ch1(1:num_point_per_PRT),function_PC_to);"
+        },
+        {
+          "line": 183,
+          "text": "[~, max_index_ch2] = max(abs(sr_2_self));"
+        },
+        {
+          "line": 184,
+          "text": ""
+        },
+        {
+          "line": 185,
+          "text": "gap_point = ceil(1.2*num_point_per_pulse);"
+        },
+        {
+          "line": 186,
+          "text": "if max_index_ch2 <= num_point_per_pulse"
+        },
+        {
+          "line": 187,
+          "text": "    begin_point = (num_point_per_PRT - num_point_per_pulse) + max_index_ch2 - gap_point;"
+        },
+        {
+          "line": 188,
+          "text": "else"
+        },
+        {
+          "line": 189,
+          "text": "    begin_point = (max_index_ch2 - num_point_per_pulse) - gap_point;"
+        },
+        {
+          "line": 190,
+          "text": "end"
+        }
+      ]
+    },
+    {
+      "path": "/media/troy/移动/笔记本的重要数据/成电数据/30号数据/uestc_offline/read_and_save_data(1).m",
+      "original_file_sha256": "47f24fce913b222f736091a58a2155c1b9b7e8d1498d151fa99e614607a69f1d",
+      "line_basis": "decoded source lines",
+      "excerpts": [
+        {
+          "line": 17,
+          "text": "x = fread(fip_ch1, [1,read_num], 'short');"
+        },
+        {
+          "line": 18,
+          "text": "x = x';"
+        },
+        {
+          "line": 19,
+          "text": "frame_head_ptr = find(x == 17576);"
+        },
+        {
+          "line": 20,
+          "text": "if isempty(frame_head_ptr)"
+        },
+        {
+          "line": 21,
+          "text": "    flag_file = 1;"
+        },
+        {
+          "line": 22,
+          "text": "    return;"
+        },
+        {
+          "line": 23,
+          "text": "end"
+        },
+        {
+          "line": 24,
+          "text": "last_frame_head_ptr = frame_head_ptr(end);"
+        },
+        {
+          "line": 25,
+          "text": "frame_num = length(frame_head_ptr) - 1;"
+        },
+        {
+          "line": 26,
+          "text": ""
+        },
+        {
+          "line": 27,
+          "text": "frame_head_ptr_offset = last_frame_head_ptr*2 - read_num*2-4;       % numder to byte"
+        },
+        {
+          "line": 28,
+          "text": "fseek(fip_ch1, frame_head_ptr_offset, 'cof');                       % reverse order porbe"
+        },
+        {
+          "line": 29,
+          "text": ""
+        },
+        {
+          "line": 30,
+          "text": "%%"
+        },
+        {
+          "line": 31,
+          "text": "frame_length_lower_byte = x(frame_head_ptr + 14);"
+        },
+        {
+          "line": 32,
+          "text": "frame_length_upper_byte = x(frame_head_ptr + 15);"
+        },
+        {
+          "line": 33,
+          "text": "if(frame_length_lower_byte<0)"
+        },
+        {
+          "line": 34,
+          "text": "    frame_length_lower_byte = 65536 + frame_length_lower_byte;"
+        },
+        {
+          "line": 35,
+          "text": "end"
+        },
+        {
+          "line": 36,
+          "text": "if(frame_length_upper_byte<0)"
+        },
+        {
+          "line": 37,
+          "text": "    frame_length_upper_byte = 65536 + frame_length_upper_byte;"
+        },
+        {
+          "line": 38,
+          "text": "end"
+        },
+        {
+          "line": 39,
+          "text": "frame_length = frame_length_lower_byte + frame_length_upper_byte.*(2^16);"
+        },
+        {
+          "line": 40,
+          "text": "FRAME_LENGTH = mode(frame_length);"
+        },
+        {
+          "line": 41,
+          "text": ""
+        },
+        {
+          "line": 42,
+          "text": "%%"
+        },
+        {
+          "line": 43,
+          "text": "cpi_num_lower_byte = x(frame_head_ptr + 10);"
+        },
+        {
+          "line": 44,
+          "text": "cpi_num_upper_byte = x(frame_head_ptr + 11);"
+        },
+        {
+          "line": 45,
+          "text": "cpi_num = cpi_num_lower_byte + cpi_num_upper_byte.*(2^16);"
+        },
+        {
+          "line": 46,
+          "text": "CPI_NUM = mode(cpi_num);"
+        },
+        {
+          "line": 47,
+          "text": ""
+        },
+        {
+          "line": 48,
+          "text": "%%"
+        },
+        {
+          "line": 49,
+          "text": "channnel_num_data_type = x(frame_head_ptr + 12);"
+        },
+        {
+          "line": 50,
+          "text": "channnel_num = mod(channnel_num_data_type,2^8);"
+        },
+        {
+          "line": 51,
+          "text": "CHANNEL_NUM = mode(channnel_num);"
+        },
+        {
+          "line": 52,
+          "text": ""
+        },
+        {
+          "line": 53,
+          "text": "%%"
+        },
+        {
+          "line": 54,
+          "text": "frame_head_length = x(frame_head_ptr + 4);"
+        },
+        {
+          "line": 55,
+          "text": "FRAME_HEAD_LENGTH = mode(frame_head_length);"
+        },
+        {
+          "line": 56,
+          "text": ""
+        },
+        {
+          "line": 57,
+          "text": "%%"
+        },
+        {
+          "line": 58,
+          "text": "DWG_LENGTH = FRAME_LENGTH/CPI_NUM;"
+        },
+        {
+          "line": 59,
+          "text": ""
+        },
+        {
+          "line": 60,
+          "text": "frame_counter_lower_byte = x(frame_head_ptr + 8);"
+        },
+        {
+          "line": 61,
+          "text": "frame_counter_upper_byte = x(frame_head_ptr + 9);"
+        }
+      ]
+    },
+    {
+      "path": "/media/troy/移动/实测数据/G使用/showIQData.m",
+      "original_file_sha256": "27385f74240b501b90aa7e69b265e19d774d7078400df9785f1c41f72a0ce489",
+      "line_basis": "decoded source lines",
+      "excerpts": [
+        {
+          "line": 23,
+          "text": "% 发射信号参数"
+        },
+        {
+          "line": 24,
+          "text": "bufferPulse = 4;"
+        },
+        {
+          "line": 25,
+          "text": "magThreshold = -10;"
+        },
+        {
+          "line": 26,
+          "text": "f0 = 34e9; % 载波频率，Hz"
+        },
+        {
+          "line": 27,
+          "text": "requiredPulse = 500; % 需要的脉冲数量start"
+        },
+        {
+          "line": 28,
+          "text": "searchPulse = 600; % 用于提取脉冲的数量% 绘制 I 和 Q 分量波形对比"
+        },
+        {
+          "line": 29,
+          "text": "c = 3e8; % 光速，m"
+        },
+        {
+          "line": 30,
+          "text": "fc = 0e6; % 中频频率，Hz"
+        },
+        {
+          "line": 31,
+          "text": "duration = 4e-6; % 脉冲宽度，s"
+        },
+        {
+          "line": 32,
+          "text": "bandWidth = 10e6; % iq_file带宽，Hz"
+        },
+        {
+          "line": 33,
+          "text": "fs = 125e6; % 采样频率，Hz"
+        },
+        {
+          "line": 34,
+          "text": "M = 8; % 发射阵元个数tableFileName"
+        },
+        {
+          "line": 35,
+          "text": "lambda = c / f0; % 波长，m"
+        },
+        {
+          "line": 36,
+          "text": ""
+        },
+        {
+          "line": 37,
+          "text": "% 分析侧角内容"
+        },
+        {
+          "line": 38,
+          "text": "n1 = 5;"
+        },
+        {
+          "line": 39,
+          "text": "n2 = 6;"
+        },
+        {
+          "line": 40,
+          "text": "n3 = 9;"
+        },
+        {
+          "line": 41,
+          "text": "d1 = 25e-3;"
+        },
+        {
+          "line": 42,
+          "text": "d2 = 30e-3;"
+        },
+        {
+          "line": 43,
+          "text": "d3 = 45e-3;"
+        },
+        {
+          "line": 44,
+          "text": "ratio = 0.05;"
+        },
+        {
+          "line": 45,
+          "text": "N = 4; % 接收通道数目"
+        },
+        {
+          "line": 46,
+          "text": "pri = 100e-6;"
+        },
+        {
+          "line": 47,
+          "text": "lenInterval = floor(pri*fs); % 一个脉RFDA_LFM_34_channel_all_5Mhz_5Mhz_n10_0冲重复周期的采样点数"
+        },
+        {
+          "line": 48,
+          "text": "k = bandWidth/duration;"
+        },
+        {
+          "line": 49,
+          "text": "Ts = 1 / fs; % 采样间隔，s"
+        },
+        {
+          "line": 50,
+          "text": "t = (0: Ts: duration*(1-2*ratio)).';"
+        },
+        {
+          "line": 58,
+          "text": "sample_format = 'int16'; % 每组数据包含 8 个 int16（Q3, I3, Q2, I2, Q1, I1, Q0, I0）"
+        },
+        {
+          "line": 59,
+          "text": "num_samples = lenInterval * searchPulse; % 快排数量"
+        },
+        {
+          "line": 60,
+          "text": "samples_per_group = 8; % 每组包含 8 个样本"
+        },
+        {
+          "line": 61,
+          "text": "lenFileData = num_samples * samples_per_group; % 从文件中读取的总数据点数"
+        },
+        {
+          "line": 62,
+          "text": ""
+        },
+        {
+          "line": 63,
+          "text": "% 读取文件"
+        },
+        {
+          "line": 64,
+          "text": "disp('开始读取文件...');"
+        },
+        {
+          "line": 65,
+          "text": "fid = fopen(file_name1, 'rb');"
+        },
+        {
+          "line": 66,
+          "text": "if fid == -1"
+        },
+        {
+          "line": 67,
+          "text": "    error('文件打开失败，请检查路和文件名。');"
+        },
+        {
+          "line": 68,
+          "text": "end"
+        },
+        {
+          "line": 69,
+          "text": "data = fread(fid, lenFileData, sample_format); % 读取所有数据为 int16"
+        },
+        {
+          "line": 70,
+          "text": "fclose(fid);"
+        },
+        {
+          "line": 71,
+          "text": "% 检查数据长度"
+        },
+        {
+          "line": 72,
+          "text": "if length(data) < lenFileData"
+        },
+        {
+          "line": 73,
+          "text": "    warning('文件未达到预期长度，可能已损坏。');"
+        },
+        {
+          "line": 74,
+          "text": "    num_samples = floor(length(data) / samples_per_group); % 调整样本数量"
+        },
+        {
+          "line": 75,
+          "text": "end"
+        },
+        {
+          "line": 76,
+          "text": ""
+        },
+        {
+          "line": 77,
+          "text": "% 重塑数据为 8 列格式，每列对应一个通道"
+        },
+        {
+          "line": 78,
+          "text": "data = reshape(data, samples_per_group, []).';"
+        },
+        {
+          "line": 79,
+          "text": ""
+        },
+        {
+          "line": 80,
+          "text": "% 提取通道数据"
+        },
+        {
+          "line": 81,
+          "text": "Q3 = data(:, 1); I3 = data(:, 2);"
+        },
+        {
+          "line": 82,
+          "text": "Q2 = data(:, 3); I2 = data(:, 4);"
+        },
+        {
+          "line": 83,
+          "text": "Q1 = data(:, 5); I1 = data(:, 6);"
+        },
+        {
+          "line": 84,
+          "text": "Q0 = data(:, 7); I0 = data(:, 8);"
+        },
+        {
+          "line": 85,
+          "text": ""
+        },
+        {
+          "line": 86,
+          "text": "% 通道定义"
+        },
+        {
+          "line": 87,
+          "text": "channels = {"
+        },
+        {
+          "line": 88,
+          "text": "    'Channel 3', I3, Q3;"
+        },
+        {
+          "line": 89,
+          "text": "    'Channel 2', I2, Q2;"
+        },
+        {
+          "line": 90,
+          "text": "    'Channel 1', I1, Q1;"
+        },
+        {
+          "line": 91,
+          "text": "    'Channel 0', I0, Q0"
+        },
+        {
+          "line": 92,
+          "text": "    };"
+        },
+        {
+          "line": 93,
+          "text": ""
+        },
+        {
+          "line": 94,
+          "text": "% 生成复信号"
+        },
+        {
+          "line": 95,
+          "text": "iq_signals = struct(..."
+        },
+        {
+          "line": 96,
+          "text": "    'Channel3', I3 + 1j * Q3, ..."
+        },
+        {
+          "line": 97,
+          "text": "    'Channel2', I2 + 1j * Q2, ..."
+        },
+        {
+          "line": 98,
+          "text": "    'Channel1', I1 + 1j * Q1, ..."
+        },
+        {
+          "line": 99,
+          "text": "    'Channel0', I0 + 1j * Q0);"
+        },
+        {
+          "line": 115,
+          "text": "index = newIndex + startIndex - 1 + ceil(lenT*ratio); % 加入一点padding"
+        },
+        {
+          "line": 116,
+          "text": ""
+        },
+        {
+          "line": 117,
+          "text": "data = process(data);"
+        },
+        {
+          "line": 118,
+          "text": "% 提取通道数据"
+        },
+        {
+          "line": 119,
+          "text": "Q3 = data(:, 1); I3 = data(:, 2);"
+        },
+        {
+          "line": 120,
+          "text": "Q2 = data(:, 3); I2 = data(:, 4);"
+        },
+        {
+          "line": 121,
+          "text": "Q1 = data(:, 5); I1 = data(:, 6);"
+        },
+        {
+          "line": 122,
+          "text": "Q0 = data(:, 7); I0 = data(:, 8);"
+        }
+      ]
+    },
+    {
+      "path": "/media/troy/移动/实测数据/G使用/ProcessSignal/h407_rfss_iq.m",
+      "original_file_sha256": "a480186389f300b094a65d57d7beeca0d4f00ba04845259bf00a77832890c4fb",
+      "line_basis": "decoded source lines",
+      "excerpts": [
+        {
+          "line": 6,
+          "text": "% 配置"
+        },
+        {
+          "line": 7,
+          "text": "file_name = '/home/logicrf/Desktop/recv/RFDA_LFM_34_f10Mhz_b10Mhz_0.bin'; % 文件名"
+        },
+        {
+          "line": 8,
+          "text": "% num_samples = 8192; % 样本数量"
+        },
+        {
+          "line": 9,
+          "text": "num_samples = 20000; % 样本数量"
+        },
+        {
+          "line": 10,
+          "text": "samples_per_group = 8; % 每组包含 8 个样本 (Q3, I3, Q2, I2, Q1, I1, Q0, I0)"
+        },
+        {
+          "line": 11,
+          "text": "% 打开文件读取"
+        },
+        {
+          "line": 12,
+          "text": "disp('开始读取文件...');"
+        },
+        {
+          "line": 13,
+          "text": "fid = fopen(file_name, 'rb');"
+        },
+        {
+          "line": 14,
+          "text": "if fid == -1"
+        },
+        {
+          "line": 15,
+          "text": "    error('文件打开失败，请检查路径和文件名。');"
+        },
+        {
+          "line": 16,
+          "text": "end"
+        },
+        {
+          "line": 17,
+          "text": ""
+        },
+        {
+          "line": 18,
+          "text": "% 读取数据"
+        },
+        {
+          "line": 19,
+          "text": "total_data_points = num_samples * samples_per_group;"
+        },
+        {
+          "line": 20,
+          "text": "data = fread(fid, total_data_points, 'int16'); % 读取所有数据为 int16"
+        },
+        {
+          "line": 21,
+          "text": "fclose(fid);"
+        },
+        {
+          "line": 22,
+          "text": ""
+        },
+        {
+          "line": 23,
+          "text": "% 检查数据长度"
+        },
+        {
+          "line": 24,
+          "text": "if length(data) < total_data_points"
+        },
+        {
+          "line": 25,
+          "text": "    warning('文件未达到预期长度，可能已损坏。');"
+        },
+        {
+          "line": 26,
+          "text": "    num_samples = floor(length(data) / samples_per_group); % 调整样本数量"
+        },
+        {
+          "line": 27,
+          "text": "end"
+        },
+        {
+          "line": 28,
+          "text": "% 重塑数据为 8 列格式，每列对应一个通道"
+        },
+        {
+          "line": 29,
+          "text": "data = mag2db(data/max(data));"
+        },
+        {
+          "line": 30,
+          "text": "data = reshape(data, samples_per_group, []).';"
+        },
+        {
+          "line": 31,
+          "text": ""
+        },
+        {
+          "line": 32,
+          "text": "% 提取通道数据"
+        },
+        {
+          "line": 33,
+          "text": "Q3 = data(:, 1); I3 = data(:, 2);"
+        },
+        {
+          "line": 34,
+          "text": "Q2 = data(:, 3); I2 = data(:, 4);"
+        },
+        {
+          "line": 35,
+          "text": "Q1 = data(:, 5); I1 = data(:, 6);"
+        },
+        {
+          "line": 36,
+          "text": "Q0 = data(:, 7); I0 = data(:, 8);"
+        }
+      ]
+    },
+    {
+      "path": "/media/troy/移动/实测数据/G使用/ProcessSignal/h407_rfss_fft.m",
+      "original_file_sha256": "86e5130a35883ca4bb81f42958e64d07244a93366e2f4255faa66dcdbead460a",
+      "line_basis": "decoded source lines",
+      "excerpts": [
+        {
+          "line": 7,
+          "text": "file_name = '/home/logicrf/Desktop/data/recv/RPA_35_n20_0_20241213114306_0165.bin'; % 文件名 % 文件名"
+        },
+        {
+          "line": 8,
+          "text": "file_size = 2 * 1024 * 1024 * 1024; % 文件大小 2GB"
+        },
+        {
+          "line": 9,
+          "text": "sample_format = 'int16'; % 每组数据包含 8 个 int16（Q3, I3, Q2, I2, Q1, I1, Q0, I0）"
+        },
+        {
+          "line": 10,
+          "text": "% num_samples = 8192; % 样本数量，理论上有134217728个数据"
+        },
+        {
+          "line": 11,
+          "text": "num_samples = 20000;"
+        },
+        {
+          "line": 12,
+          "text": "samples_per_group = 8; % 每组包含 8 个样本"
+        },
+        {
+          "line": 13,
+          "text": "total_data_points = num_samples * samples_per_group; % 总数据点数"
+        },
+        {
+          "line": 14,
+          "text": ""
+        },
+        {
+          "line": 15,
+          "text": "% 参数设置"
+        },
+        {
+          "line": 16,
+          "text": "f_center = 0e9; % 中心频率 3000 MHz"
+        },
+        {
+          "line": 17,
+          "text": "f_sampling = 5e9; % 原始采样率 5 GHz"
+        },
+        {
+          "line": 18,
+          "text": "decimation_factor = 40; % 抽取倍率"
+        },
+        {
+          "line": 19,
+          "text": "f_sampling_new = f_sampling / decimation_factor; % 抽取后的采样率 125 MHz"
+        },
+        {
+          "line": 20,
+          "text": ""
+        }
+      ]
+    },
+    {
+      "path": "/media/troy/移动/贵阳测试数据/SignalProcessing/SignalProcessing.m",
+      "original_file_sha256": "2d8a34b7e7eef46cc88ad410ed47d1f022070629951a52e8bb869c94e0cc4415",
+      "line_basis": "decoded source lines",
+      "excerpts": [
+        {
+          "line": 1,
+          "text": "function [target_theta,target_phi,target_r,target_v,target_power] = SignalProcessing(meas_data_cpi,dwg_width,t_start,theta0,phi0,suppressing_flag)"
+        },
+        {
+          "line": 2,
+          "text": "% 输入为：144(12X12)X1920(30X64)的多通道数据\"meas_data_cpi\"，快时间采样点数\"dwg_width\"，起始时间\"t_start\"(us)，方位指向角\"theta0\"(°)，俯仰指向角\"phi0\"（°）"
+        },
+        {
+          "line": 3,
+          "text": "% 输出为：目标的（方位角(°)，俯仰角(°)，距离(m)，速度(m/s)，功率(dB)）"
+        },
+        {
+          "line": 4,
+          "text": "    parameters;"
+        },
+        {
+          "line": 5,
+          "text": "    channels = sum(array_distri,\"all\");"
+        },
+        {
+          "line": 6,
+          "text": "    "
+        },
+        {
+          "line": 7,
+          "text": "    %% 进行非相干积累"
+        },
+        {
+          "line": 8,
+          "text": "    channel_MTD = zeros(channels*channels,dwg_width*PRTs);"
+        },
+        {
+          "line": 9,
+          "text": "    for channel_i = 1:channels*channels"
+        },
+        {
+          "line": 10,
+          "text": "        temp_MF = reshape(meas_data_cpi(channel_i,:),[],PRTs);"
+        },
+        {
+          "line": 11,
+          "text": "        temp_MTD = fftshift(fft(temp_MF,[],2),2);"
+        },
+        {
+          "line": 12,
+          "text": "        channel_MTD(channel_i,:) = reshape(temp_MTD,1,[]);"
+        },
+        {
+          "line": 13,
+          "text": "    end"
+        },
+        {
+          "line": 14,
+          "text": "    inco_MTD = reshape(sum(abs(channel_MTD),1),[],PRTs);"
+        }
+      ]
+    },
+    {
+      "path": "/media/troy/移动/贵阳测试数据/SignalProcessing/parameters.m",
+      "original_file_sha256": "bbf5dd5c107ac65e1be525d029628fa8e69d79e36a57946b85b1e601cecff377",
+      "line_basis": "decoded source lines",
+      "excerpts": [
+        {
+          "line": 1,
+          "text": "Nx = 4;"
+        },
+        {
+          "line": 2,
+          "text": "Ny = 4;"
+        },
+        {
+          "line": 3,
+          "text": "c = 3e8;"
+        },
+        {
+          "line": 4,
+          "text": "f0 = 35.2e9;"
+        },
+        {
+          "line": 5,
+          "text": "fs = 7.5e6;"
+        },
+        {
+          "line": 6,
+          "text": "array_distri = ones(Nx,Ny);"
+        },
+        {
+          "line": 7,
+          "text": "array_distri(1,1) = 0;array_distri(1,Nx) = 0;"
+        },
+        {
+          "line": 8,
+          "text": "array_distri(Ny,1) = 0;array_distri(Ny,Nx) = 0;"
+        },
+        {
+          "line": 9,
+          "text": "dx = 36e-3;"
+        },
+        {
+          "line": 10,
+          "text": "dy = 36e-3;"
+        },
+        {
+          "line": 11,
+          "text": "df = 8e6;"
+        },
+        {
+          "line": 12,
+          "text": "PRT = 50e-6;"
+        },
+        {
+          "line": 13,
+          "text": "PRTs = 128;"
+        },
+        {
+          "line": 14,
+          "text": "PSLR_threshold = 2.3;"
+        }
+      ]
+    },
+    {
+      "path": "/media/troy/移动/西安外场/SignalProcessing/parameters.m",
+      "original_file_sha256": "4c410586348b29c1ff87ead5f9fa0ee884750b0c1ae46fa3bbf1558e63b50721",
+      "line_basis": "decoded source lines",
+      "excerpts": [
+        {
+          "line": 1,
+          "text": "Nx = 4;"
+        },
+        {
+          "line": 2,
+          "text": "Ny = 4;"
+        },
+        {
+          "line": 3,
+          "text": "c = 3e8;"
+        },
+        {
+          "line": 4,
+          "text": "f0 = 35.2e9;"
+        },
+        {
+          "line": 5,
+          "text": "fs = 7.5e6;"
+        },
+        {
+          "line": 6,
+          "text": "array_distri = ones(Nx,Ny);"
+        },
+        {
+          "line": 7,
+          "text": "array_distri(1,1) = 0;array_distri(1,Nx) = 0;"
+        },
+        {
+          "line": 8,
+          "text": "array_distri(Ny,1) = 0;array_distri(Ny,Nx) = 0;"
+        },
+        {
+          "line": 9,
+          "text": "dx = 36e-3;"
+        },
+        {
+          "line": 10,
+          "text": "dy = 36e-3;"
+        },
+        {
+          "line": 11,
+          "text": "df = 8e6;"
+        },
+        {
+          "line": 12,
+          "text": "PRT = 50e-6;"
+        },
+        {
+          "line": 13,
+          "text": "PRTs = 256;"
+        },
+        {
+          "line": 14,
+          "text": "PSLR_threshold = 2.3;"
+        }
+      ]
+    },
+    {
+      "path": "/media/troy/移动/adc_fda_128chs.m",
+      "original_file_sha256": "3e2dc3d22ed5b09ceb138bf1d48977248acee135360bccd90e2be0baf580b4d6",
+      "line_basis": "decoded source lines",
+      "excerpts": [
+        {
+          "line": 77,
+          "text": "    % 读取完整帧头（512 字节）"
+        },
+        {
+          "line": 78,
+          "text": "    frameHrd = fread(fid, FRAMEHRD_BYTES, 'uint8');"
+        },
+        {
+          "line": 79,
+          "text": "    offset = offset + 512;"
+        },
+        {
+          "line": 80,
+          "text": "    "
+        },
+        {
+          "line": 81,
+          "text": "    framehdr_mask = bitshift(frameHrd(4),24) + bitshift(frameHrd(3),16) + bitshift(frameHrd(2),8) + frameHrd(1);"
+        },
+        {
+          "line": 82,
+          "text": "    frame_counter = bitshift(frameHrd(20),24) + bitshift(frameHrd(19),16) + bitshift(frameHrd(18),8) + frameHrd(17);"
+        },
+        {
+          "line": 83,
+          "text": "    cpi_num = bitshift(frameHrd(24),24) + bitshift(frameHrd(23),16) + bitshift(frameHrd(22),8) + frameHrd(21);"
+        },
+        {
+          "line": 84,
+          "text": "    channel_num = frameHrd(25);"
+        },
+        {
+          "line": 85,
+          "text": "    data_type = frameHrd(26);"
+        },
+        {
+          "line": 86,
+          "text": "    data_bitwidth = bitshift(frameHrd(28),8) + frameHrd(27);"
+        },
+        {
+          "line": 87,
+          "text": "    frame_len = bitshift(frameHrd(32),24) + bitshift(frameHrd(31),16) + bitshift(frameHrd(30),8) + frameHrd(29);"
+        },
+        {
+          "line": 88,
+          "text": "    PRThrd_enable = frameHrd(33);"
+        },
+        {
+          "line": 89,
+          "text": "    data_status = frameHrd(41);"
+        },
+        {
+          "line": 90,
+          "text": "    "
+        },
+        {
+          "line": 91,
+          "text": "    % 帧头标识校验（理论上前面已找到，这里保留二次确认）"
+        },
+        {
+          "line": 92,
+          "text": "    if(isequal(framehdr_mask, FRAMEHRD_MARK) == 0)"
+        },
+        {
+          "line": 93,
+          "text": "        warning('第 %d 帧：帧头标识不是 0x731F44A8，跳过本帧', n);"
+        },
+        {
+          "line": 94,
+          "text": "        continue;"
+        },
+        {
+          "line": 95,
+          "text": "    end "
+        },
+        {
+          "line": 96,
+          "text": "   "
+        },
+        {
+          "line": 97,
+          "text": "    last_frame_counter = frame_counter;  "
+        },
+        {
+          "line": 98,
+          "text": "    frame_len = frame_len/BURST_NUM;"
+        },
+        {
+          "line": 99,
+          "text": "    dwg_width = frame_len/cpi_num;"
+        },
+        {
+          "line": 100,
+          "text": ""
+        },
+        {
+          "line": 101,
+          "text": "    for k = 1:1:cpi_num"
+        },
+        {
+          "line": 102,
+          "text": "        if(PRThrd_enable == 1)           "
+        },
+        {
+          "line": 103,
+          "text": "            PRTHrd = fread(fid, PRTHRD_BYTES, 'uint8');"
+        },
+        {
+          "line": 104,
+          "text": "            offset = offset + 128;"
+        },
+        {
+          "line": 107,
+          "text": "        for i = 1:1:BURST_NUM"
+        },
+        {
+          "line": 108,
+          "text": "            if data_bitwidth == 32"
+        },
+        {
+          "line": 109,
+          "text": "                data = fread(fid, dwg_width*channel_num, 'int32'); "
+        },
+        {
+          "line": 110,
+          "text": "                offset = offset + dwg_width*channel_num * 4;"
+        },
+        {
+          "line": 111,
+          "text": "            elseif data_bitwidth == 16"
+        },
+        {
+          "line": 112,
+          "text": "                data = fread(fid, dwg_width*channel_num, 'short');    "
+        },
+        {
+          "line": 113,
+          "text": "                offset = offset + dwg_width*channel_num * 2;"
+        },
+        {
+          "line": 114,
+          "text": "            else "
+        },
+        {
+          "line": 115,
+          "text": "                data = fread(fid, dwg_width*channel_num, 'int8');         "
+        },
+        {
+          "line": 116,
+          "text": "                offset = offset + dwg_width*channel_num * 1;"
+        },
+        {
+          "line": 117,
+          "text": "            end "
+        },
+        {
+          "line": 118,
+          "text": "            "
+        },
+        {
+          "line": 119,
+          "text": "            meas_data_cpi((i-1)*8+1, dwg_width*(k-1)+1:1: dwg_width*k) = data(01:channel_num:end) + 1j*data(02:channel_num:end);"
+        },
+        {
+          "line": 120,
+          "text": "            meas_data_cpi((i-1)*8+2, dwg_width*(k-1)+1:1: dwg_width*k) = data(03:channel_num:end) + 1j*data(04:channel_num:end);"
+        },
+        {
+          "line": 121,
+          "text": "            meas_data_cpi((i-1)*8+3, dwg_width*(k-1)+1:1: dwg_width*k) = data(05:channel_num:end) + 1j*data(06:channel_num:end);"
+        },
+        {
+          "line": 122,
+          "text": "            meas_data_cpi((i-1)*8+4, dwg_width*(k-1)+1:1: dwg_width*k) = data(07:channel_num:end) + 1j*data(08:channel_num:end);   "
+        },
+        {
+          "line": 123,
+          "text": "            meas_data_cpi((i-1)*8+5, dwg_width*(k-1)+1:1: dwg_width*k) = data(09:channel_num:end) + 1j*data(10:channel_num:end);"
+        },
+        {
+          "line": 124,
+          "text": "            meas_data_cpi((i-1)*8+6, dwg_width*(k-1)+1:1: dwg_width*k) = data(11:channel_num:end) + 1j*data(12:channel_num:end);"
+        },
+        {
+          "line": 125,
+          "text": "            meas_data_cpi((i-1)*8+7, dwg_width*(k-1)+1:1: dwg_width*k) = data(13:channel_num:end) + 1j*data(14:channel_num:end);"
+        },
+        {
+          "line": 126,
+          "text": "            meas_data_cpi((i-1)*8+8, dwg_width*(k-1)+1:1: dwg_width*k) = data(15:channel_num:end) + 1j*data(16:channel_num:end); "
+        }
+      ]
+    },
+    {
+      "path": "/media/troy/移动/关浩亮back/毕业N1/预答辩版本/UESTC6/data/SignalProcessing/parameters.m",
+      "original_file_sha256": "2a2e99045c0714775e5f015087cb240617e4e930f898756baa52581ea9e435bb",
+      "line_basis": "decoded source lines",
+      "excerpts": [
+        {
+          "line": 1,
+          "text": "Nx = 4;"
+        },
+        {
+          "line": 2,
+          "text": "Ny = 4;% xy的数量"
+        },
+        {
+          "line": 3,
+          "text": "c = 3e8;"
+        },
+        {
+          "line": 4,
+          "text": "f0 = 35e9;"
+        },
+        {
+          "line": 5,
+          "text": "fs = 7.5e6;"
+        },
+        {
+          "line": 6,
+          "text": "array_distri = ones(Nx,Ny);"
+        },
+        {
+          "line": 7,
+          "text": "array_distri(1,1) = 0;array_distri(1,Nx) = 0;"
+        },
+        {
+          "line": 8,
+          "text": "array_distri(Ny,1) = 0;array_distri(Ny,Nx) = 0;"
+        },
+        {
+          "line": 9,
+          "text": "dx = 36e-3;"
+        },
+        {
+          "line": 10,
+          "text": "dy = 36e-3;"
+        },
+        {
+          "line": 11,
+          "text": "df = 8e6;"
+        },
+        {
+          "line": 12,
+          "text": "PRT = 100e-6;"
+        },
+        {
+          "line": 13,
+          "text": "PRTs = 64;"
+        },
+        {
+          "line": 14,
+          "text": "%-------------------"
+        },
+        {
+          "line": 15,
+          "text": "% Delay=15 or16"
+        },
+        {
+          "line": 16,
+          "text": "% T_delay=500 %m"
+        }
+      ]
+    },
+    {
+      "path": "/media/troy/移动/关浩亮back/毕业N1/预答辩版本/UESTC6/cp2/射频隐身波束优化/以前的代码杜/杜龙-毕业论文/第二章/Signal/Costas_NLFM.mlx",
+      "original_file_sha256": "6d9f9d82f21a5dcb4ab12260c894c61d36e97fdd65297b85be618dbd7df69b45",
+      "line_basis": "XML itertext joined with newlines; not physical ZIP byte lines",
+      "excerpts": [
+        {
+          "line": 1,
+          "text": "Costas-NLFM和NFLM信号"
+        },
+        {
+          "line": 2,
+          "text": "参考文章：【NLFM-Costas射频隐身雷达信号设计及分析】"
+        },
+        {
+          "line": 3,
+          "text": "% 参数设置"
+        },
+        {
+          "line": 4,
+          "text": "clc;"
+        },
+        {
+          "line": 5,
+          "text": "clear;"
+        },
+        {
+          "line": 6,
+          "text": "close all;"
+        },
+        {
+          "line": 7,
+          "text": "N = 18; % 子脉冲个数"
+        },
+        {
+          "line": 8,
+          "text": "costasSeq = [1 3 9 8 5 15 7 2 6 18 16 10 11 14 4 12 17 13]; % Costas"
+        },
+        {
+          "line": 9,
+          "text": "duration = 20e-6;"
+        },
+        {
+          "line": 10,
+          "text": "subDuration = duration / N; % 单个LFM信号的脉冲宽度"
+        },
+        {
+          "line": 11,
+          "text": "Bw = 2e6; % 基带信号带宽"
+        },
+        {
+          "line": 12,
+          "text": "K = Bw / subDuration; % 调制系数"
+        },
+        {
+          "line": 13,
+          "text": "deltaF = 1e6; % 频率偏移"
+        },
+        {
+          "line": 14,
+          "text": "nSubPulse = 18; % 子脉冲个数"
+        },
+        {
+          "line": 15,
+          "text": "fs = 100e6; % 采样频率"
+        },
+        {
+          "line": 16,
+          "text": "Ts = 1 / fs; % 采样时间间隔"
+        },
+        {
+          "line": 17,
+          "text": "t = 0 : Ts : subDuration;"
+        },
+        {
+          "line": 18,
+          "text": "lenT = length(t);"
+        },
+        {
+          "line": 30,
+          "text": "NLFM信号生成"
+        },
+        {
+          "line": 31,
+          "text": "w = hamming(lenT); % 产生Hamming窗，作为-fs/2-fs/2的功率谱"
+        },
+        {
+          "line": 32,
+          "text": "unitBw = Bw / lenT; % 单位频率"
+        },
+        {
+          "line": 33,
+          "text": "fLabel = linspace(-Bw/2, Bw/2, lenT);"
+        },
+        {
+          "line": 34,
+          "text": "K = subDuration / sum(w*unitBw); % 调频系数"
+        },
+        {
+          "line": 35,
+          "text": "Tf = K * cumsum(w*unitBw); %  群时延函数"
+        },
+        {
+          "line": 36,
+          "text": "ft = fit(Tf, fLabel.', 'poly9'); % 拟合函数"
+        },
+        {
+          "line": 37,
+          "text": "ftau = ft(t);"
+        },
+        {
+          "line": 38,
+          "text": "% 调频斜率函数"
+        },
+        {
+          "line": 39,
+          "text": "figure"
+        },
+        {
+          "line": 40,
+          "text": "hold on;"
+        },
+        {
+          "line": 41,
+          "text": "plot(Tf, fLabel)"
+        },
+        {
+          "line": 42,
+          "text": ""
+        },
+        {
+          "line": 43,
+          "text": "% 相位函数"
+        },
+        {
+          "line": 44,
+          "text": "phiT = 2 * pi * cumsum(ftau * Ts);"
+        },
+        {
+          "line": 45,
+          "text": "% NLFM信号产生"
+        },
+        {
+          "line": 46,
+          "text": "NLFM = exp(1i*phiT);"
+        },
+        {
+          "line": 71,
+          "text": "Costas-NLFM"
+        },
+        {
+          "line": 72,
+          "text": "lenTotal = lenT * N; % 脉冲采样点个数"
+        },
+        {
+          "line": 73,
+          "text": "costasFreq = repelem(costasSeq*deltaF, lenT);"
+        },
+        {
+          "line": 74,
+          "text": "costasSignal = exp(1i*2*pi*cumsum(costasFreq*Ts));"
+        },
+        {
+          "line": 75,
+          "text": "temp = repelem(NLFM, 1, N);"
+        },
+        {
+          "line": 76,
+          "text": "cNLFM = reshape(temp, [], 1).*costasSignal.';"
+        },
+        {
+          "line": 77,
+          "text": "save('sig_costas_nlfm.mat', 'cNLFM');"
+        },
+        {
+          "line": 78,
+          "text": ""
+        }
+      ]
+    },
+    {
+      "path": "/media/troy/移动/实测数据/小软件/generateBinData.mlx",
+      "original_file_sha256": "0aa34b2596fd6889843d316087872a4ff935702eae334c88fd4ec9219e7691be",
+      "line_basis": "XML itertext joined with newlines; not physical ZIP byte lines",
+      "excerpts": [
+        {
+          "line": 6,
+          "text": "file_name = 'raw_data.bin'; % 文件名"
+        },
+        {
+          "line": 7,
+          "text": "file_size = 2 * 1024 * 1024 * 1024; % 文件大小 2GB"
+        },
+        {
+          "line": 8,
+          "text": "sample_format = 'float32'; % 每组数据包含 8 个 int16（Q3, I3, Q2, I2, Q1, I1, Q0, I0）"
+        },
+        {
+          "line": 9,
+          "text": "num_samples = 8192; % 采样数量，理论上最大可以有134217728个数据"
+        },
+        {
+          "line": 10,
+          "text": "maxSamNum = 1342177; % 最大采样个数"
+        },
+        {
+          "line": 11,
+          "text": "samples_per_group = 8; % 每组包含 8 个样本"
+        },
+        {
+          "line": 12,
+          "text": "total_data_points = num_samples * samples_per_group; % 总数据点数"
+        },
+        {
+          "line": 13,
+          "text": ""
+        },
+        {
+          "line": 14,
+          "text": "% 参数设置"
+        },
+        {
+          "line": 15,
+          "text": "f_center = 35e9; % 中心频率3000MHz"
+        },
+        {
+          "line": 16,
+          "text": "f_sampling = 5e9; % 原始采样率5GHz"
+        },
+        {
+          "line": 17,
+          "text": "decimation_factor = 40; % 抽取倍率"
+        },
+        {
+          "line": 18,
+          "text": "f_sampling_new = f_sampling / decimation_factor; % 抽取后的采样率 125 MHz"
+        },
+        {
+          "line": 29,
+          "text": "Prms.fs = f_sampling_new; fs = Prms.fs; % 采样频率，Hz"
+        },
+        {
+          "line": 30,
+          "text": "Prms.SNR = 100; SNR = Prms.SNR;% 信噪比，15dB"
+        },
+        {
+          "line": 31,
+          "text": "Prms.M = 8; M = Prms.M; % 阵元个数"
+        },
+        {
+          "line": 32,
+          "text": "Prms.lambda = c / f0; lambda = Prms.lambda;% 波长，m"
+        },
+        {
+          "line": 33,
+          "text": "Prms.d = lambda / 2; d = Prms.d; % 相邻阵元间距离"
+        },
+        {
+          "line": 34,
+          "text": "Prms.n1 = 3; n1 = Prms.n1;"
+        },
+        {
+          "line": 35,
+          "text": "Prms.n2 = 4; n2 = Prms.n2;"
+        },
+        {
+          "line": 36,
+          "text": "Prms.n3 = 10; n3 = Prms.n3;"
+        },
+        {
+          "line": 37,
+          "text": "Prms.d1 = 12e-3; d1 = Prms.d1;"
+        },
+        {
+          "line": 38,
+          "text": "Prms.d2 = 16e-3; d2 = Prms.d2;"
+        },
+        {
+          "line": 39,
+          "text": "Prms.d3 = d*n3; d3 = Prms.d3;"
+        },
+        {
+          "line": 40,
+          "text": "Prms.deltaF = 0.1e6; deltaF = Prms.deltaF; % 频偏"
+        },
+        {
+          "line": 41,
+          "text": "Prms.hasNoise = true; % 是否为生成的模拟信号生成噪声"
+        },
+        {
+          "line": 100,
+          "text": "% noisePower = mean(abs(sPA(nPadding+1:nPadding+lenT+1, 1)).^2, 'all')/db2pow(SNR); % 噪声功率"
+        },
+        {
+          "line": 101,
+          "text": "% noise = sqrt(noisePower/2)*(randn(maxSamNum, N) + 1i*randn(maxSamNum, N));"
+        },
+        {
+          "line": 102,
+          "text": "% sFDA = sFDA + noise;"
+        },
+        {
+          "line": 103,
+          "text": "% sPA = sPA + noise;"
+        },
+        {
+          "line": 104,
+          "text": "% sSF = sSF + noise;"
+        },
+        {
+          "line": 105,
+          "text": "数据封装"
+        },
+        {
+          "line": 106,
+          "text": "FDASignal = [imag(sFDA(:, 4)) real(sFDA(:, 4)) imag(sFDA(:, 3)) real(sFDA(:, 3))..."
+        },
+        {
+          "line": 107,
+          "text": "    imag(sFDA(:, 2)) real(sFDA(:, 2)) imag(sFDA(:, 1)) real(sFDA(:, 1))]; % 每组包含 8 个样本 (Q3, I3, Q2, I2, Q1, I1, Q0, I0)"
+        },
+        {
+          "line": 108,
+          "text": "FDAData = reshape(FDASignal.', [], 1);"
+        },
+        {
+          "line": 109,
+          "text": "fid = fopen('data\\fda_data.bin','wb');"
+        },
+        {
+          "line": 110,
+          "text": "fwrite(fid, FDAData, sample_format);"
+        }
+      ]
+    }
+  ],
+  "document_evidence": [
+    {
+      "path": "/media/troy/移动/实测数据/外场试验报告/外场试验报告.docx",
+      "paragraph_basis": "all w:p elements in word/document.xml, 1-based",
+      "excerpts": [
+        {
+          "paragraph": 34,
+          "text": "构建了外辐射源雷达试验系统。试验系统由馈源阵天线、直达波天线、多通道接收机、多通道采集存储设备、高性能时间频率源和高性能计算机等组成。"
+        },
+        {
+          "paragraph": 35,
+          "text": "针对不同距离的民航飞机目标，利用外辐射雷达试验系统采集了大量的试验数据，并对试验数据进行了分析和处理，获得了不同距离飞机目标的时差信息和频差信息。进一步，利用ADS-B设备提供的飞机目标位置信息可以计算真实的时差信息,这样能够有效验证时差信息提取的正确性。"
+        },
+        {
+          "paragraph": 41,
+          "text": "试验系统由馈源阵天线、直达波天线、多通道接收机、多通道采集存储设备、高性能时间频率源和高性能计算机等组成,如下图所示:"
+        },
+        {
+          "paragraph": 46,
+          "text": "有源射频综合系统原理样机工作频段试验的工作参数如下：发射单频脉冲信号，频率33GHz~35GHz，脉冲宽度4us，脉冲重复周期100us。"
+        },
+        {
+          "paragraph": 47,
+          "text": "对有源射频综合系统原理样机发射信号的工作频段进行试验，原理样机位于无源探测系统阵面法线0°方向，距离约为100m。利用频相一体化射频隐身演示验证软件对采集的数据进行信号处理。"
+        },
+        {
+          "paragraph": 48,
+          "text": "无源探测系统提取的33GHz单频信号的IQ波形图和频域波形图分别如下图所示："
+        },
+        {
+          "paragraph": 53,
+          "text": "图4-1 33GHz单频信号的IQ波形图"
+        },
+        {
+          "paragraph": 57,
+          "text": "无源探测系统提取的34GHz单频信号的IQ波形图和频域波形图分别如下图所示："
+        },
+        {
+          "paragraph": 62,
+          "text": "图4-3 34GHz单频信号的IQ波形图"
+        },
+        {
+          "paragraph": 65,
+          "text": "无源探测系统截获到的35GHz单频信号的IQ波形图和频域波形图分别如下图所示："
+        },
+        {
+          "paragraph": 70,
+          "text": "图4-5 35GHz单频信号的IQ波形图"
+        },
+        {
+          "paragraph": 75,
+          "text": "有源射频综合系统原理样机调控维度试验的工作参数如下：发射LFM信号,频率34GHz,脉冲宽度4us,信号带宽5MHz，脉冲重复周期100us，通道数8。"
+        },
+        {
+          "paragraph": 78,
+          "text": "波形域射频隐身参数：a.采用射频隐身：Costas编码波形；b.未采用射频隐身：阵元频偏0Hz，线性调频信号；"
+        },
+        {
+          "paragraph": 80,
+          "text": "对有源射频综合系统原理样机射频隐身调控维度进行试验，原理样机位于无源探测系统阵面法线0°方向，距离约为100m。利用频相一体化射频隐身演示验证软件对采集的数据进行信号处理、分析。"
+        },
+        {
+          "paragraph": 81,
+          "text": "无源探测系统截获到的频域射频隐身信号和未采用射频隐身信号的IQ波形图和频域波形图分别如下图所示："
+        },
+        {
+          "paragraph": 86,
+          "text": "图4-7 频域射频隐身信号的IQ波形图"
+        },
+        {
+          "paragraph": 88,
+          "text": "图4-8 频域采用射频隐身信号的IQ波形图"
+        },
+        {
+          "paragraph": 96,
+          "text": "无源探测系统截获到的空域射频隐身信号和未采用射频隐身信号的IQ波形图和频域波形图分别如下图所示："
+        },
+        {
+          "paragraph": 101,
+          "text": "图4-12 空域射频隐身信号的IQ波形图"
+        },
+        {
+          "paragraph": 103,
+          "text": "图4-13 空域未采用射频隐身信号的IQ波形图"
+        },
+        {
+          "paragraph": 113,
+          "text": "无源探测系统截获到的波形域射频隐身信号和未采用射频隐身信号的IQ波形图和频域波形图分别如下图所示："
+        },
+        {
+          "paragraph": 118,
+          "text": "图4-17 波形域射频隐身信号的IQ波形图"
+        },
+        {
+          "paragraph": 120,
+          "text": "图4-18 波形域未采用射频隐身信号的IQ波形图"
+        },
+        {
+          "paragraph": 133,
+          "text": "无源探测系统截获到的能量域射频隐身信号和未采用射频隐身信号的IQ波形图和频域波形图分别如下图所示："
+        },
+        {
+          "paragraph": 138,
+          "text": "图4-22 能量域射频隐身信号的IQ波形图"
+        },
+        {
+          "paragraph": 140,
+          "text": "图4-23 能量域未采用射频隐身信号的IQ波形图"
+        },
+        {
+          "paragraph": 154,
+          "text": "有源射频综合系统原理样机截获概率试验的工作参数如下：发射LFM信号，频率34GHz，脉冲宽度4us，信号带宽10MHz，脉冲重复周期100us；采用射频隐身：频偏1MHz未采用射频隐身：频偏0Hz。"
+        },
+        {
+          "paragraph": 155,
+          "text": "对有源射频综合系统原理样机的截获概率进行试验，原理样机位于无源探测系统阵面法线0°方向，距离约为100m。利用频相一体化射频隐身演示验证软件对采集的数据进行信号处理、分析。"
+        },
+        {
+          "paragraph": 156,
+          "text": "无源探测系统截获到的采用射频隐身的信号和未采用射频隐身的信号的IQ波形图和频域波形图分别如下图所示："
+        },
+        {
+          "paragraph": 158,
+          "text": "图4-27 采用射频隐身的信号的IQ波形图"
+        },
+        {
+          "paragraph": 160,
+          "text": "图4-28 未采用射频隐身的信号的IQ波形图"
+        },
+        {
+          "paragraph": 174,
+          "text": "有源射频综合系统原理样机测向误差试验的工作参数如下：发射LFM信号，频率34GHz，脉冲宽度4us，信号带宽10MHz，脉冲重复周期100us；采用射频隐身：频偏1MHz未采用射频隐身：频偏0Hz。"
+        },
+        {
+          "paragraph": 175,
+          "text": "对有源射频综合系统原理样机的测向误差进行试验，原理样机位于无源探测系统阵面法线-30°-30°方向内，距离约为100m。利用频相一体化射频隐身演示验证软件对采集的数据进行信号处理、分析。"
+        },
+        {
+          "paragraph": 176,
+          "text": "无源探测系统截获到的来自-10°方位角方向上的采用射频隐身的信号和未采用射频隐身的信号的IQ波形图和频域波形图分别如下图所示："
+        },
+        {
+          "paragraph": 178,
+          "text": "图4-32 采用射频隐身的信号的IQ波形图"
+        },
+        {
+          "paragraph": 180,
+          "text": "图4-33 未采用射频隐身的信号的IQ波形图"
+        },
+        {
+          "paragraph": 192,
+          "text": "无源探测系统截获到的来自-20°方位角方向上的采用射频隐身的信号和未采用射频隐身的信号的IQ波形图和频域波形图分别如下图所示："
+        },
+        {
+          "paragraph": 194,
+          "text": "图4-37 采用射频隐身的信号的IQ波形图"
+        },
+        {
+          "paragraph": 196,
+          "text": "图4-38 未采用射频隐身的信号的IQ波形图"
+        },
+        {
+          "paragraph": 208,
+          "text": "无源探测系统截获到的来自-30°方位角方向上的采用射频隐身的信号和未采用射频隐身的信号的IQ波形图和频域波形图分别如下图所示："
+        },
+        {
+          "paragraph": 210,
+          "text": "图4-42 采用射频隐身的信号的IQ波形图"
+        },
+        {
+          "paragraph": 212,
+          "text": "图4-43 未采用射频隐身的信号的IQ波形图"
+        }
+      ]
+    },
+    {
+      "path": "/media/troy/移动/实测数据/外场试验报告/测试记录表.docx",
+      "paragraph_basis": "all w:p elements in word/document.xml, 1-based",
+      "excerpts": [
+        {
+          "paragraph": 7,
+          "text": "发射单频脉冲信号，频率33GHz~35GHz，脉冲宽度4us，脉冲重复周期100us"
+        },
+        {
+          "paragraph": 60,
+          "text": "发射LFM信号,频率34GHz,脉冲宽度4us,信号带宽5MHz，脉冲重复周期100us，通道数8"
+        },
+        {
+          "paragraph": 63,
+          "text": "波形域射频隐身参数：a.采用射频隐身：Costas编码波形；b.未采用射频隐身：阵元频偏0Hz，线性调频信号；"
+        },
+        {
+          "paragraph": 110,
+          "text": "发射LFM信号,频率34GHz,脉冲宽度4us,信号带宽10MHz，脉冲重复周期100us;"
+        },
+        {
+          "paragraph": 156,
+          "text": "发射LFM信号,频率34GHz,脉冲宽度4us,信号带宽10MHz，脉冲重复周期100us; "
+        }
+      ]
+    },
+    {
+      "path": "/media/troy/移动/笔记本的重要数据/成电数据/2.试验试验总体方案.docx",
+      "paragraph_basis": "all w:p elements in word/document.xml, 1-based",
+      "excerpts": [
+        {
+          "paragraph": 50,
+          "text": "2.搭建了外辐射雷达试验系统（试验系统由馈源阵天线、直达波天线、多通道接收机、多通道采集存储设备、高性能时间频率源和高性能计算机等组成），完成了试验系统的安装、调试和联试；目前试验系统能够正常工作。"
+        },
+        {
+          "paragraph": 51,
+          "text": "3.针对不同距离、不同方位角和俯仰角的民航飞机目标，利用外辐射雷达试验系统采集了大量的试验数据，并对试验数据进行了分析和处理，获得了不同距离飞机目标的时差和频差信息。"
+        },
+        {
+          "paragraph": 58,
+          "text": "试验系统由馈源阵天线、直达波天线、多通道接收机、多通道采集存储设备、高性能时间频率源和高性能计算机等组成"
+        },
+        {
+          "paragraph": 63,
+          "text": "项目组针对不同距离的民航飞机目标，利用外辐射雷达试验系统采集了大量的试验数据，提取了不同距离飞机目标的时差和频差曲线。"
+        },
+        {
+          "paragraph": 68,
+          "text": "信号脉宽：40us"
+        },
+        {
+          "paragraph": 69,
+          "text": "信号PRT：300us"
+        },
+        {
+          "paragraph": 70,
+          "text": "信号带宽：20MHz"
+        },
+        {
+          "paragraph": 71,
+          "text": "信号类型：线性调频信号"
+        },
+        {
+          "paragraph": 85,
+          "text": "信号脉宽：80us"
+        },
+        {
+          "paragraph": 86,
+          "text": "信号PRT：400us"
+        },
+        {
+          "paragraph": 87,
+          "text": "信号带宽：10MHz"
+        },
+        {
+          "paragraph": 88,
+          "text": "信号类型：线性调频信号"
+        },
+        {
+          "paragraph": 102,
+          "text": "信号脉宽：300us"
+        },
+        {
+          "paragraph": 103,
+          "text": "信号PRT：1000us"
+        },
+        {
+          "paragraph": 104,
+          "text": "信号带宽：10MHz"
+        },
+        {
+          "paragraph": 105,
+          "text": "信号类型：QPSK信号"
+        },
+        {
+          "paragraph": 119,
+          "text": "信号脉宽：200us"
+        },
+        {
+          "paragraph": 120,
+          "text": "信号PRT：900us"
+        },
+        {
+          "paragraph": 121,
+          "text": "信号带宽：10MHz"
+        },
+        {
+          "paragraph": 122,
+          "text": "信号类型：线性调频信号"
+        },
+        {
+          "paragraph": 136,
+          "text": "信号脉宽：300us"
+        },
+        {
+          "paragraph": 137,
+          "text": "信号PRT：1000us"
+        },
+        {
+          "paragraph": 138,
+          "text": "信号带宽：10MHz"
+        },
+        {
+          "paragraph": 139,
+          "text": "信号类型：QPSK信号"
+        },
+        {
+          "paragraph": 153,
+          "text": "信号脉宽：300us"
+        },
+        {
+          "paragraph": 154,
+          "text": "信号PRT：1000us"
+        },
+        {
+          "paragraph": 155,
+          "text": "信号带宽：10MHz"
+        },
+        {
+          "paragraph": 156,
+          "text": "信号类型：QPSK信号"
+        },
+        {
+          "paragraph": 170,
+          "text": "信号脉宽：300us"
+        },
+        {
+          "paragraph": 171,
+          "text": "信号PRT：1000us"
+        },
+        {
+          "paragraph": 172,
+          "text": "信号带宽：10MHz"
+        },
+        {
+          "paragraph": 173,
+          "text": "信号类型：QPSK信号"
+        },
+        {
+          "paragraph": 187,
+          "text": "信号脉宽：200us"
+        },
+        {
+          "paragraph": 188,
+          "text": "信号PRT：900us"
+        },
+        {
+          "paragraph": 189,
+          "text": "信号带宽：10MHz"
+        },
+        {
+          "paragraph": 190,
+          "text": "信号类型：QPSK信号"
+        },
+        {
+          "paragraph": 204,
+          "text": "信号脉宽：200us"
+        },
+        {
+          "paragraph": 205,
+          "text": "信号PRT：900us"
+        },
+        {
+          "paragraph": 206,
+          "text": "信号带宽：10MHz"
+        },
+        {
+          "paragraph": 207,
+          "text": "信号类型：QPSK信号"
+        },
+        {
+          "paragraph": 221,
+          "text": "信号脉宽：400us"
+        },
+        {
+          "paragraph": 222,
+          "text": "信号PRT：1200us"
+        },
+        {
+          "paragraph": 223,
+          "text": "信号带宽：20MHz"
+        },
+        {
+          "paragraph": 224,
+          "text": "信号类型：QPSK信号"
+        }
+      ]
+    },
+    {
+      "path": "/media/troy/移动/贵阳测试数据/20260320数据/20260320采集参数（目标（0，0，2000））.docx",
+      "paragraph_basis": "all w:p elements in word/document.xml, 1-based",
+      "excerpts": [
+        {
+          "paragraph": 2,
+          "text": "采集参数：目标（0，0，2000），干扰（0.8~0.9，0，2000）（方位角，俯仰角，距离）"
+        },
+        {
+          "paragraph": 3,
+          "text": "带宽：5MHz 脉宽：10us 采样率：7.5MHz（144通道的采样率是7.5MHz，开始采样的时候用的是高采样率） 速度20m/s 采集数据一：频控阵+目标回波（无干扰）采集数据二：频控阵+目标回拨+灵巧卷积（lqjj1）相对于之前的灵巧噪声卷积，只修改了第二张图的位置1和目标最远距离。（将2000改为2050）"
+        },
+        {
+          "paragraph": 5,
+          "text": "采集数据三：频控阵+目标回拨+灵巧卷积（lqjj2）相对于采集数据二的灵巧噪声卷积，只修改了第二张图的位置1和目标最远距离。（位置1修改为1950，目标最远距离设置为2000）"
+        },
+        {
+          "paragraph": 8,
+          "text": "采集数据四：频控阵+目标回拨+灵巧卷积（lqjj3）相对于采集数据三的灵巧噪声卷积，只修改了第三张图的延时叠加个数（由1变为2）和延时叠加间隔（由0m变成20m）"
+        },
+        {
+          "paragraph": 13,
+          "text": "采集数据五：频控阵+目标回拨+切片重构（qpcg1）相对于3-19采集的切片重构，只修改了第二张图片的切片长度（由1us变为2us）。"
+        },
+        {
+          "paragraph": 19,
+          "text": "采集数据六：频控阵+目标回拨+切片重构（qpcg2）相对于采集数据五的切片重构，将切片长度由2us变为1us，干信比变为0dB。"
+        },
+        {
+          "paragraph": 24,
+          "text": "采集数据七：频控阵+目标回拨+切片重构（qpcg3）相对于采集数据六的切片重构，干信比变为5dB。"
+        },
+        {
+          "paragraph": 26,
+          "text": "采集数据八：频控阵+目标回拨+切片重构（qpcg4）相对于采集数据七的切片重构，干信比变为10dB。"
+        },
+        {
+          "paragraph": 29,
+          "text": "采集数据九：频控阵+目标回拨+切片重构（qpcg5）相对于采集数据八的切片重构，干信比变为15dB。"
+        },
+        {
+          "paragraph": 32,
+          "text": "采集数据十：频控阵+目标回拨+切片重构（qpcg6）相对于采集数据九的切片重构，干信比变为20dB。"
+        },
+        {
+          "paragraph": 36,
+          "text": "采集数据十一：频控阵+目标回拨+切片重构（qpcg7）相对于采集数据十的切片重构，干信比变为25dB。"
+        },
+        {
+          "paragraph": 40,
+          "text": "采集数据十二：频控阵+目标回拨+切片重构（qpcg8）相对于采集数据十一的切片重构，干信比变为30dB。"
+        },
+        {
+          "paragraph": 46,
+          "text": "采集数据十三：频控阵+目标回拨+切片重构（qpcg9）相对于采集数据十二的切片重构，干信比变为100dB。"
+        }
+      ]
+    },
+    {
+      "path": "/media/troy/移动/贵阳测试数据/20260711数据/0711数据处理.docx",
+      "paragraph_basis": "all w:p elements in word/document.xml, 1-based",
+      "excerpts": [
+        {
+          "paragraph": 2,
+          "text": "现有记录中，SJ1 表示前端衰减，SJ2 表示后端衰减。衰减值越大，进入接收链路的干扰能量越低，对应的 ISR 越低。记录给出的对应关系为："
+        }
+      ]
+    }
+  ],
+  "extended_header_samples": [
+    {
+      "path": "目标回波/0514_bw_20_pw_3_prt_100_cpi_64_delay_3_dgw_10.bin",
+      "read_bytes": 8388608,
+      "markers": [
+        528384,
+        1765888,
+        3003392
+      ],
+      "headers": [
+        {
+          "offset": 528384,
+          "header_length_field": 512,
+          "counter": 40775,
+          "cpi_num": 64,
+          "channel_num": 16,
+          "data_type": 0,
+          "data_bitwidth": 32,
+          "frame_len": 19200,
+          "prt_header_enable": 1,
+          "data_status": 0
+        },
+        {
+          "offset": 1765888,
+          "header_length_field": 512,
+          "counter": 40776,
+          "cpi_num": 64,
+          "channel_num": 16,
+          "data_type": 0,
+          "data_bitwidth": 32,
+          "frame_len": 19200,
+          "prt_header_enable": 1,
+          "data_status": 0
+        },
+        {
+          "offset": 3003392,
+          "header_length_field": 512,
+          "counter": 40777,
+          "cpi_num": 64,
+          "channel_num": 16,
+          "data_type": 0,
+          "data_bitwidth": 32,
+          "frame_len": 19200,
+          "prt_header_enable": 1,
+          "data_status": 0
+        }
+      ]
+    },
+    {
+      "path": "切片干扰/PA/0514_pa_qp_2_bw_5_pw_3_prt_100_cpi_64_delay_2_dgw_10.bin",
+      "read_bytes": 8388608,
+      "markers": [
+        206592,
+        522496,
+        838400
+      ],
+      "headers": [
+        {
+          "offset": 206592,
+          "header_length_field": 512,
+          "counter": 64301,
+          "cpi_num": 64,
+          "channel_num": 16,
+          "data_type": 0,
+          "data_bitwidth": 32,
+          "frame_len": 4800,
+          "prt_header_enable": 1,
+          "data_status": 0
+        },
+        {
+          "offset": 522496,
+          "header_length_field": 512,
+          "counter": 64302,
+          "cpi_num": 64,
+          "channel_num": 16,
+          "data_type": 0,
+          "data_bitwidth": 32,
+          "frame_len": 4800,
+          "prt_header_enable": 1,
+          "data_status": 0
+        },
+        {
+          "offset": 838400,
+          "header_length_field": 512,
+          "counter": 64303,
+          "cpi_num": 64,
+          "channel_num": 16,
+          "data_type": 0,
+          "data_bitwidth": 32,
+          "frame_len": 4800,
+          "prt_header_enable": 1,
+          "data_status": 0
+        }
+      ]
+    },
+    {
+      "path": "内场测试/pc_20261021174723_45.bin",
+      "read_bytes": 8388608,
+      "markers": [
+        808832,
+        3299712,
+        5790592
+      ],
+      "headers": [
+        {
+          "offset": 808832,
+          "header_length_field": 512,
+          "counter": 53926,
+          "cpi_num": 256,
+          "channel_num": 16,
+          "data_type": 0,
+          "data_bitwidth": 32,
+          "frame_len": 38400,
+          "prt_header_enable": 1,
+          "data_status": 0
+        },
+        {
+          "offset": 3299712,
+          "header_length_field": 512,
+          "counter": 53927,
+          "cpi_num": 256,
+          "channel_num": 16,
+          "data_type": 0,
+          "data_bitwidth": 32,
+          "frame_len": 38400,
+          "prt_header_enable": 1,
+          "data_status": 0
+        },
+        {
+          "offset": 5790592,
+          "header_length_field": 512,
+          "counter": 53928,
+          "cpi_num": 256,
+          "channel_num": 16,
+          "data_type": 0,
+          "data_bitwidth": 32,
+          "frame_len": 38400,
+          "prt_header_enable": 1,
+          "data_status": 0
+        }
+      ]
+    },
+    {
+      "path": "data_20260612/pc_20260609185838_fda1.bin",
+      "read_bytes": 8388608,
+      "markers": [
+        5357352
+      ],
+      "headers": [
+        {
+          "offset": 5357352,
+          "header_length_field": 512,
+          "counter": 24800,
+          "cpi_num": 64,
+          "channel_num": 16,
+          "data_type": 0,
+          "data_bitwidth": 32,
+          "frame_len": 76800,
+          "prt_header_enable": 1,
+          "data_status": 1
+        }
+      ]
+    },
+    {
+      "path": "西安外场/20261101/pc_20261101141800_FDA.bin",
+      "read_bytes": 8388608,
+      "markers": [
+        7100800
+      ],
+      "headers": [
+        {
+          "offset": 7100800,
+          "header_length_field": 512,
+          "counter": 4704,
+          "cpi_num": 256,
+          "channel_num": 16,
+          "data_type": 0,
+          "data_bitwidth": 32,
+          "frame_len": 138240,
+          "prt_header_enable": 1,
+          "data_status": 0
+        }
+      ]
+    },
+    {
+      "path": "韩城0814/3 FDA 干扰机没释放干扰_1500m/pc_20260814170356.bin",
+      "read_bytes": 8388608,
+      "markers": [],
+      "headers": []
+    },
+    {
+      "path": "贵阳测试数据/20260709数据/0430_ZW_fda_bw=5_pw=10_prt=100_delay=28.5_tao=4_kongkui_mubiao((0,0)_range=2000_v=20,p=-15)+xiankui_ganrao((0,0)_ISDJ(1us,1us)_SJ1=15,SJ2=15_1.bin",
+      "read_bytes": 8388608,
+      "markers": [
+        3039616,
+        7480192
+      ],
+      "headers": [
+        {
+          "offset": 3039616,
+          "header_length_field": 512,
+          "counter": 33085,
+          "cpi_num": 128,
+          "channel_num": 16,
+          "data_type": 0,
+          "data_bitwidth": 32,
+          "frame_len": 69120,
+          "prt_header_enable": 1,
+          "data_status": 0
+        },
+        {
+          "offset": 7480192,
+          "header_length_field": 512,
+          "counter": 33086,
+          "cpi_num": 128,
+          "channel_num": 16,
+          "data_type": 0,
+          "data_bitwidth": 32,
+          "frame_len": 69120,
+          "prt_header_enable": 1,
+          "data_status": 0
+        }
+      ]
+    },
+    {
+      "path": "关浩亮back/毕业N1/预答辩版本/UESTC6/data/20260108/2000m_v0/pc_19700101081136.bin",
+      "read_bytes": 8388608,
+      "markers": [
+        345472,
+        2566016,
+        4786560
+      ],
+      "headers": [
+        {
+          "offset": 345472,
+          "header_length_field": 512,
+          "counter": 17103,
+          "cpi_num": 64,
+          "channel_num": 16,
+          "data_type": 0,
+          "data_bitwidth": 32,
+          "frame_len": 34560,
+          "prt_header_enable": 1,
+          "data_status": 0
+        },
+        {
+          "offset": 2566016,
+          "header_length_field": 512,
+          "counter": 17104,
+          "cpi_num": 64,
+          "channel_num": 16,
+          "data_type": 0,
+          "data_bitwidth": 32,
+          "frame_len": 34560,
+          "prt_header_enable": 1,
+          "data_status": 0
+        },
+        {
+          "offset": 4786560,
+          "header_length_field": 512,
+          "counter": 17105,
+          "cpi_num": 64,
+          "channel_num": 16,
+          "data_type": 0,
+          "data_bitwidth": 32,
+          "frame_len": 34560,
+          "prt_header_enable": 1,
+          "data_status": 0
+        }
+      ]
+    },
+    {
+      "path": "笔记本的重要数据/成电数据/30号数据/1531/prt200tp30bw20default20210730153127.dat",
+      "read_bytes": 8388608,
+      "markers": [
+        15112,
+        159400,
+        303688
+      ],
+      "headers": [
+        {
+          "offset": 15112,
+          "header_length_field": 288,
+          "counter": 34431,
+          "cpi_num": 32,
+          "channel_num": 4,
+          "data_type": 1,
+          "data_bitwidth": 16,
+          "frame_len": 18000,
+          "prt_header_enable": 0,
+          "data_status": 0
+        },
+        {
+          "offset": 159400,
+          "header_length_field": 288,
+          "counter": 34432,
+          "cpi_num": 32,
+          "channel_num": 4,
+          "data_type": 1,
+          "data_bitwidth": 16,
+          "frame_len": 18000,
+          "prt_header_enable": 0,
+          "data_status": 0
+        },
+        {
+          "offset": 303688,
+          "header_length_field": 288,
+          "counter": 34433,
+          "cpi_num": 32,
+          "channel_num": 4,
+          "data_type": 1,
+          "data_bitwidth": 16,
+          "frame_len": 18000,
+          "prt_header_enable": 0,
+          "data_status": 0
+        }
+      ]
+    }
+  ],
+  "binary_prefix_scan": {
+    "file_count": 638,
+    "max_prefix_bytes": 65536,
+    "read_errors": [],
+    "selected_prefix_hashes": [
+      {
+        "path": "笔记本的重要数据/成电数据/30号数据/1546/prt200tp30bw20default20210730154622.dat",
+        "size": 27271364608,
+        "prefix_bytes": 65536,
+        "prefix_sha256": "9706af119eefb0bd2c179a0bc3ddf4fba4536f6593f8ac8116b5bb970781165b",
+        "prefix_hex": "1e00b000170011001a000a0118001500180010ff160014001c008f001a001000",
+        "frame_marker_offset": 44048,
+        "frame_header": {
+          "counter": 57809,
+          "cpi_num": 32,
+          "channel_num": 4,
+          "data_type": 1,
+          "data_bitwidth": 16,
+          "frame_len": 18000,
+          "prt_header_enable": 0,
+          "data_status": 0
+        }
+      },
+      {
+        "path": "实测数据/20241215morning/RPA_LFM_34_b5Mhz_0.bin",
+        "size": 2147483648,
+        "prefix_bytes": 65536,
+        "prefix_sha256": "2163942bb71222473a97d0b012029f47543eed591dcf417a0f3eaaafc4042d39",
+        "prefix_hex": "bbff2cffa7ff640108015b0109ff7eff4500650091ffc8ff0300b9015800f5ff",
+        "frame_marker_offset": -1
+      },
+      {
+        "path": "实测数据/20241215/RFDA_LFM_34_f10Mhz_b10Mhz_0.bin",
+        "size": 2147483648,
+        "prefix_bytes": 65536,
+        "prefix_sha256": "297b874291067ddef95064530e64d3a05e1fd13a128c6e9d1187780bf072e8db",
+        "prefix_hex": "ab00880195ffba0064ff60009dff4e00e5005000f4febf0062ff72febaff97ff",
+        "frame_marker_offset": -1
+      },
+      {
+        "path": "实测数据/20241215/全阵列/10deg/RPA_LFM_34_b5Mhz_0.bin",
+        "size": 2147483648,
+        "prefix_bytes": 65536,
+        "prefix_sha256": "52ac765dd448a4bcc9c59d649931fd24184bc7fdf1530ed465eb9a05c90c7e04",
+        "prefix_hex": "acff1d0064ff2b000400c7ffe4ff4f002f00e0ffc1ff95fff9ffcbff5b00bdff",
+        "frame_marker_offset": -1
+      },
+      {
+        "path": "实测数据/20241215/全阵列/0deg/RPA_LFM_34_b5Mhz_0.bin",
+        "size": 2147483648,
+        "prefix_bytes": 65536,
+        "prefix_sha256": "2c4f574e7da419f41affd6a571f70b7b718317e0277c43aae88645debba1e26f",
+        "prefix_hex": "16001c0021001300f0ffe1ff2800c2ffd1fff9fff8fff4ff3800dbff1500e5ff",
+        "frame_marker_offset": -1
+      }
+    ]
+  },
+  "mat_metadata": [
+    {
+      "path": "实测数据/小软件/data/ControlDim/noise.mat",
+      "variables": [
+        [
+          "noise",
+          [
+            7500000,
+            8
+          ],
+          "double"
+        ]
+      ]
+    },
+    {
+      "path": "实测数据/小软件/ProcessedDataControlDimension/waveform_control_dimension_data.mat",
+      "variables": [
+        [
+          "outputData",
+          [
+            1,
+            1
+          ],
+          "struct"
+        ]
+      ]
+    }
+  ],
+  "mat_file_metadata": [
+    {
+      "path": "实测数据/小软件/data/ControlDim/noise.mat",
+      "size": 460380438,
+      "mtime_ns": 1729423293515200000,
+      "extension": ".mat"
+    },
+    {
+      "path": "关浩亮back/毕业N1/预答辩版本/UESTC6/cp2/射频隐身波束优化/以前的代码杜/杜龙-毕业论文/第二章/sig_nlfm.mat",
+      "size": 34055,
+      "mtime_ns": 1744608614381141000,
+      "extension": ".mat"
+    },
+    {
+      "path": "关浩亮back/毕业N1/预答辩版本/UESTC6/cp2/射频隐身波束优化/以前的代码杜/杜龙-毕业论文/第二章/sig_costas_nlfm.mat",
+      "size": 32913,
+      "mtime_ns": 1744608724193269600,
+      "extension": ".mat"
+    }
+  ],
+  "mat_limitations": [
+    "sig_nlfm.mat and sig_costas_nlfm.mat are v7.3; scipy whosmat cannot inspect arrays; h5py unavailable; nearby generator used for provenance"
+  ],
+  "archive_summary": {
+    "archives": 68,
+    "members": 172372,
+    "recursive_nested_archives": false,
+    "full_member_crc_verified": false,
+    "ka_bin_members_with_matching_external_path_and_size": 19,
+    "ka_bin_members": 19,
+    "archives_detail": [
+      {
+        "path": "/media/troy/移动/Ka波段雷达数据-模拟器-20260514.7z",
+        "member_count": 43,
+        "compressed_bytes": 7973409261,
+        "listing_error": null,
+        "large_bin_dat_candidates": [
+          {
+            "path": "切片干扰/FDA/0514_fda_qp_2_bw_5_pw_3_prt_100_cpi_64_delay_2_dgw_10.bin",
+            "size": 1166016512
+          },
+          {
+            "path": "切片干扰/FDA/0514_fda_qp_bw_5_pw_3_prt_100_cpi_64_delay_2_dgw_10.bin",
+            "size": 2373976064
+          },
+          {
+            "path": "切片干扰/PA/0514_pa_qp_2_bw_5_pw_3_prt_100_cpi_64_delay_2_dgw_10.bin",
+            "size": 603979776
+          },
+          {
+            "path": "切片干扰/PA/0514_pa_qp_bw_5_pw_3_prt_100_cpi_64_delay_2_dgw_10.bin",
+            "size": 520093696
+          },
+          {
+            "path": "密集假目标干扰/FDA/0514_fda_df_2_bw_5_pw_3_prt_100_cpi_64_delay_2_dgw_10.bin",
+            "size": 905969664
+          },
+          {
+            "path": "密集假目标干扰/FDA/0514_fda_df_bw_5_pw_3_prt_100_cpi_64_delay_2_dgw_10.bin",
+            "size": 3380609024
+          },
+          {
+            "path": "密集假目标干扰/PA/0514_pa_df_2_bw_5_pw_3_prt_100_cpi_64_delay_2_dgw_10.bin",
+            "size": 301989888
+          },
+          {
+            "path": "欺骗拖引干扰/FDA/0514_fda_qpty_2_bw_5_pw_3_prt_100_cpi_64_delay_2_dgw_10.bin",
+            "size": 4563402752
+          },
+          {
+            "path": "欺骗拖引干扰/FDA/0514_fda_qpty_bw_5_pw_3_prt_100_cpi_64_delay_2_dgw_10.bin",
+            "size": 4538236928
+          },
+          {
+            "path": "欺骗拖引干扰/PA/0514_pa_qpty_2_bw_5_pw_3_prt_100_cpi_64_delay_2_dgw_10.bin",
+            "size": 1015021568
+          },
+          {
+            "path": "欺骗拖引干扰/PA/0514_pa_qpty_3_bw_5_pw_3_prt_100_cpi_64_delay_2_dgw_10.bin",
+            "size": 562036736
+          },
+          {
+            "path": "目标回波/0514_bw_20_pw_3_prt_100_cpi_64_delay_3_dgw_10.bin",
+            "size": 352321536
+          },
+          {
+            "path": "目标回波/0514_bw_20_pw_3_prt_100_cpi_64_delay_3_dgw_10_vel_-20.bin",
+            "size": 2550136832
+          },
+          {
+            "path": "目标回波/0514_bw_5_pw_3_prt_100_cpi_64_delay_2_dgw_10.bin",
+            "size": 880803840
+          },
+          {
+            "path": "目标回波/0514_bw_5_pw_3_prt_100_cpi_64_delay_2_dgw_10_range_600m.bin",
+            "size": 1157627904
+          },
+          {
+            "path": "相参压制干扰/FDA/0514_fda_xl_2_bw_5_pw_3_prt_100_cpi_64_delay_2_dgw_10.bin",
+            "size": 1728053248
+          },
+          {
+            "path": "相参压制干扰/FDA/0514_fda_xl_bw_5_pw_3_prt_100_cpi_64_delay_2_dgw_10.bin",
+            "size": 1652555776
+          },
+          {
+            "path": "相参压制干扰/PA/0514_pa_xl_2_bw_5_pw_3_prt_100_cpi_64_delay_2_dgw_10.bin",
+            "size": 352321536
+          },
+          {
+            "path": "相参压制干扰/PA/0514_pa_xl_bw_5_pw_3_prt_100_cpi_64_delay_2_dgw_10.bin",
+            "size": 301989888
+          }
+        ]
+      },
+      {
+        "path": "/media/troy/移动/模拟器控制软件FDA_Emulator_20260513.rar",
+        "member_count": 195,
+        "compressed_bytes": 32661905,
+        "listing_error": null,
+        "large_bin_dat_candidates": []
+      },
+      {
+        "path": "/media/troy/移动/贵阳测试数据/SignalProcessing.zip",
+        "member_count": 7,
+        "compressed_bytes": 7613,
+        "listing_error": null,
+        "large_bin_dat_candidates": []
+      },
+      {
+        "path": "/media/troy/移动/贵阳测试数据/20260711数据/0711纯目标数据.zip",
+        "member_count": 5,
+        "compressed_bytes": 3486953672,
+        "listing_error": null,
+        "large_bin_dat_candidates": [
+          {
+            "path": "纯目标数据/0711_FDA_PC_BW=5M_PW=10us_PRT=50us_delay=15.2_tao=4_CPI_NUM=128_mubiao(range=4000,v=20).bin",
+            "size": 3221225472
+          },
+          {
+            "path": "纯目标数据/0711_PA_PC_BW=50M_PW=10us_PRT=50us_delay=15.2_tao=4_CPI_NUM=128_mubiao(range=4000,v=20).bin",
+            "size": 3221225472
+          }
+        ]
+      },
+      {
+        "path": "/media/troy/移动/贵阳测试数据/20260331测试数据/SignalProcessing.zip",
+        "member_count": 8,
+        "compressed_bytes": 7988,
+        "listing_error": null,
+        "large_bin_dat_candidates": []
+      },
+      {
+        "path": "/media/troy/移动/笔记本的重要数据/成电数据/30号数据/uestc_offline/54所界面.rar",
+        "member_count": 49,
+        "compressed_bytes": 3010215,
+        "listing_error": null,
+        "large_bin_dat_candidates": []
+      },
+      {
+        "path": "/media/troy/移动/笔记本的重要数据/成电数据/30号数据/uestc_offline/54所界面2.rar",
+        "member_count": 49,
+        "compressed_bytes": 3010215,
+        "listing_error": null,
+        "large_bin_dat_candidates": []
+      },
+      {
+        "path": "/media/troy/移动/笔记本的重要数据/成电数据/30号数据/uestc_offline/外辐射源多接收站（三站）仿真程序.zip",
+        "member_count": 9,
+        "compressed_bytes": 5860,
+        "listing_error": null,
+        "large_bin_dat_candidates": []
+      },
+      {
+        "path": "/media/troy/移动/笔记本的重要数据/成电数据/30号数据/uestc_offline/多基站.zip",
+        "member_count": 12,
+        "compressed_bytes": 13080,
+        "listing_error": null,
+        "large_bin_dat_candidates": []
+      },
+      {
+        "path": "/media/troy/移动/笔记本的重要数据/成电数据/30号数据/uestc_offline/新建文件夹.zip",
+        "member_count": 20,
+        "compressed_bytes": 16897787,
+        "listing_error": null,
+        "large_bin_dat_candidates": []
+      },
+      {
+        "path": "/media/troy/移动/笔记本的重要数据/成电数据/30号数据/uestc_offline/仿真数据定位程序/v1.3.zip",
+        "member_count": 10,
+        "compressed_bytes": 155555,
+        "listing_error": null,
+        "large_bin_dat_candidates": []
+      },
+      {
+        "path": "/media/troy/移动/笔记本的重要数据/成电数据/30号数据/uestc_offline/v1.2/untitled1.zip",
+        "member_count": 4,
+        "compressed_bytes": 3737,
+        "listing_error": null,
+        "large_bin_dat_candidates": []
+      },
+      {
+        "path": "/media/troy/移动/笔记本的重要数据/成电数据/0830Data/uestc_online/多基站.zip",
+        "member_count": 12,
+        "compressed_bytes": 13080,
+        "listing_error": null,
+        "large_bin_dat_candidates": []
+      },
+      {
+        "path": "/media/troy/移动/笔记本的重要数据/成电数据/0830Data/uestc_online/新建文件夹.zip",
+        "member_count": 20,
+        "compressed_bytes": 16897787,
+        "listing_error": null,
+        "large_bin_dat_candidates": []
+      },
+      {
+        "path": "/media/troy/移动/实测数据/小软件/data/ControlDim/noise.zip",
+        "member_count": 1,
+        "compressed_bytes": 460520949,
+        "listing_error": null,
+        "large_bin_dat_candidates": []
+      },
+      {
+        "path": "/media/troy/移动/实测数据/外场试验报告/图片/主程序.zip",
+        "member_count": 118,
+        "compressed_bytes": 2508746,
+        "listing_error": null,
+        "large_bin_dat_candidates": []
+      },
+      {
+        "path": "/media/troy/移动/关浩亮back/毕业N1/2026年3月23日.7z",
+        "member_count": 69,
+        "compressed_bytes": 798632557,
+        "listing_error": null,
+        "large_bin_dat_candidates": []
+      },
+      {
+        "path": "/media/troy/移动/关浩亮back/毕业N1/2026年4月7日寝室备份的文件.rar",
+        "member_count": 464,
+        "compressed_bytes": 270645987,
+        "listing_error": null,
+        "large_bin_dat_candidates": []
+      },
+      {
+        "path": "/media/troy/移动/关浩亮back/毕业N1/back2026年1月5日.zip",
+        "member_count": 5020,
+        "compressed_bytes": 3642408663,
+        "listing_error": null,
+        "large_bin_dat_candidates": []
+      },
+      {
+        "path": "/media/troy/移动/关浩亮back/毕业N1/FInal.zip",
+        "member_count": 4047,
+        "compressed_bytes": 15071476051,
+        "listing_error": null,
+        "large_bin_dat_candidates": [
+          {
+            "path": "UESTC6F/data/20260108/2000m_3KHz/pc_19700101081622.bin",
+            "size": 637534208
+          },
+          {
+            "path": "UESTC6F/data/20260108/2000m_3KHz/pc_19700101082207.bin",
+            "size": 738197504
+          },
+          {
+            "path": "UESTC6F/data/20260108/2000m_3KHz/pc_19700101082214.bin",
+            "size": 436207616
+          },
+          {
+            "path": "UESTC6F/data/20260108/2000m_4k5Hz/az_1deg_el_0deg/pc_19700101082651.bin",
+            "size": 352321536
+          },
+          {
+            "path": "UESTC6F/data/20260108/2000m_4k5Hz/az_1deg_el_0deg/pc_19700101082656.bin",
+            "size": 419430400
+          },
+          {
+            "path": "UESTC6F/data/20260108/2000m_4k5Hz/pc_19700101082344.bin",
+            "size": 503316480
+          },
+          {
+            "path": "UESTC6F/data/20260108/2000m_4k5Hz/pc_19700101082349.bin",
+            "size": 469762048
+          },
+          {
+            "path": "UESTC6F/data/20260108/2000m_4k5Hz/pc_19700101082503.bin",
+            "size": 536870912
+          },
+          {
+            "path": "UESTC6F/data/20260108/2000m_v0/pc_19700101081136.bin",
+            "size": 553648128
+          },
+          {
+            "path": "UESTC6F/data/20260108/2000m_v0/pc_19700101081138.bin",
+            "size": 620756992
+          },
+          {
+            "path": "UESTC6F/data/20260108/2000m_v0/pc_19700101081622.bin",
+            "size": 637534208
+          },
+          {
+            "path": "UESTC6F/data/20260108/2000m_v0/pc_19700101082004.bin",
+            "size": 620756992
+          },
+          {
+            "path": "UESTC6F/data/20260108/2000m_v0/pc_19700101082013.bin",
+            "size": 486539264
+          },
+          {
+            "path": "UESTC6F/data/20260108/2000m_v0/pc_19700101082018.bin",
+            "size": 520093696
+          }
+        ]
+      },
+      {
+        "path": "/media/troy/移动/关浩亮back/毕业N1/LaTeX_黄LiBin.zip",
+        "member_count": 102,
+        "compressed_bytes": 32088931,
+        "listing_error": null,
+        "large_bin_dat_candidates": []
+      },
+      {
+        "path": "/media/troy/移动/关浩亮back/毕业N1/temp1.zip",
+        "member_count": 44,
+        "compressed_bytes": 29481152,
+        "listing_error": null,
+        "large_bin_dat_candidates": []
+      },
+      {
+        "path": "/media/troy/移动/关浩亮back/毕业N1/UESTC3.zip",
+        "member_count": 1704,
+        "compressed_bytes": 1337058460,
+        "listing_error": null,
+        "large_bin_dat_candidates": []
+      },
+      {
+        "path": "/media/troy/移动/关浩亮back/毕业N1/UESTC32026年1月19日.zip",
+        "member_count": 1847,
+        "compressed_bytes": 1573094412,
+        "listing_error": null,
+        "large_bin_dat_candidates": []
+      },
+      {
+        "path": "/media/troy/移动/关浩亮back/毕业N1/UESTC42026年2月4日.zip",
+        "member_count": 3323,
+        "compressed_bytes": 4079201044,
+        "listing_error": null,
+        "large_bin_dat_candidates": []
+      },
+      {
+        "path": "/media/troy/移动/关浩亮back/毕业N1/UESTC52026年2月26日.zip",
+        "member_count": 3324,
+        "compressed_bytes": 4081432133,
+        "listing_error": null,
+        "large_bin_dat_candidates": []
+      },
+      {
+        "path": "/media/troy/移动/关浩亮back/毕业N1/UESTC52026年3月23日.7z",
+        "member_count": 3639,
+        "compressed_bytes": 14416717784,
+        "listing_error": null,
+        "large_bin_dat_candidates": [
+          {
+            "path": "UESTC5/data/20260108/2000m_3KHz/pc_19700101081622.bin",
+            "size": 637534208
+          },
+          {
+            "path": "UESTC5/data/20260108/2000m_3KHz/pc_19700101082207.bin",
+            "size": 738197504
+          },
+          {
+            "path": "UESTC5/data/20260108/2000m_3KHz/pc_19700101082214.bin",
+            "size": 436207616
+          },
+          {
+            "path": "UESTC5/data/20260108/2000m_4k5Hz/pc_19700101082344.bin",
+            "size": 503316480
+          },
+          {
+            "path": "UESTC5/data/20260108/2000m_4k5Hz/pc_19700101082349.bin",
+            "size": 469762048
+          },
+          {
+            "path": "UESTC5/data/20260108/2000m_4k5Hz/pc_19700101082503.bin",
+            "size": 536870912
+          },
+          {
+            "path": "UESTC5/data/20260108/2000m_v0/pc_19700101081136.bin",
+            "size": 553648128
+          },
+          {
+            "path": "UESTC5/data/20260108/2000m_v0/pc_19700101081138.bin",
+            "size": 620756992
+          },
+          {
+            "path": "UESTC5/data/20260108/2000m_v0/pc_19700101081622.bin",
+            "size": 637534208
+          },
+          {
+            "path": "UESTC5/data/20260108/2000m_v0/pc_19700101082004.bin",
+            "size": 620756992
+          },
+          {
+            "path": "UESTC5/data/20260108/2000m_v0/pc_19700101082013.bin",
+            "size": 486539264
+          },
+          {
+            "path": "UESTC5/data/20260108/2000m_v0/pc_19700101082018.bin",
+            "size": 520093696
+          },
+          {
+            "path": "UESTC5/data/20260108/2000m_4k5Hz/az_1deg_el_0deg/pc_19700101082651.bin",
+            "size": 352321536
+          },
+          {
+            "path": "UESTC5/data/20260108/2000m_4k5Hz/az_1deg_el_0deg/pc_19700101082656.bin",
+            "size": 419430400
+          }
+        ]
+      },
+      {
+        "path": "/media/troy/移动/关浩亮back/毕业N1/UESTC62026年3月25日下午开会完成修改第一版.7z",
+        "member_count": 3656,
+        "compressed_bytes": 14627875107,
+        "listing_error": null,
+        "large_bin_dat_candidates": [
+          {
+            "path": "UESTC62026年3月25日下午开会完成修改第一版/data/20260108/2000m_3KHz/pc_19700101081622.bin",
+            "size": 637534208
+          },
+          {
+            "path": "UESTC62026年3月25日下午开会完成修改第一版/data/20260108/2000m_3KHz/pc_19700101082207.bin",
+            "size": 738197504
+          },
+          {
+            "path": "UESTC62026年3月25日下午开会完成修改第一版/data/20260108/2000m_3KHz/pc_19700101082214.bin",
+            "size": 436207616
+          },
+          {
+            "path": "UESTC62026年3月25日下午开会完成修改第一版/data/20260108/2000m_4k5Hz/pc_19700101082344.bin",
+            "size": 503316480
+          },
+          {
+            "path": "UESTC62026年3月25日下午开会完成修改第一版/data/20260108/2000m_4k5Hz/pc_19700101082349.bin",
+            "size": 469762048
+          },
+          {
+            "path": "UESTC62026年3月25日下午开会完成修改第一版/data/20260108/2000m_4k5Hz/pc_19700101082503.bin",
+            "size": 536870912
+          },
+          {
+            "path": "UESTC62026年3月25日下午开会完成修改第一版/data/20260108/2000m_v0/pc_19700101081136.bin",
+            "size": 553648128
+          },
+          {
+            "path": "UESTC62026年3月25日下午开会完成修改第一版/data/20260108/2000m_v0/pc_19700101081138.bin",
+            "size": 620756992
+          },
+          {
+            "path": "UESTC62026年3月25日下午开会完成修改第一版/data/20260108/2000m_v0/pc_19700101081622.bin",
+            "size": 637534208
+          },
+          {
+            "path": "UESTC62026年3月25日下午开会完成修改第一版/data/20260108/2000m_v0/pc_19700101082004.bin",
+            "size": 620756992
+          },
+          {
+            "path": "UESTC62026年3月25日下午开会完成修改第一版/data/20260108/2000m_v0/pc_19700101082013.bin",
+            "size": 486539264
+          },
+          {
+            "path": "UESTC62026年3月25日下午开会完成修改第一版/data/20260108/2000m_v0/pc_19700101082018.bin",
+            "size": 520093696
+          },
+          {
+            "path": "UESTC62026年3月25日下午开会完成修改第一版/data/20260108/2000m_4k5Hz/az_1deg_el_0deg/pc_19700101082651.bin",
+            "size": 352321536
+          },
+          {
+            "path": "UESTC62026年3月25日下午开会完成修改第一版/data/20260108/2000m_4k5Hz/az_1deg_el_0deg/pc_19700101082656.bin",
+            "size": 419430400
+          }
+        ]
+      },
+      {
+        "path": "/media/troy/移动/关浩亮back/毕业N1/UESTC62026年4月2日下午开会完成修改第一版.zip",
+        "member_count": 3789,
+        "compressed_bytes": 14690420875,
+        "listing_error": null,
+        "large_bin_dat_candidates": [
+          {
+            "path": "UESTC62026─Ω3╘┬25╚╒╧┬╬τ┐¬╗ß═Ω│╔╨▐╕─╡┌╥╗░µ/data/20260108/2000m_3KHz/pc_19700101081622.bin",
+            "size": 637534208
+          },
+          {
+            "path": "UESTC62026─Ω3╘┬25╚╒╧┬╬τ┐¬╗ß═Ω│╔╨▐╕─╡┌╥╗░µ/data/20260108/2000m_3KHz/pc_19700101082207.bin",
+            "size": 738197504
+          },
+          {
+            "path": "UESTC62026─Ω3╘┬25╚╒╧┬╬τ┐¬╗ß═Ω│╔╨▐╕─╡┌╥╗░µ/data/20260108/2000m_3KHz/pc_19700101082214.bin",
+            "size": 436207616
+          },
+          {
+            "path": "UESTC62026─Ω3╘┬25╚╒╧┬╬τ┐¬╗ß═Ω│╔╨▐╕─╡┌╥╗░µ/data/20260108/2000m_4k5Hz/az_1deg_el_0deg/pc_19700101082651.bin",
+            "size": 352321536
+          },
+          {
+            "path": "UESTC62026─Ω3╘┬25╚╒╧┬╬τ┐¬╗ß═Ω│╔╨▐╕─╡┌╥╗░µ/data/20260108/2000m_4k5Hz/az_1deg_el_0deg/pc_19700101082656.bin",
+            "size": 419430400
+          },
+          {
+            "path": "UESTC62026─Ω3╘┬25╚╒╧┬╬τ┐¬╗ß═Ω│╔╨▐╕─╡┌╥╗░µ/data/20260108/2000m_4k5Hz/pc_19700101082344.bin",
+            "size": 503316480
+          },
+          {
+            "path": "UESTC62026─Ω3╘┬25╚╒╧┬╬τ┐¬╗ß═Ω│╔╨▐╕─╡┌╥╗░µ/data/20260108/2000m_4k5Hz/pc_19700101082349.bin",
+            "size": 469762048
+          },
+          {
+            "path": "UESTC62026─Ω3╘┬25╚╒╧┬╬τ┐¬╗ß═Ω│╔╨▐╕─╡┌╥╗░µ/data/20260108/2000m_4k5Hz/pc_19700101082503.bin",
+            "size": 536870912
+          },
+          {
+            "path": "UESTC62026─Ω3╘┬25╚╒╧┬╬τ┐¬╗ß═Ω│╔╨▐╕─╡┌╥╗░µ/data/20260108/2000m_v0/pc_19700101081136.bin",
+            "size": 553648128
+          },
+          {
+            "path": "UESTC62026─Ω3╘┬25╚╒╧┬╬τ┐¬╗ß═Ω│╔╨▐╕─╡┌╥╗░µ/data/20260108/2000m_v0/pc_19700101081138.bin",
+            "size": 620756992
+          },
+          {
+            "path": "UESTC62026─Ω3╘┬25╚╒╧┬╬τ┐¬╗ß═Ω│╔╨▐╕─╡┌╥╗░µ/data/20260108/2000m_v0/pc_19700101081622.bin",
+            "size": 637534208
+          },
+          {
+            "path": "UESTC62026─Ω3╘┬25╚╒╧┬╬τ┐¬╗ß═Ω│╔╨▐╕─╡┌╥╗░µ/data/20260108/2000m_v0/pc_19700101082004.bin",
+            "size": 620756992
+          },
+          {
+            "path": "UESTC62026─Ω3╘┬25╚╒╧┬╬τ┐¬╗ß═Ω│╔╨▐╕─╡┌╥╗░µ/data/20260108/2000m_v0/pc_19700101082013.bin",
+            "size": 486539264
+          },
+          {
+            "path": "UESTC62026─Ω3╘┬25╚╒╧┬╬τ┐¬╗ß═Ω│╔╨▐╕─╡┌╥╗░µ/data/20260108/2000m_v0/pc_19700101082018.bin",
+            "size": 520093696
+          }
+        ]
+      },
+      {
+        "path": "/media/troy/移动/关浩亮back/毕业N1/UESTC62026年4月8日.zip",
+        "member_count": 3911,
+        "compressed_bytes": 14823296314,
+        "listing_error": null,
+        "large_bin_dat_candidates": [
+          {
+            "path": "UESTC62026─Ω3╘┬25╚╒╧┬╬τ┐¬╗ß═Ω│╔╨▐╕─╡┌╥╗░µ/data/20260108/2000m_3KHz/pc_19700101081622.bin",
+            "size": 637534208
+          },
+          {
+            "path": "UESTC62026─Ω3╘┬25╚╒╧┬╬τ┐¬╗ß═Ω│╔╨▐╕─╡┌╥╗░µ/data/20260108/2000m_3KHz/pc_19700101082207.bin",
+            "size": 738197504
+          },
+          {
+            "path": "UESTC62026─Ω3╘┬25╚╒╧┬╬τ┐¬╗ß═Ω│╔╨▐╕─╡┌╥╗░µ/data/20260108/2000m_3KHz/pc_19700101082214.bin",
+            "size": 436207616
+          },
+          {
+            "path": "UESTC62026─Ω3╘┬25╚╒╧┬╬τ┐¬╗ß═Ω│╔╨▐╕─╡┌╥╗░µ/data/20260108/2000m_4k5Hz/az_1deg_el_0deg/pc_19700101082651.bin",
+            "size": 352321536
+          },
+          {
+            "path": "UESTC62026─Ω3╘┬25╚╒╧┬╬τ┐¬╗ß═Ω│╔╨▐╕─╡┌╥╗░µ/data/20260108/2000m_4k5Hz/az_1deg_el_0deg/pc_19700101082656.bin",
+            "size": 419430400
+          },
+          {
+            "path": "UESTC62026─Ω3╘┬25╚╒╧┬╬τ┐¬╗ß═Ω│╔╨▐╕─╡┌╥╗░µ/data/20260108/2000m_4k5Hz/pc_19700101082344.bin",
+            "size": 503316480
+          },
+          {
+            "path": "UESTC62026─Ω3╘┬25╚╒╧┬╬τ┐¬╗ß═Ω│╔╨▐╕─╡┌╥╗░µ/data/20260108/2000m_4k5Hz/pc_19700101082349.bin",
+            "size": 469762048
+          },
+          {
+            "path": "UESTC62026─Ω3╘┬25╚╒╧┬╬τ┐¬╗ß═Ω│╔╨▐╕─╡┌╥╗░µ/data/20260108/2000m_4k5Hz/pc_19700101082503.bin",
+            "size": 536870912
+          },
+          {
+            "path": "UESTC62026─Ω3╘┬25╚╒╧┬╬τ┐¬╗ß═Ω│╔╨▐╕─╡┌╥╗░µ/data/20260108/2000m_v0/pc_19700101081136.bin",
+            "size": 553648128
+          },
+          {
+            "path": "UESTC62026─Ω3╘┬25╚╒╧┬╬τ┐¬╗ß═Ω│╔╨▐╕─╡┌╥╗░µ/data/20260108/2000m_v0/pc_19700101081138.bin",
+            "size": 620756992
+          },
+          {
+            "path": "UESTC62026─Ω3╘┬25╚╒╧┬╬τ┐¬╗ß═Ω│╔╨▐╕─╡┌╥╗░µ/data/20260108/2000m_v0/pc_19700101081622.bin",
+            "size": 637534208
+          },
+          {
+            "path": "UESTC62026─Ω3╘┬25╚╒╧┬╬τ┐¬╗ß═Ω│╔╨▐╕─╡┌╥╗░µ/data/20260108/2000m_v0/pc_19700101082004.bin",
+            "size": 620756992
+          },
+          {
+            "path": "UESTC62026─Ω3╘┬25╚╒╧┬╬τ┐¬╗ß═Ω│╔╨▐╕─╡┌╥╗░µ/data/20260108/2000m_v0/pc_19700101082013.bin",
+            "size": 486539264
+          },
+          {
+            "path": "UESTC62026─Ω3╘┬25╚╒╧┬╬τ┐¬╗ß═Ω│╔╨▐╕─╡┌╥╗░µ/data/20260108/2000m_v0/pc_19700101082018.bin",
+            "size": 520093696
+          }
+        ]
+      },
+      {
+        "path": "/media/troy/移动/关浩亮back/毕业N1/UESTC6F.zip",
+        "member_count": 3987,
+        "compressed_bytes": 15002493879,
+        "listing_error": null,
+        "large_bin_dat_candidates": [
+          {
+            "path": "UESTC6F/data/20260108/2000m_3KHz/pc_19700101081622.bin",
+            "size": 637534208
+          },
+          {
+            "path": "UESTC6F/data/20260108/2000m_3KHz/pc_19700101082207.bin",
+            "size": 738197504
+          },
+          {
+            "path": "UESTC6F/data/20260108/2000m_3KHz/pc_19700101082214.bin",
+            "size": 436207616
+          },
+          {
+            "path": "UESTC6F/data/20260108/2000m_4k5Hz/az_1deg_el_0deg/pc_19700101082651.bin",
+            "size": 352321536
+          },
+          {
+            "path": "UESTC6F/data/20260108/2000m_4k5Hz/az_1deg_el_0deg/pc_19700101082656.bin",
+            "size": 419430400
+          },
+          {
+            "path": "UESTC6F/data/20260108/2000m_4k5Hz/pc_19700101082344.bin",
+            "size": 503316480
+          },
+          {
+            "path": "UESTC6F/data/20260108/2000m_4k5Hz/pc_19700101082349.bin",
+            "size": 469762048
+          },
+          {
+            "path": "UESTC6F/data/20260108/2000m_4k5Hz/pc_19700101082503.bin",
+            "size": 536870912
+          },
+          {
+            "path": "UESTC6F/data/20260108/2000m_v0/pc_19700101081136.bin",
+            "size": 553648128
+          },
+          {
+            "path": "UESTC6F/data/20260108/2000m_v0/pc_19700101081138.bin",
+            "size": 620756992
+          },
+          {
+            "path": "UESTC6F/data/20260108/2000m_v0/pc_19700101081622.bin",
+            "size": 637534208
+          },
+          {
+            "path": "UESTC6F/data/20260108/2000m_v0/pc_19700101082004.bin",
+            "size": 620756992
+          },
+          {
+            "path": "UESTC6F/data/20260108/2000m_v0/pc_19700101082013.bin",
+            "size": 486539264
+          },
+          {
+            "path": "UESTC6F/data/20260108/2000m_v0/pc_19700101082018.bin",
+            "size": 520093696
+          }
+        ]
+      },
+      {
+        "path": "/media/troy/移动/关浩亮back/毕业N1/UESTC6F2026年4月18日.zip",
+        "member_count": 4047,
+        "compressed_bytes": 11915585471,
+        "listing_error": null,
+        "large_bin_dat_candidates": [
+          {
+            "path": "UESTC6F/data/20260108/2000m_3KHz/pc_19700101081622.bin",
+            "size": 637534208
+          },
+          {
+            "path": "UESTC6F/data/20260108/2000m_3KHz/pc_19700101082207.bin",
+            "size": 738197504
+          },
+          {
+            "path": "UESTC6F/data/20260108/2000m_3KHz/pc_19700101082214.bin",
+            "size": 436207616
+          },
+          {
+            "path": "UESTC6F/data/20260108/2000m_4k5Hz/az_1deg_el_0deg/pc_19700101082651.bin",
+            "size": 352321536
+          },
+          {
+            "path": "UESTC6F/data/20260108/2000m_4k5Hz/az_1deg_el_0deg/pc_19700101082656.bin",
+            "size": 419430400
+          },
+          {
+            "path": "UESTC6F/data/20260108/2000m_4k5Hz/pc_19700101082344.bin",
+            "size": 503316480
+          },
+          {
+            "path": "UESTC6F/data/20260108/2000m_4k5Hz/pc_19700101082349.bin",
+            "size": 469762048
+          },
+          {
+            "path": "UESTC6F/data/20260108/2000m_4k5Hz/pc_19700101082503.bin",
+            "size": 536870912
+          },
+          {
+            "path": "UESTC6F/data/20260108/2000m_v0/pc_19700101081136.bin",
+            "size": 553648128
+          },
+          {
+            "path": "UESTC6F/data/20260108/2000m_v0/pc_19700101081138.bin",
+            "size": 620756992
+          },
+          {
+            "path": "UESTC6F/data/20260108/2000m_v0/pc_19700101081622.bin",
+            "size": 637534208
+          },
+          {
+            "path": "UESTC6F/data/20260108/2000m_v0/pc_19700101082004.bin",
+            "size": 620756992
+          },
+          {
+            "path": "UESTC6F/data/20260108/2000m_v0/pc_19700101082013.bin",
+            "size": 486539264
+          },
+          {
+            "path": "UESTC6F/data/20260108/2000m_v0/pc_19700101082018.bin",
+            "size": 520093696
+          }
+        ]
+      },
+      {
+        "path": "/media/troy/移动/关浩亮back/毕业N1/预答辩版本/UESTC6/FDA2_查重报告单集.zip",
+        "member_count": 3,
+        "compressed_bytes": 485783,
+        "listing_error": null,
+        "large_bin_dat_candidates": []
+      },
+      {
+        "path": "/media/troy/移动/关浩亮back/毕业N1/预答辩版本/UESTC6/FDA射频隐身技术研究_查重报告单集.zip",
+        "member_count": 3,
+        "compressed_bytes": 514329,
+        "listing_error": null,
+        "large_bin_dat_candidates": []
+      },
+      {
+        "path": "/media/troy/移动/关浩亮back/毕业N1/预答辩版本/UESTC6/博士答辩相关表格202211_011309329970.zip",
+        "member_count": 24,
+        "compressed_bytes": 2236887,
+        "listing_error": null,
+        "large_bin_dat_candidates": []
+      },
+      {
+        "path": "/media/troy/移动/关浩亮back/毕业N1/预答辩版本/UESTC6/重要文件/小龙女模板/小龙女模板.7z",
+        "member_count": 67,
+        "compressed_bytes": 43924647,
+        "listing_error": null,
+        "large_bin_dat_candidates": []
+      },
+      {
+        "path": "/media/troy/移动/关浩亮back/毕业N1/预答辩版本/UESTC6/知网20230626射频隐身低截获关键词/新建文件夹 (4).zip",
+        "member_count": 22,
+        "compressed_bytes": 81707622,
+        "listing_error": null,
+        "large_bin_dat_candidates": []
+      },
+      {
+        "path": "/media/troy/移动/关浩亮back/毕业N1/预答辩版本/UESTC6/FDA基础与优化/模型对比/第三章代码/匹配滤波模型/untitled1.zip",
+        "member_count": 3,
+        "compressed_bytes": 3571,
+        "listing_error": null,
+        "large_bin_dat_candidates": []
+      },
+      {
+        "path": "/media/troy/移动/关浩亮back/毕业N1/预答辩版本/UESTC6/FDA基础与优化/模型对比/第三章代码/匹配滤波模型/untitled2.zip",
+        "member_count": 3,
+        "compressed_bytes": 2511,
+        "listing_error": null,
+        "large_bin_dat_candidates": []
+      },
+      {
+        "path": "/media/troy/移动/关浩亮back/毕业N1/预答辩版本/UESTC6/FDA基础与优化/优化笔记/cvx-w64.zip",
+        "member_count": 1477,
+        "compressed_bytes": 32131405,
+        "listing_error": null,
+        "large_bin_dat_candidates": []
+      },
+      {
+        "path": "/media/troy/移动/关浩亮back/毕业N1/预答辩版本/UESTC6/FDA基础与优化/优化笔记/第一章/文件库/频控阵发射接收联合优化back.zip",
+        "member_count": 181,
+        "compressed_bytes": 18486262,
+        "listing_error": null,
+        "large_bin_dat_candidates": []
+      },
+      {
+        "path": "/media/troy/移动/关浩亮back/毕业N1/预答辩版本/UESTC6/data/SignalProcessing/SignalProcessing.zip",
+        "member_count": 8,
+        "compressed_bytes": 7988,
+        "listing_error": null,
+        "large_bin_dat_candidates": []
+      },
+      {
+        "path": "/media/troy/移动/关浩亮back/毕业N1/预答辩版本/UESTC6/cp4/射频隐身与抗干扰文件/最终整理文件/程序/直升机载雷达抗干扰与射频隐身仿真软件/LH智能.rar",
+        "member_count": 0,
+        "compressed_bytes": 1530062238,
+        "listing_error": "b'Encryption is not supported'",
+        "large_bin_dat_candidates": []
+      },
+      {
+        "path": "/media/troy/移动/关浩亮back/毕业N1/预答辩版本/UESTC6/cp4/射频隐身与抗干扰文件/最终整理文件/程序/直升机载雷达抗干扰与射频隐身仿真软件/uestc_online.zip",
+        "member_count": 71,
+        "compressed_bytes": 32885129,
+        "listing_error": null,
+        "large_bin_dat_candidates": []
+      },
+      {
+        "path": "/media/troy/移动/关浩亮back/毕业N1/预答辩版本/UESTC6/cp4/射频隐身与抗干扰文件/最终整理文件/程序/直升机载雷达抗干扰与射频隐身仿真软件/直升机载雷达抗干扰与射频隐身仿真软件.7z",
+        "member_count": 126016,
+        "compressed_bytes": 288472777,
+        "listing_error": null,
+        "large_bin_dat_candidates": []
+      },
+      {
+        "path": "/media/troy/移动/关浩亮back/毕业N1/预答辩版本/UESTC6/cp4/射频隐身与抗干扰文件/最终整理文件/程序/模块程序/抗干扰模块代码（全部方法）.7z",
+        "member_count": 4,
+        "compressed_bytes": 2954,
+        "listing_error": null,
+        "large_bin_dat_candidates": []
+      },
+      {
+        "path": "/media/troy/移动/关浩亮back/毕业N1/预答辩版本/UESTC6/cp4/射频隐身与抗干扰文件/最终整理文件/文档/陈爽的毕业论文.rar",
+        "member_count": 415,
+        "compressed_bytes": 51510056,
+        "listing_error": null,
+        "large_bin_dat_candidates": []
+      },
+      {
+        "path": "/media/troy/移动/关浩亮back/毕业N1/预答辩版本/UESTC6/cp4/射频隐身与抗干扰文件/文档/双基线干涉仪测向.zip",
+        "member_count": 27,
+        "compressed_bytes": 1678785,
+        "listing_error": null,
+        "large_bin_dat_candidates": []
+      },
+      {
+        "path": "/media/troy/移动/关浩亮back/毕业N1/预答辩版本/UESTC6/cp4/射频隐身与抗干扰文件/文档/整理完成的测试大纲（密码：414）.zip",
+        "member_count": 4,
+        "compressed_bytes": 142541,
+        "listing_error": null,
+        "large_bin_dat_candidates": []
+      },
+      {
+        "path": "/media/troy/移动/关浩亮back/毕业N1/预答辩版本/UESTC6/cp4/射频隐身与抗干扰文件/文档/汇报0425.zip",
+        "member_count": 4,
+        "compressed_bytes": 23906749,
+        "listing_error": null,
+        "large_bin_dat_candidates": []
+      },
+      {
+        "path": "/media/troy/移动/关浩亮back/毕业N1/预答辩版本/UESTC6/cp4/射频隐身与抗干扰文件/文档/测试大纲_成电.zip",
+        "member_count": 10,
+        "compressed_bytes": 1695455,
+        "listing_error": null,
+        "large_bin_dat_candidates": []
+      },
+      {
+        "path": "/media/troy/移动/关浩亮back/毕业N1/预答辩版本/UESTC6/cp4/射频隐身与抗干扰文件/仿真材料/干涉仪仿真.zip",
+        "member_count": 20,
+        "compressed_bytes": 1716432,
+        "listing_error": null,
+        "large_bin_dat_candidates": []
+      },
+      {
+        "path": "/media/troy/移动/关浩亮back/毕业N1/预答辩版本/UESTC6/cp2/data/雷达学报（使用干涉仪仿真程序）/仿真的材料v1.1/雷达学报（程序）/时频差整理v1.1/RMSE/v1.0/untitled1.zip",
+        "member_count": 34,
+        "compressed_bytes": 22229632,
+        "listing_error": null,
+        "large_bin_dat_candidates": []
+      },
+      {
+        "path": "/media/troy/移动/关浩亮back/毕业N1/预答辩版本/UESTC6/cp2/data/桂荣华-读博期间论文和代码资料/16.09 MIMO Unimodular Waveform Design (RadarConf 17)/Matlab Simulation/WaveformDesign.zip",
+        "member_count": 15,
+        "compressed_bytes": 13723,
+        "listing_error": null,
+        "large_bin_dat_candidates": []
+      },
+      {
+        "path": "/media/troy/移动/关浩亮back/毕业N1/预答辩版本/UESTC6/cp2/data/射频隐身part TDOAFDOAcevr/会议论文/code1/时频差整理v1.1/RMSE/v1.0/untitled1.zip",
+        "member_count": 34,
+        "compressed_bytes": 22229632,
+        "listing_error": null,
+        "large_bin_dat_candidates": []
+      },
+      {
+        "path": "/media/troy/移动/关浩亮back/毕业N1/UESTC3/cp2/data/雷达学报（使用干涉仪仿真程序）/仿真的材料v1.1/雷达学报（程序）/时频差整理v1.1/RMSE/v1.0/untitled1.zip",
+        "member_count": 34,
+        "compressed_bytes": 22229632,
+        "listing_error": null,
+        "large_bin_dat_candidates": []
+      },
+      {
+        "path": "/media/troy/移动/关浩亮back/毕业N1/UESTC3/cp2/data/桂荣华-读博期间论文和代码资料/16.09 MIMO Unimodular Waveform Design (RadarConf 17)/Matlab Simulation/WaveformDesign.zip",
+        "member_count": 15,
+        "compressed_bytes": 13723,
+        "listing_error": null,
+        "large_bin_dat_candidates": []
+      },
+      {
+        "path": "/media/troy/移动/关浩亮back/毕业N1/UESTC2/cp2/data/雷达学报（使用干涉仪仿真程序）/仿真的材料v1.1/雷达学报（程序）/时频差整理v1.1/RMSE/v1.0/untitled1.zip",
+        "member_count": 34,
+        "compressed_bytes": 22229632,
+        "listing_error": null,
+        "large_bin_dat_candidates": []
+      },
+      {
+        "path": "/media/troy/移动/关浩亮back/毕业N1/UESTC2/cp2/data/桂荣华-读博期间论文和代码资料/16.09 MIMO Unimodular Waveform Design (RadarConf 17)/Matlab Simulation/WaveformDesign.zip",
+        "member_count": 15,
+        "compressed_bytes": 13723,
+        "listing_error": null,
+        "large_bin_dat_candidates": []
+      },
+      {
+        "path": "/media/troy/移动/关浩亮back/毕业N1/UESTC1/cp2/data/雷达学报（使用干涉仪仿真程序）/仿真的材料v1.1/雷达学报（程序）/时频差整理v1.1/RMSE/v1.0/untitled1.zip",
+        "member_count": 34,
+        "compressed_bytes": 22229632,
+        "listing_error": null,
+        "large_bin_dat_candidates": []
+      },
+      {
+        "path": "/media/troy/移动/关浩亮back/毕业N1/UESTC1/cp2/data/桂荣华-读博期间论文和代码资料/16.09 MIMO Unimodular Waveform Design (RadarConf 17)/Matlab Simulation/WaveformDesign.zip",
+        "member_count": 15,
+        "compressed_bytes": 13723,
+        "listing_error": null,
+        "large_bin_dat_candidates": []
+      },
+      {
+        "path": "/media/troy/移动/关浩亮back/毕业N1/temp1/MDPI_template_ACS.zip",
+        "member_count": 12,
+        "compressed_bytes": 667109,
+        "listing_error": null,
+        "large_bin_dat_candidates": []
+      },
+      {
+        "path": "/media/troy/移动/关浩亮back/毕业N1/temp1/sensors-4245011-proof.zip",
+        "member_count": 50,
+        "compressed_bytes": 11092047,
+        "listing_error": null,
+        "large_bin_dat_candidates": []
+      },
+      {
+        "path": "/media/troy/移动/关浩亮back/毕业N1/temp1/sensorsproof.zip",
+        "member_count": 48,
+        "compressed_bytes": 5546497,
+        "listing_error": null,
+        "large_bin_dat_candidates": []
+      },
+      {
+        "path": "/media/troy/移动/关浩亮back/毕业N1/temp1/temp1.7z",
+        "member_count": 39,
+        "compressed_bytes": 11801907,
+        "listing_error": null,
+        "large_bin_dat_candidates": []
+      },
+      {
+        "path": "/media/troy/移动/test/主程序/data/ControlDim/noise.zip",
+        "member_count": 1,
+        "compressed_bytes": 460520949,
+        "listing_error": null,
+        "large_bin_dat_candidates": []
+      },
+      {
+        "path": "/media/troy/移动/stk_hangji/1.zip",
+        "member_count": 51,
+        "compressed_bytes": 506762,
+        "listing_error": null,
+        "large_bin_dat_candidates": []
+      },
+      {
+        "path": "/media/troy/移动/stk_hangji/Aircraft1 ECF Position Velocity.zip",
+        "member_count": 44,
+        "compressed_bytes": 433518,
+        "listing_error": null,
+        "large_bin_dat_candidates": []
+      }
+    ]
+  },
+  "limitations": [
+    "One directory enumeration failed with input/output error; see scan-summary.json.",
+    "Prefix hashes identify sampled bytes only, not full file content.",
+    "File dates, names, reports and scripts are provenance clues; no independent physical calibration of sample rate.",
+    "No quantitative evaluation or complete class annotation produced.",
+    "No full recording integrity, unique scene counts, background purity or acquisition provenance certification."
+  ]
+}

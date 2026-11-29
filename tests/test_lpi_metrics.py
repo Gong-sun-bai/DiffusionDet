@@ -6,7 +6,9 @@ import unittest
 
 import numpy as np
 
-from tools.lpi_common import NAMES, PROTOCOL, digest, load_predictions, sha256, write_json
+from tools.lpi_common import (
+    NAMES, PROTOCOL, digest, load_predictions, protocol_for_config, sha256, write_json,
+)
 from tools.lpi_metrics import (matched_flags, build_statistics, counts, select_thresholds,
                                false_alarm, false_alarm_upper, snr_groups, coco_metrics,
                                compatible_thresholds, evaluate_external_noise)
@@ -91,10 +93,44 @@ class LpiMetricsTests(unittest.TestCase):
 
     def test_threshold_identity_rejects_test_calibration_and_other_weights(self):
         identity={'weights_sha256':'w','config_sha256':'c','dataset_manifest_sha256':'d','implementation_sha256':'i','protocol':PROTOCOL}
-        t={'calibration_split':'val','protocol':PROTOCOL,'identity':identity}
-        compatible_thresholds(t,{'identity':identity})
-        with self.assertRaises(ValueError):compatible_thresholds({**t,'calibration_split':'test'},{'identity':identity})
-        with self.assertRaises(ValueError):compatible_thresholds(t,{'identity':{**identity,'weights_sha256':'wrong'}})
+        t={'calibration_split':'val','protocol':PROTOCOL,'identity':{**identity,'split':'val'}}
+        test_identity={**identity,'split':'test'}
+        compatible_thresholds(t,{'identity':test_identity})
+        with self.assertRaises(ValueError):compatible_thresholds({**t,'calibration_split':'test'},{'identity':test_identity})
+        with self.assertRaises(ValueError):compatible_thresholds(t,{'identity':{**test_identity,'weights_sha256':'wrong'}})
+
+    def test_resolved_sampler_protocol_and_confirmation_identity(self):
+        settings = {
+            "TRANSPORT": "flow_matching",
+            "SAMPLE_STEP": 3,
+            "NUM_PROPOSALS": 128,
+            "BOX_RENEWAL": False,
+            "ENSEMBLE_MODE": "final_only",
+            "USE_NMS": False,
+        }
+        cfg = {"MODEL": {"DiffusionDet": settings}}
+        protocol = protocol_for_config(cfg)
+        self.assertEqual(protocol["version"], 2)
+        self.assertEqual(protocol["sampler"]["transport"], "flow_matching")
+        self.assertEqual(protocol["sampler"]["solver"], "euler")
+        self.assertEqual(protocol["sampler"]["nfe"], 3)
+        self.assertEqual(protocol["sampler"]["proposals"], 128)
+        self.assertIsNone(protocol["sampler"]["ddim_eta"])
+        self.assertIsNone(protocol["postprocess"]["diffusiondet"]["class_aware_nms_iou"])
+        self.assertEqual(protocol_for_config({"model": "YOLO"}), PROTOCOL)
+        self.assertNotIn("sampler", PROTOCOL)
+
+        identity = dict(weights_sha256="w", config_sha256="c", dataset_manifest_sha256="d",
+                        implementation_sha256="i", protocol=protocol)
+        thresholds = dict(calibration_split="val", protocol=protocol,
+                          identity={**identity, "split": "val"})
+        confirm_manifest = {"identity": {**identity, "split": "val_confirm"}}
+        compatible_thresholds(thresholds, confirm_manifest)
+
+        settings["SAMPLE_STEP"] = 2
+        confirm_manifest["identity"]["protocol"] = protocol_for_config(cfg)
+        with self.assertRaisesRegex(ValueError, "protocol"):
+            compatible_thresholds(thresholds, confirm_manifest)
 
     def test_missing_duplicate_or_tampered_prediction_coverage(self):
         with tempfile.TemporaryDirectory() as tmp:

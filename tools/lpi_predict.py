@@ -13,7 +13,6 @@ import time
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from tools.lpi_common import (
     SEED,
-    PROTOCOL,
     NAMES,
     load_annotations,
     prediction_identity,
@@ -41,19 +40,21 @@ def diffusion_config(path, weights):
     return cfg
 
 
-def predict(config, weights, data_root, split, output):
+def predict(config, weights, data_root, split, output, *, timings=False):
     import torch
     from tools.lpi_train import check_environment
 
-    check_environment("model" in resolved_config(Path(config)))
+    cfg = resolved_config(Path(config))
+    yolo = "model" in cfg
+    if yolo and timings:
+        raise ValueError("模型 CUDA 延迟计时仅用于 DiffusionDet 的配对筛选")
+    check_environment(yolo)
     if not torch.cuda.is_available():
         raise RuntimeError("LPI 推理要求 CUDA 可用")
     output = Path(output)
     output.mkdir(parents=True, exist_ok=False)
     _, images, _ = load_annotations(data_root, split)
     identity = prediction_identity(config, weights, data_root, split)
-    cfg = resolved_config(Path(config))
-    yolo = "model" in cfg
     env = {
         "torch": torch.__version__,
         "python": sys.version,
@@ -93,6 +94,12 @@ def predict(config, weights, data_root, split, output):
     torch.backends.cudnn.benchmark = False
     torch.backends.cudnn.deterministic = True
     torch.cuda.reset_peak_memory_stats()
+    warmup_images = 30
+    timed_images = 200
+    model_latency = []
+    if timings:
+        inference_start = torch.cuda.Event(enable_timing=True)
+        inference_end = torch.cuda.Event(enable_timing=True)
     started = time.monotonic()
     prediction_count = 0
     temporary = output / "predictions.jsonl.partial"
@@ -132,7 +139,15 @@ def predict(config, weights, data_root, split, output):
                 item = mapper(
                     {**im, "image_id": i, "file_name": str(Path(data_root) / im["file_name"])}
                 )
-                result = model([item])[0]["instances"].to("cpu")
+                measure = timings and warmup_images < n <= warmup_images + timed_images
+                if measure:
+                    inference_start.record()
+                result = model([item])[0]["instances"]
+                if measure:
+                    inference_end.record()
+                    inference_end.synchronize()
+                    model_latency.append(inference_start.elapsed_time(inference_end))
+                result = result.to("cpu")
                 xyxy = result.pred_boxes.tensor.tolist()
                 scores = result.scores.tolist()
                 classes = result.pred_classes.tolist()
@@ -162,22 +177,31 @@ def predict(config, weights, data_root, split, output):
                     flush=True,
                 )
     temporary.rename(output / "predictions.jsonl")
-    write_json(
-        output / "manifest.json",
-        {
-            "status": "completed",
-            "identity": identity,
-            "environment": env,
-            "image_count": len(images),
-            "image_ids_sha256": hashlib.sha256(json.dumps(sorted(images)).encode()).hexdigest(),
-            "parameter_count_before_inference_fusion": parameter_count,
-            "prediction_count": prediction_count,
-            "predictions_sha256": sha256(output / "predictions.jsonl"),
-            "peak_memory_mb": torch.cuda.max_memory_allocated() / 1024**2,
-            "elapsed_seconds": time.monotonic() - started,
-        },
-    )
+    manifest = {
+        "status": "completed",
+        "identity": identity,
+        "environment": env,
+        "image_count": len(images),
+        "image_ids_sha256": hashlib.sha256(json.dumps(sorted(images)).encode()).hexdigest(),
+        "parameter_count_before_inference_fusion": parameter_count,
+        "prediction_count": prediction_count,
+        "predictions_sha256": sha256(output / "predictions.jsonl"),
+        "peak_memory_mb": torch.cuda.max_memory_allocated() / 1024**2,
+        "elapsed_seconds": time.monotonic() - started,
+    }
+    if timings:
+        import numpy as np
+
+        p50, p95 = np.percentile(model_latency, [50, 95]).tolist() if model_latency else (None, None)
+        manifest["model_latency_ms"] = {
+            "warmup_images": min(warmup_images, len(images)),
+            "images": len(model_latency),
+            "p50": p50,
+            "p95": p95,
+        }
+    write_json(output / "manifest.json", manifest)
     print(f"预测完成：{output}", flush=True)
+    return manifest
 
 
 def main():

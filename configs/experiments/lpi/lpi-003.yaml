@@ -1,0 +1,12 @@
+# 由 lpi-test-015 的单步留出确认晋级，使用独立目录执行全量复核。
+_BASE_: lpi-002.yaml
+EXPERIMENT:
+  ID: lpi-003
+  NAME: timm-mnv4-flow-t0mix-img640-bs24-ep200-seed40244023
+  DESCRIPTION: MNV4/H128 六级共享头，端点参数化框 Flow Matching，10% t=0 混采，500 框单步 Euler；沿用 lpi-002 的 200 epoch 配方。
+MODEL:
+  DiffusionDet:
+    TRANSPORT: flow_matching
+    FLOW_T0_PROB: 0.1
+    BOX_RENEWAL: false
+    ENSEMBLE_MODE: final_only

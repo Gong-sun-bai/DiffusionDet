@@ -21,7 +21,7 @@ python3 tools/migrate_historical_runs.py --verify
 
 ## 研究目标与当前进展
 
-主线是**轻量化 DiffusionDet 用于 LPI 雷达时频信号检测**：保留原生框空间扩散，用标准预训练 RepViT / MobileNetV4、H128 窄 FPN / 动态头、六级参数共享降低体量。SAR 为前期筛选，PANDA 为历史探索。当前没有新的扩散机制或 LPI 独立模块消融结论。
+主线是**轻量化 DiffusionDet 用于 LPI 雷达时频信号检测**：以原生框空间扩散为对照，用标准预训练 RepViT / MobileNetV4、H128 窄 FPN / 动态头、六级参数共享降低体量。SAR 为前期筛选，PANDA 为历史探索。
 
 六模型均完成 200 epochs 与 best 统一 val/test，禁止原地重跑、恢复或延长。固定主批次为 `docs/reports/lpi-six-models-20261013/comparison.json`；旧四模型报告仅为 2026-09-28 截点，不能覆盖。
 
@@ -40,7 +40,7 @@ f1 工作点六者背景均 `0/4950`，95% 单侧上限 `0.0006050153`；low_fa 
 
 SAR：`sar-006` 为固定种子 / 固定 256 基线（best AP 67.7707%）；`sar-007`～`014` 为筛选；正式 `sar-015` RepViT / `016` MNV4 best AP 67.8786% / 67.2254%，均单种子且禁止原地重跑。`sar-002` invalid；`yolo-sar-001/002/003` 仍 planned。全部历史限制查索引，不以新规则追溯修改旧运行。
 
-下一阶段方法论实验**待开展**；不把低秩、额外 neck、flow 等候选方向写成已实现贡献。下一正式 ID：`lpi-003`、`yolo-lpi-004`、`sar-017`、`yolo-sar-004`。本次验证使用 `lpi-test-010` 与 `yolo-lpi-test-012`，下一测试候选为 `lpi-test-011` / `yolo-lpi-test-013`；使用前仍需复查配置、索引和目录。
+框空间 Flow Matching 通过 `MODEL.DiffusionDet.TRANSPORT` 选择。10% `t=0` 混采配方 `lpi-test-015` 已通过 500 框单步留出确认。`lpi-003` 在首份检查点前中止，`lpi-004` 是待启动的独立正式配置。详见[短训报告](docs/reports/lpi-flow-matching/README.md)和[实验索引](summary.json)。下一可用正式 ID 为 `lpi-005`、`yolo-lpi-004`、`sar-017`、`yolo-sar-004`。测试 ID 使用前复查配置、索引、运行目录和缓存。
 
 ## 模块职责与数据流
 
@@ -52,7 +52,7 @@ dataser_process/generate_lpi_dataset.py
 train_lpi.sh → lpi_train.py：环境、配置、数据、显存、状态预检与源码快照
   → Difdet：lpi_diffusion_train.py → train_net.Trainer
       → datasets.py → dataset_mapper.py → backbone / FPN
-      → detector.py（加噪 / 采样）→ head.py（动态头）→ loss.py
+      → detector.py（加噪 / 插值与采样）→ head.py（动态头）→ loss.py
   → yolo：lpi_yolo.LpiDetectionTrainer（保留空标注、固定输入与Batch）
   → best / latest、冻结配置、初始化指纹、训练清单 / 源码快照
 
@@ -65,7 +65,7 @@ evaluate_lpi.sh → lpi_evaluate.py
 | 入口 / 模块 | 职责 |
 | --- | --- |
 | `train_net.py` / `experiment_manager.py` | DiffusionDet 训练 / 原生评价，目录与清单生命周期保护 |
-| `diffusiondet/detector.py` / `head.py` / `loss.py` | 原生框扩散、动态头、匹配与损失 |
+| `diffusiondet/detector.py` / `head.py` / `loss.py` | 选定的框传输、动态头、匹配与损失 |
 | `diffusiondet/timm_backbone.py` / `mobilenetv4.py` | 标准 timm / 本地轻骨干适配 |
 | `detectron2/modeling/backbone/{resnet,fpn}.py` | ResNet 与 FPN |
 | `diffusiondet/dataset_mapper.py` / `datasets.py` | 映射增强，集中注册 LPI / SAR / PANDA |
@@ -74,6 +74,7 @@ evaluate_lpi.sh → lpi_evaluate.py
 | `tools/lpi_train.py` / `lpi_yolo.py` | LPI 两框架预检及训练适配 |
 | `tools/lpi_predict.py` / `lpi_metrics.py` | 可追溯完整预测、统一指标与置信上限 |
 | `tools/smoke_lpi.py` / `profile_lpi_batch.py` | 独立测试 ID 的链路 / 容量验证 |
+| `tools/screen_lpi_flow.py` | 场景冻结、传输方式配对短训与留出确认 |
 | `demo.py` | 单图 / 目录可视化与 JSON；完整权重、固定 seed、输出保护 |
 | `tools/summarize_experiments.py` | 增量统一索引、只读检查、显式文档表格刷新 |
 | `tools/report_lpi_results.py` | 固定主批次的论文汇总 / 图表，不默认改选最新评价 |

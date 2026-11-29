@@ -219,8 +219,18 @@ def backward_diagnostics(config, data_root, weights):
         grads = [p.grad for p in model.parameters() if p.grad is not None]
         if not grads or not all(torch.isfinite(g).all() for g in grads):
             raise RuntimeError(f"{name} nonfinite gradient")
-        if not any(g.abs().sum() > 0 for g in grads):
-            raise RuntimeError("背景分类梯度为零")
+        class_gradients = [
+            param.grad for name, param in model.named_parameters()
+            if "class_logits" in name and param.grad is not None
+        ]
+        if not class_gradients or not any(g.abs().sum() > 0 for g in class_gradients):
+            raise RuntimeError(f"{name} 分类梯度为零")
+        if name == "all_noise" and any(
+            value.detach().item() != 0
+            for key, value in loss.items()
+            if key.startswith(("loss_bbox", "loss_giou", "loss_flow_endpoint"))
+        ):
+            raise RuntimeError("全噪声批次出现非零框回归损失")
         report[name] = {
             "losses": {k: float(v.detach()) for k, v in loss.items()},
             "finite_gradients": True,
@@ -243,6 +253,8 @@ def main():
     p.add_argument("--eval-size", type=int, default=8)
     p.add_argument("--iterations", type=int, default=2, help="DiffusionDet 迭代数")
     p.add_argument("--workers", type=int, default=0)
+    p.add_argument("--transport", choices=("diffusion", "flow_matching"), help="DiffusionDet 框传输模式")
+    p.add_argument("--verify-replay", action="store_true", help="复跑验证集导出并核对预测哈希")
     p.add_argument(
         "--formal-optimizer",
         action="store_true",
@@ -251,6 +263,8 @@ def main():
     p.add_argument("--worker", action="store_true", help=argparse.SUPPRESS)
     a = p.parse_args()
     yolo = a.experiment_id.startswith("yolo-")
+    if yolo and a.transport:
+        p.error("--transport 仅用于 DiffusionDet")
     pattern = r"yolo-lpi-test-\d{3}" if yolo else r"lpi-test-\d{3}"
     if not re.fullmatch(pattern, a.test_id):
         raise ValueError(f"test ID 必须匹配 {pattern}")
@@ -277,10 +291,13 @@ def main():
                 "--workers",
                 a.workers,
                 *(["--formal-optimizer"] if a.formal_optimizer else []),
+                *(["--transport", a.transport] if a.transport else []),
+                *(["--verify-replay"] if a.verify_replay else []),
             )
         return
     from tools.lpi_train import check_environment, train_yolo
 
+    assert_test_id_available(a.test_id)
     environment = check_environment(yolo)
     data_name = (
         "data" if (a.train_size, a.eval_size) == (32, 8) else f"data-t{a.train_size}-e{a.eval_size}"
@@ -310,6 +327,11 @@ def main():
         if a.formal_optimizer:
             cfg.update(optimizer="MuSGD", momentum=0.9, lr0=0.01, warmup_bias_lr=0.0)
     else:
+        if a.transport:
+            options = cfg["MODEL"]["DiffusionDet"]
+            options["TRANSPORT"] = a.transport
+            if a.transport == "flow_matching":
+                options.update(BOX_RENEWAL=False, ENSEMBLE_MODE="final_only")
         cfg["EXPERIMENT"].update(
             ID=a.test_id,
             NAME="img640-short-smoke",
@@ -366,6 +388,21 @@ def main():
             output / split,
         )
         if split == "val":
+            if a.verify_replay:
+                run_python(
+                    env,
+                    "tools/lpi_predict.py",
+                    "--config", config,
+                    "--weights", weights,
+                    "--data-root", data_root,
+                    "--split", split,
+                    "--output", output / "val_replay",
+                )
+                original = read_json(output / "val/manifest.json")["predictions_sha256"]
+                replay = read_json(output / "val_replay/manifest.json")["predictions_sha256"]
+                if original != replay:
+                    raise RuntimeError("固定种子的验证集预测重放不一致")
+                details["validation_replay_sha256"] = replay
             run_python(
                 "Difdet",
                 "tools/lpi_metrics.py",
@@ -403,6 +440,19 @@ def main():
         },
     )
     print(f"Smoke completed: {run}", flush=True)
+
+
+def assert_test_id_available(test_id):
+    index = read_json(ROOT / "summary.json")
+    occupied = (
+        test_id in CONFIGS
+        or any(e["exp_id"] == test_id for e in index["experiments"])
+        or any(ROOT.glob(f"runs/*/{test_id}__*"))
+        or any(ROOT.glob(f"runs/yolo/*/{test_id}__*"))
+        or (ROOT / ".cache/lpi_smoke" / test_id).exists()
+    )
+    if occupied:
+        raise ValueError(f"测试 ID 已占用：{test_id}")
 
 
 def cli():

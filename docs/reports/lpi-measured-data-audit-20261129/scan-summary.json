@@ -1,0 +1,227 @@
+{
+  "base": "/media/troy/移动",
+  "directories": 1759,
+  "files": 11711,
+  "bytes": 1811881465854,
+  "top": {
+    "[root]": {
+      "files": 18,
+      "bytes": 11688047423
+    },
+    "韩城0814": {
+      "files": 40,
+      "bytes": 79660535357
+    },
+    "贵阳测试数据": {
+      "files": 408,
+      "bytes": 330636270749
+    },
+    "西安外场": {
+      "files": 411,
+      "bytes": 104607320285
+    },
+    "笔记本的重要数据": {
+      "files": 362,
+      "bytes": 306317340511
+    },
+    "相参压制干扰": {
+      "files": 6,
+      "bytes": 4044917345
+    },
+    "目标回波": {
+      "files": 5,
+      "bytes": 4946698920
+    },
+    "欺骗拖引干扰": {
+      "files": 6,
+      "bytes": 10688806400
+    },
+    "密集假目标干扰": {
+      "files": 5,
+      "bytes": 4598613956
+    },
+    "实测数据": {
+      "files": 625,
+      "bytes": 740967232787
+    },
+    "切片干扰": {
+      "files": 6,
+      "bytes": 4674008081
+    },
+    "内场测试": {
+      "files": 2,
+      "bytes": 637534208
+    },
+    "关浩亮back": {
+      "files": 8435,
+      "bytes": 135078724696
+    },
+    "test": {
+      "files": 208,
+      "bytes": 814439655
+    },
+    "System Volume Information": {
+      "files": 6,
+      "bytes": 57432
+    },
+    "stk_hangji": {
+      "files": 100,
+      "bytes": 25608502
+    },
+    "step2_drivers驱动": {
+      "files": 92,
+      "bytes": 39160350
+    },
+    "step1_software": {
+      "files": 4,
+      "bytes": 1753649297
+    },
+    "found.000": {
+      "files": 4,
+      "bytes": 2466
+    },
+    "FlClash": {
+      "files": 45,
+      "bytes": 119357100
+    },
+    "data_20260612": {
+      "files": 9,
+      "bytes": 45600473088
+    },
+    ".Trash-1003": {
+      "files": 6,
+      "bytes": 6223534264
+    },
+    ".Trash-1000": {
+      "files": 737,
+      "bytes": 2938117483
+    },
+    "$RECYCLE.BIN": {
+      "files": 171,
+      "bytes": 15821015499
+    }
+  },
+  "extensions": {
+    ".7z": 8,
+    ".asv": 117,
+    ".m": 2248,
+    ".docx": 172,
+    ".dat": 19,
+    ".mat": 1485,
+    ".bin": 638,
+    ".pptx": 18,
+    ".exe": 20,
+    ".rar": 6,
+    ".csv": 127,
+    ".txt": 222,
+    ".zip": 62,
+    ".png": 1102,
+    ".mp4": 11,
+    ".xlsx": 111,
+    ".json": 103,
+    ".jpg": 795,
+    ".mlapp": 31,
+    "[none]": 35,
+    ".back": 13,
+    ".beifen": 49,
+    ".ico": 11,
+    ".gif": 8,
+    ".fig": 1010,
+    ".webp": 8,
+    ".jfif": 2,
+    ".mlx": 413,
+    ".css": 11,
+    ".html": 11,
+    ".tex": 136,
+    ".ffs_db": 1,
+    ".ist": 6,
+    ".gz": 35,
+    ".aux": 105,
+    ".sty": 10,
+    ".md": 14,
+    ".bbl": 34,
+    ".blg": 30,
+    ".glo": 6,
+    ".lof": 5,
+    ".log": 57,
+    ".lot": 4,
+    ".out": 19,
+    ".pdf": 569,
+    ".toc": 15,
+    ".bib": 50,
+    ".bst": 26,
+    ".cls": 29,
+    ".bat": 8,
+    ".nlo": 1,
+    ".ttf": 59,
+    ".ttc": 3,
+    ".otf": 4,
+    ".jpeg": 4,
+    ".vsdx": 73,
+    ".eps": 932,
+    ".ini": 33,
+    ".emf": 191,
+    ".vsd": 1,
+    ".test": 12,
+    ".mexa64": 4,
+    ".c": 2,
+    ".mexw64": 2,
+    ".synctex(busy)": 4,
+    ".xls": 6,
+    ".pth": 12,
+    ".pt": 4,
+    ".doc": 14,
+    ".tiff": 1,
+    ".wmf": 4,
+    ".bmp": 8,
+    ".tar": 5,
+    ".sa": 19,
+    ".sa3": 19,
+    ".wsp": 6,
+    ".wsptb": 6,
+    ".flight": 17,
+    ".guid": 17,
+    ".sc": 6,
+    ".sc3": 6,
+    ".xml": 7,
+    ".t": 4,
+    ".t3": 4,
+    ".fdb_latexmk": 14,
+    ".fls": 13,
+    ".tmp": 8,
+    ".ppt": 7,
+    ".ac": 11,
+    ".ac3": 11,
+    ".gv": 2,
+    ".gv3": 2,
+    ".bcf": 1,
+    ".yml": 1,
+    ".db": 1,
+    ".sn3": 4,
+    ".sn": 4,
+    ".sh": 5,
+    ".sh3": 5,
+    ".cat": 11,
+    ".inf": 11,
+    ".sys": 41,
+    ".cmd": 2,
+    ".dll": 24,
+    ".so": 1,
+    ".z": 1,
+    ".frag": 1,
+    ".js": 1,
+    ".mmdb": 1,
+    ".metadb": 1,
+    ".trashinfo": 9,
+    ".iso": 3
+  },
+  "errors": [
+    {
+      "path": "/media/troy/移动/贵阳测试数据/20260709数据/间歇采样转发",
+      "error": "[Errno 5] Input/output error: 4"
+    }
+  ],
+  "symlinks_not_followed": [],
+  "scan_epoch": 1795923496.067534,
+  "directory_read_mode": "O_RDONLY|O_DIRECTORY|O_NOATIME"
+}

@@ -97,6 +97,79 @@ PROTOCOL = {
 }
 
 
+_SAMPLER_SETTINGS = {
+    "transport": ("TRANSPORT", "diffusion"),
+    "nfe": ("SAMPLE_STEP", 1),
+    "proposals": ("NUM_PROPOSALS", 300),
+    "ddim_eta": ("DDIM_ETA", 1.0),
+    "box_renewal": ("BOX_RENEWAL", True),
+    "renewal_threshold": ("RENEWAL_THRESHOLD", 0.5),
+    "ensemble_mode": ("ENSEMBLE_MODE", "legacy_nonfinal"),
+    "head_stage": ("INFERENCE_HEAD_STAGE", -1),
+}
+_TRANSPORT_SOLVERS = {"diffusion": "ddim", "flow_matching": "euler"}
+
+
+def protocol_for_config(cfg):
+    """Bind new DiffusionDet exports to the resolved sampler and postprocessing."""
+    if "model" in cfg:
+        return PROTOCOL
+
+    settings = cfg.get("MODEL", {}).get("DiffusionDet", {})
+    sampler = {
+        name: settings.get(key, default) for name, (key, default) in _SAMPLER_SETTINGS.items()
+    }
+    transport = sampler["transport"]
+    if transport not in _TRANSPORT_SOLVERS:
+        raise ValueError(f"未知框传输方式：{transport!r}")
+    sampler["solver"] = _TRANSPORT_SOLVERS[transport]
+    if transport == "flow_matching":
+        sampler["ddim_eta"] = None
+    elif sampler["nfe"] is None:
+        sampler["nfe"] = 1000  # DiffusionDet 的原生 full schedule
+    return {
+        **PROTOCOL,
+        "version": 2,
+        "sampler": sampler,
+        "postprocess": {
+            **PROTOCOL["postprocess"],
+            "diffusiondet": {"class_aware_nms_iou": 0.5 if settings.get("USE_NMS", True) else None},
+        },
+    }
+
+
+def validate_prediction_protocol(protocol):
+    if protocol == PROTOCOL:
+        return  # 固定主批次与 YOLO 保留原协议。
+    try:
+        sampler = protocol["sampler"]
+        nms = protocol["postprocess"]["diffusiondet"]["class_aware_nms_iou"]
+        settings = {key: sampler[name] for name, (key, _) in _SAMPLER_SETTINGS.items()}
+        settings["USE_NMS"] = nms is not None
+        if (
+            type(sampler["nfe"]) is not int
+            or sampler["nfe"] < 1
+            or type(sampler["proposals"]) is not int
+            or sampler["proposals"] < 1
+            or type(sampler["head_stage"]) is not int
+            or type(sampler["box_renewal"]) is not bool
+            or sampler["ensemble_mode"] not in {"legacy_nonfinal", "all_steps", "final_only"}
+            or not math.isfinite(sampler["renewal_threshold"])
+            or (sampler["transport"] == "diffusion" and not math.isfinite(sampler["ddim_eta"]))
+            or (
+                sampler["transport"] == "flow_matching"
+                and (sampler["box_renewal"] or sampler["ensemble_mode"] != "final_only")
+            )
+        ):
+            raise ValueError("采样设置无效")
+        expected = protocol_for_config({"MODEL": {"DiffusionDet": settings}})
+        if protocol == expected:
+            return
+    except (KeyError, TypeError, ValueError):
+        pass
+    raise ValueError("预测协议无效或版本不受支持")
+
+
 def sha256(path):
     h = hashlib.sha256()
     with Path(path).open("rb") as f:
@@ -323,13 +396,14 @@ def inference_implementation(config):
 
 
 def prediction_identity(config, weights, data_root, split):
+    cfg = resolved_config(Path(config))
     return {
-        "config_sha256": digest(resolved_config(Path(config))),
+        "config_sha256": digest(cfg),
         "weights_sha256": sha256(weights),
         "annotations_sha256": sha256(Path(data_root) / "annotations" / f"instances_{split}.json"),
         "dataset_manifest_sha256": sha256(Path(data_root) / "dataset_manifest.json"),
         "split": split,
-        "protocol": PROTOCOL,
+        "protocol": protocol_for_config(cfg),
         "implementation_sha256": inference_implementation(config),
     }
 

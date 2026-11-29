@@ -14,13 +14,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import numpy as np
 from tools.lpi_common import (
     NAMES,
-    PROTOCOL,
     read_json,
     write_json,
     sha256,
     digest,
     load_annotations,
     load_predictions,
+    validate_prediction_protocol,
 )
 
 
@@ -159,8 +159,10 @@ def select_thresholds(statistics):
 
 
 def calibrate(data_root, bundle, output):
-    coco, images, gt = load_annotations(data_root, "val")
+    _, images, gt = load_annotations(data_root, "val")
     predictions, manifest = load_predictions(bundle, data_root, "val")
+    protocol = manifest["identity"].get("protocol")
+    validate_prediction_protocol(protocol)
     statistics = build_statistics(images, gt, predictions)
     operating_points, grid = select_thresholds(statistics)
     for point in operating_points.values():
@@ -171,7 +173,7 @@ def calibrate(data_root, bundle, output):
         "calibration_split": "val",
         "identity": manifest["identity"],
         "validation_predictions_sha256": manifest["predictions_sha256"],
-        "protocol": PROTOCOL,
+        "protocol": protocol,
         "operating_points": operating_points,
         "f1_grid": grid,
     }
@@ -209,14 +211,11 @@ def snr_groups(images, edges=None):
     return groups
 
 
-def coco_metrics(coco, predictions, ids):
-    """Evaluate a group once, then derive class AP from the same COCO precision tensor."""
+def coco_evaluator(coco, predictions, ids):
+    """Evaluate box matches once, leaving COCO precision accumulation to the caller."""
     from pycocotools.coco import COCO
     from pycocotools.cocoeval import COCOeval
 
-    names = ["all", *NAMES]
-    if not ids:
-        return {n: {"AP": None, "AP50": None, "AP75": None} for n in names}
     id_set = set(ids)
     with contextlib.redirect_stdout(io.StringIO()):
         ground = COCO()
@@ -238,6 +237,16 @@ def coco_metrics(coco, predictions, ids):
         evaluator.params.imgIds = sorted(ids)
         evaluator.params.maxDets = [1, 10, 100]
         evaluator.evaluate()
+    return evaluator
+
+
+def coco_metrics(coco, predictions, ids):
+    """Evaluate a group once, then derive class AP from the same COCO precision tensor."""
+    names = ["all", *NAMES]
+    if not ids:
+        return {n: {"AP": None, "AP50": None, "AP75": None} for n in names}
+    evaluator = coco_evaluator(coco, predictions, ids)
+    with contextlib.redirect_stdout(io.StringIO()):
         evaluator.accumulate()
     precision = evaluator.eval["precision"][:, :, :, 0, 2]
     output = {}
@@ -252,9 +261,15 @@ def coco_metrics(coco, predictions, ids):
 
 
 def compatible_thresholds(thresholds, manifest):
-    if thresholds.get("calibration_split") != "val" or thresholds.get("protocol") != PROTOCOL:
-        raise ValueError("阈值必须来自验证集且使用当前协议")
     a, b = thresholds["identity"], manifest["identity"]
+    if thresholds.get("calibration_split") != "val" or a.get("split") != "val":
+        raise ValueError("阈值必须来自验证集")
+    if b.get("split") not in {"test", "val_confirm"}:
+        raise ValueError("冻结阈值只能用于测试集或验证留出集")
+    protocol = thresholds.get("protocol")
+    validate_prediction_protocol(protocol)
+    if protocol != a.get("protocol"):
+        raise ValueError("阈值协议与校准预测协议不兼容")
     for key in (
         "config_sha256",
         "weights_sha256",

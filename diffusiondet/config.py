@@ -50,7 +50,10 @@ def add_diffusiondet_config(cfg):
     # Dynamic K
     cfg.MODEL.DiffusionDet.OTA_K = 5
 
-    # Diffusion
+    # 框空间传输。默认兼容原生扩散，Flow 的两个可选参数用于独立敏感性实验。
+    cfg.MODEL.DiffusionDet.TRANSPORT = "diffusion"
+    cfg.MODEL.DiffusionDet.FLOW_T0_PROB = 0.0
+    cfg.MODEL.DiffusionDet.FLOW_ENDPOINT_LOSS_WEIGHT = 0.0
     cfg.MODEL.DiffusionDet.SNR_SCALE = 2.0
     cfg.MODEL.DiffusionDet.SAMPLE_STEP = 1
     cfg.MODEL.DiffusionDet.DDIM_ETA = 1.0

@@ -97,31 +97,26 @@ class DiffusionDet(nn.Module):
         self.backbone = build_backbone(cfg)
         self.size_divisibility = self.backbone.size_divisibility
 
-        # 原生框扩散：x_t 的形状是 [B, N, 4]，坐标为归一化 cx/cy/w/h。
-        # 训练使用 1000 个时间步；SAMPLE_STEP 控制推理的 DDIM 步数，
-        # 与 NUM_HEADS=6 次级联框细化是两个独立概念。
-        # build diffusion
-        timesteps = 1000
-        sampling_timesteps = cfg.MODEL.DiffusionDet.SAMPLE_STEP
-        self.objective = 'pred_x0'
-        betas = cosine_beta_schedule(timesteps)
-        alphas = 1. - betas
-        alphas_cumprod = torch.cumprod(alphas, dim=0)
-        alphas_cumprod_prev = F.pad(alphas_cumprod[:-1], (1, 0), value=1.)
-        timesteps, = betas.shape
-        self.num_timesteps = int(timesteps)
+        # 框状态形状为 [B, N, 4]，SAMPLE_STEP 计数完整动态头的调用次数。
+        transport = cfg.MODEL.DiffusionDet
+        self.transport = transport.TRANSPORT
+        if self.transport not in {"diffusion", "flow_matching"}:
+            raise ValueError("TRANSPORT must be diffusion or flow_matching")
 
-        self.sampling_timesteps = default(sampling_timesteps, timesteps)
-        assert self.sampling_timesteps <= timesteps
-        self.is_ddim_sampling = self.sampling_timesteps < timesteps
-        self.ddim_sampling_eta = float(cfg.MODEL.DiffusionDet.DDIM_ETA)
+        self.num_timesteps = 1000
+        self.sampling_timesteps = default(transport.SAMPLE_STEP, self.num_timesteps)
+        self.is_ddim_sampling = (
+            self.transport == "diffusion" and self.sampling_timesteps < self.num_timesteps
+        )
+        self.objective = 'pred_x0'
+        self.ddim_sampling_eta = float(transport.DDIM_ETA)
         self.self_condition = False
-        self.scale = cfg.MODEL.DiffusionDet.SNR_SCALE
-        self.box_renewal = bool(cfg.MODEL.DiffusionDet.BOX_RENEWAL)
-        self.renewal_threshold = float(cfg.MODEL.DiffusionDet.RENEWAL_THRESHOLD)
+        self.scale = transport.SNR_SCALE
+        self.box_renewal = bool(transport.BOX_RENEWAL)
+        self.renewal_threshold = float(transport.RENEWAL_THRESHOLD)
         # 本地采样开关：legacy_nonfinal 保持历史上游行为（多步集成不含最终步），
         # all_steps 包含最终步，final_only 仅取最终步；默认不能静默改变。
-        self.ensemble_mode = str(cfg.MODEL.DiffusionDet.ENSEMBLE_MODE)
+        self.ensemble_mode = str(transport.ENSEMBLE_MODE)
         if self.ensemble_mode not in {
             "legacy_nonfinal",
             "final_only",
@@ -136,32 +131,15 @@ class DiffusionDet(nn.Module):
             "all_steps",
         }
 
-        self.register_buffer('betas', betas)
-        self.register_buffer('alphas_cumprod', alphas_cumprod)
-        self.register_buffer('alphas_cumprod_prev', alphas_cumprod_prev)
-
-        # calculations for diffusion q(x_t | x_{t-1}) and others
-
-        self.register_buffer('sqrt_alphas_cumprod', torch.sqrt(alphas_cumprod))
-        self.register_buffer('sqrt_one_minus_alphas_cumprod', torch.sqrt(1. - alphas_cumprod))
-        self.register_buffer('log_one_minus_alphas_cumprod', torch.log(1. - alphas_cumprod))
-        self.register_buffer('sqrt_recip_alphas_cumprod', torch.sqrt(1. / alphas_cumprod))
-        self.register_buffer('sqrt_recipm1_alphas_cumprod', torch.sqrt(1. / alphas_cumprod - 1))
-
-        # calculations for posterior q(x_{t-1} | x_t, x_0)
-
-        posterior_variance = betas * (1. - alphas_cumprod_prev) / (1. - alphas_cumprod)
-
-        # above: equal to 1. / (1. / (1. - alpha_cumprod_tm1) + alpha_t / beta_t)
-
-        self.register_buffer('posterior_variance', posterior_variance)
-
-        # below: log calculation clipped because the posterior variance is 0 at the beginning of the diffusion chain
-
-        self.register_buffer('posterior_log_variance_clipped', torch.log(posterior_variance.clamp(min=1e-20)))
-        self.register_buffer('posterior_mean_coef1', betas * torch.sqrt(alphas_cumprod_prev) / (1. - alphas_cumprod))
-        self.register_buffer('posterior_mean_coef2',
-                             (1. - alphas_cumprod_prev) * torch.sqrt(alphas) / (1. - alphas_cumprod))
+        self.flow_t0_prob = float(transport.FLOW_T0_PROB)
+        self.flow_endpoint_loss_weight = float(transport.FLOW_ENDPOINT_LOSS_WEIGHT)
+        if self.transport == "flow_matching":
+            self._validate_flow_config(transport)
+        else:
+            assert self.sampling_timesteps <= self.num_timesteps
+            if self.flow_t0_prob != 0 or self.flow_endpoint_loss_weight != 0:
+                raise ValueError("Flow Matching options require TRANSPORT=flow_matching")
+            self._register_diffusion_schedule()
 
         # Build Dynamic Head.
         self.head = DynamicHead(cfg=cfg, roi_input_shape=self.backbone.output_shape())
@@ -213,6 +191,57 @@ class DiffusionDet(nn.Module):
         pixel_std = torch.Tensor(cfg.MODEL.PIXEL_STD).to(self.device).view(3, 1, 1)
         self.normalizer = lambda x: (x - pixel_mean) / pixel_std
         self.to(self.device)
+
+    def _validate_flow_config(self, transport):
+        if not (
+            type(self.sampling_timesteps) is int
+            and 1 <= self.sampling_timesteps <= self.num_timesteps
+        ):
+            raise ValueError("Flow Matching SAMPLE_STEP must be an integer in [1, 1000]")
+        if self.box_renewal or self.ensemble_mode != "final_only":
+            raise ValueError("Flow Matching requires BOX_RENEWAL=False and ENSEMBLE_MODE=final_only")
+        if transport.DISTILLATION.ENABLED:
+            raise ValueError("Flow Matching requires DISTILLATION.ENABLED=False")
+        if not math.isfinite(self.scale) or self.scale <= 0:
+            raise ValueError("Flow Matching requires positive finite SNR_SCALE")
+        if not 0.0 <= self.flow_t0_prob <= 1.0:
+            raise ValueError("FLOW_T0_PROB must be in [0, 1]")
+        if not math.isfinite(self.flow_endpoint_loss_weight) or self.flow_endpoint_loss_weight < 0:
+            raise ValueError("FLOW_ENDPOINT_LOSS_WEIGHT must be finite and nonnegative")
+
+    def _register_diffusion_schedule(self):
+        # 缓冲区名称和值属于已有 DiffusionDet checkpoint 格式。
+        betas = cosine_beta_schedule(self.num_timesteps)
+        alphas = 1. - betas
+        alphas_cumprod = torch.cumprod(alphas, dim=0)
+        alphas_cumprod_prev = F.pad(alphas_cumprod[:-1], (1, 0), value=1.)
+
+        self.register_buffer('betas', betas)
+        self.register_buffer('alphas_cumprod', alphas_cumprod)
+        self.register_buffer('alphas_cumprod_prev', alphas_cumprod_prev)
+
+        # calculations for diffusion q(x_t | x_{t-1}) and others
+
+        self.register_buffer('sqrt_alphas_cumprod', torch.sqrt(alphas_cumprod))
+        self.register_buffer('sqrt_one_minus_alphas_cumprod', torch.sqrt(1. - alphas_cumprod))
+        self.register_buffer('log_one_minus_alphas_cumprod', torch.log(1. - alphas_cumprod))
+        self.register_buffer('sqrt_recip_alphas_cumprod', torch.sqrt(1. / alphas_cumprod))
+        self.register_buffer('sqrt_recipm1_alphas_cumprod', torch.sqrt(1. / alphas_cumprod - 1))
+
+        # calculations for posterior q(x_{t-1} | x_t, x_0)
+
+        posterior_variance = betas * (1. - alphas_cumprod_prev) / (1. - alphas_cumprod)
+
+        # above: equal to 1. / (1. / (1. - alpha_cumprod_tm1) + alpha_t / beta_t)
+
+        self.register_buffer('posterior_variance', posterior_variance)
+
+        # below: log calculation clipped because the posterior variance is 0 at the beginning of the diffusion chain
+
+        self.register_buffer('posterior_log_variance_clipped', torch.log(posterior_variance.clamp(min=1e-20)))
+        self.register_buffer('posterior_mean_coef1', betas * torch.sqrt(alphas_cumprod_prev) / (1. - alphas_cumprod))
+        self.register_buffer('posterior_mean_coef2',
+                             (1. - alphas_cumprod_prev) * torch.sqrt(alphas) / (1. - alphas_cumprod))
 
     @staticmethod
     def _teacher_cfg(cfg):
@@ -297,23 +326,29 @@ class DiffusionDet(nn.Module):
                 extract(self.sqrt_recipm1_alphas_cumprod, t, x_t.shape)
         )
 
-    def model_predictions(self, backbone_feats, images_whwh, x, t, x_self_cond=None, clip_x_start=False):
-        # 扩散空间 [-scale, scale] → [0, 1] cxcywh → 像素 xyxy → RoIAlign。
-        # head 返回各 stage 输出；随后预测框再映回扩散空间用于下一次采样。
+    def _normalized_boxes_from_state(self, x):
+        # 只在构造 RoI 时限制坐标，Flow 的 ODE 状态保留在原空间。
         x_boxes = torch.clamp(x, min=-1 * self.scale, max=self.scale)
         x_boxes = ((x_boxes / self.scale) + 1) / 2
-        x_boxes = box_cxcywh_to_xyxy(x_boxes)
-        x_boxes = x_boxes * images_whwh[:, None, :]
+        return box_cxcywh_to_xyxy(x_boxes)
+
+    def _state_from_pixel_boxes(self, boxes, images_whwh):
+        normalized = box_xyxy_to_cxcywh(boxes / images_whwh[:, None, :])
+        return (normalized * 2 - 1.) * self.scale
+
+    def _head_from_state(self, backbone_feats, images_whwh, x, t):
+        x_boxes = self._normalized_boxes_from_state(x) * images_whwh[:, None, :]
         outputs_class, outputs_coord = self.head(backbone_feats, x_boxes, t, None)
 
         if not self.training and self.inference_head_index != -1:
             outputs_class = outputs_class[self.inference_head_index][None]
             outputs_coord = outputs_coord[self.inference_head_index][None]
 
-        x_start = outputs_coord[-1]  # (batch, num_proposals, 4) predict boxes: absolute coordinates (x1, y1, x2, y2)
-        x_start = x_start / images_whwh[:, None, :]
-        x_start = box_xyxy_to_cxcywh(x_start)
-        x_start = (x_start * 2 - 1.) * self.scale
+        return outputs_class, outputs_coord
+
+    def model_predictions(self, backbone_feats, images_whwh, x, t, x_self_cond=None, clip_x_start=False):
+        outputs_class, outputs_coord = self._head_from_state(backbone_feats, images_whwh, x, t)
+        x_start = self._state_from_pixel_boxes(outputs_coord[-1], images_whwh)
         x_start = torch.clamp(x_start, min=-1 * self.scale, max=self.scale)
         pred_noise = self.predict_noise_from_start(x, t, x_start)
 
@@ -451,16 +486,43 @@ class DiffusionDet(nn.Module):
             box_cls = output["pred_logits"]
             box_pred = output["pred_boxes"]
             results = self.inference(box_cls, box_pred, images.image_sizes)
+        return self._postprocess_predictions(results, batched_inputs, images, do_postprocess)
+
+    def _flow_time_condition(self, time):
+        # 高噪声端沿用原正弦时间编码量级及方向。
+        return (1 - time) * (self.num_timesteps - 1)
+
+    @torch.no_grad()
+    def flow_sample(self, batched_inputs, backbone_feats, images_whwh, images, do_postprocess=True):
+        batch = images_whwh.shape[0]
+        state = torch.randn((batch, self.num_proposals, 4), device=self.device)
+        num_steps = self.sampling_timesteps
+        for step in range(num_steps):
+            time = state.new_full((batch,), step / num_steps)
+            logits, boxes = self._head_from_state(
+                backbone_feats, images_whwh, state, self._flow_time_condition(time)
+            )
+            if step + 1 < num_steps:
+                endpoint = self._state_from_pixel_boxes(boxes[-1], images_whwh)
+                # 对 (endpoint - state)/(1-t) 做等距 Euler 更新。
+                state = torch.lerp(state, endpoint, 1.0 / (num_steps - step))
+
+        # 最后一步 Euler 的权重恰好为 1，直接使用这次头调用的端点和类别。
+        results = self.inference(logits[-1], boxes[-1], images.image_sizes)
+        return self._postprocess_predictions(results, batched_inputs, images, do_postprocess)
+
+    @staticmethod
+    def _postprocess_predictions(results, batched_inputs, images, do_postprocess):
         # 原生后处理：把网络输入尺度的框映射回各图片请求的输出高宽。
-        if do_postprocess:
-            processed_results = []
-            for results_per_image, input_per_image, image_size in zip(results, batched_inputs, images.image_sizes):
-                height = input_per_image.get("height", image_size[0])
-                width = input_per_image.get("width", image_size[1])
-                r = detector_postprocess(results_per_image, height, width)
-                processed_results.append({"instances": r})
-            return processed_results
-        return results
+        if not do_postprocess:
+            return results
+        processed_results = []
+        for results_per_image, input_per_image, image_size in zip(results, batched_inputs, images.image_sizes):
+            height = input_per_image.get("height", image_size[0])
+            width = input_per_image.get("width", image_size[1])
+            r = detector_postprocess(results_per_image, height, width)
+            processed_results.append({"instances": r})
+        return processed_results
 
     # forward diffusion
     def q_sample(self, x_start, t, noise=None):
@@ -501,13 +563,14 @@ class DiffusionDet(nn.Module):
 
         # Prepare Proposals.
         if not self.training:
-            results = self.ddim_sample(batched_inputs, features, images_whwh, images)
-            return results
+            if self.transport == "flow_matching":
+                return self.flow_sample(batched_inputs, features, images_whwh, images, do_postprocess)
+            return self.ddim_sample(batched_inputs, features, images_whwh, images)
 
         # 推理分支已返回，下面直接阅读训练流程，避免重复 self.training 条件。
-        # GT 框补齐/采样为 N 个 query，再在随机时间步加噪；纯噪声图也保留。
+        # GT 框补齐为 N 个 query，再按配置构造随机时刻的框；保留纯噪声图。
         gt_instances = [x["instances"].to(self.device) for x in batched_inputs]
-        targets, x_boxes, noises, t = self.prepare_targets(gt_instances)
+        targets, x_boxes, _, t = self.prepare_targets(gt_instances)
         t = t.squeeze(-1)
         x_boxes = x_boxes * images_whwh[:, None, :]
 
@@ -524,6 +587,10 @@ class DiffusionDet(nn.Module):
         for k in loss_dict.keys():
             if k in weight_dict:
                 loss_dict[k] *= weight_dict[k]
+        if self.flow_endpoint_loss_weight > 0:
+            loss_dict["loss_flow_endpoint"] = self._flow_endpoint_loss(
+                outputs_coord[-1], targets, images_whwh
+            ) * self.flow_endpoint_loss_weight
         # 本地可选蒸馏：共享同一次数据映射、同一初始 noisy boxes 和时间步，
         # 最终 query 按索引传递分类与定位知识；后续 stage 的框可各自演化。
         # sar-014 的该方案已淘汰，lpi-000/001/002 均未启用。
@@ -591,9 +658,14 @@ class DiffusionDet(nn.Module):
         """
         t = torch.randint(0, self.num_timesteps, (1,), device=self.device).long()
         noise = torch.randn(self.num_proposals, 4, device=self.device)
+        x_start = self._padded_box_states(gt_boxes)
+        x = self.q_sample(x_start=x_start, t=t, noise=noise)
+        return self._normalized_boxes_from_state(x), noise, t
 
+    def _padded_box_states(self, gt_boxes):
         num_gt = gt_boxes.shape[0]
-        if not num_gt:  # generate fake gt boxes if empty gt boxes
+        if not num_gt:
+            # 全幅占位只参与构造 proposal，检测真值仍为空。
             gt_boxes = torch.as_tensor([[0.5, 0.5, 1., 1.]], dtype=torch.float, device=self.device)
             num_gt = 1
 
@@ -609,17 +681,31 @@ class DiffusionDet(nn.Module):
         else:
             x_start = gt_boxes
 
-        x_start = (x_start * 2. - 1.) * self.scale
+        return (x_start * 2. - 1.) * self.scale
 
-        # noise sample
-        x = self.q_sample(x_start=x_start, t=t, noise=noise)
+    def prepare_flow_concat(self, gt_boxes):
+        time = torch.rand(1, device=self.device)
+        if self.flow_t0_prob == 1.0:
+            time = torch.zeros_like(time)
+        elif self.flow_t0_prob > 0:
+            # 混合分布的逆 CDF，共用原随机数使源框与填充框的采样次序一致。
+            time = ((time - self.flow_t0_prob) / (1 - self.flow_t0_prob)).clamp_min(0)
+        source = torch.randn(self.num_proposals, 4, device=self.device)
+        endpoint = self._padded_box_states(gt_boxes)
+        state = torch.lerp(source, endpoint, time)
+        boxes = self._normalized_boxes_from_state(state)
+        return boxes, source, self._flow_time_condition(time), endpoint
 
-        x = torch.clamp(x, min=-1 * self.scale, max=self.scale)
-        x = ((x / self.scale) + 1) / 2.
-
-        diff_boxes = box_cxcywh_to_xyxy(x)
-
-        return diff_boxes, noise, t
+    def _flow_endpoint_loss(self, pixel_boxes, targets, images_whwh):
+        predictions = self._state_from_pixel_boxes(pixel_boxes, images_whwh)
+        endpoints = torch.stack([target["flow_endpoint"] for target in targets])
+        num_gt = predictions.new_tensor([len(target["labels"]) for target in targets])
+        slots = torch.arange(self.num_proposals, device=predictions.device)
+        # concat 先放真实框，超过容量时保留的每个槽仍是真实框。
+        # Dynamic-K 的重匹配结果只用于检测损失。
+        paired = slots[None, :] < num_gt[:, None]
+        squared_errors = (predictions[paired] - endpoints[paired]).square()
+        return squared_errors.sum() / max(1, squared_errors.numel())
 
     def prepare_targets(self, targets):
         new_targets = []
@@ -633,7 +719,12 @@ class DiffusionDet(nn.Module):
             gt_classes = targets_per_image.gt_classes
             gt_boxes = targets_per_image.gt_boxes.tensor / image_size_xyxy
             gt_boxes = box_xyxy_to_cxcywh(gt_boxes)
-            d_boxes, d_noise, d_t = self.prepare_diffusion_concat(gt_boxes)
+            if self.transport == "flow_matching":
+                d_boxes, d_noise, d_t, endpoint = self.prepare_flow_concat(gt_boxes)
+                if self.flow_endpoint_loss_weight > 0:
+                    target["flow_endpoint"] = endpoint
+            else:
+                d_boxes, d_noise, d_t = self.prepare_diffusion_concat(gt_boxes)
             diffused_boxes.append(d_boxes)
             noises.append(d_noise)
             ts.append(d_t)

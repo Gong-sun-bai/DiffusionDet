@@ -77,20 +77,20 @@ python tools/validate_experiment_configs.py
 
 ## 4. 快速开始
 
-以下命令均在 Difdet 环境、仓库根目录执行。首次训练需联网获取通用预训练权重。已完成的六模型受保护，新实验先创建独立配置；示例 `lpi-003` 必须尚未占用。
+以下命令均在 Difdet 环境、仓库根目录执行。首次训练需联网获取通用预训练权重。已完成的六模型受保护，新实验先创建独立配置。示例 `lpi-005` 使用前须确认尚未占用。
 
 ```bash
-python tools/new_lpi_experiment.py --from lpi-001 --id lpi-003
-bash tools/train_lpi.sh lpi-003 --check-only
-bash tools/train_lpi.sh lpi-003
+python tools/new_lpi_experiment.py --from lpi-001 --id lpi-005
+bash tools/train_lpi.sh lpi-005 --check-only
+bash tools/train_lpi.sh lpi-005
 ```
 
-未完成实验使用 `bash tools/train_lpi.sh lpi-003 --resume`。OOM 会停止，不自动降低 Batch；更改训练配方应创建新 ID。默认保存未提交源码快照，`--require-clean-git` 可启用严格模式。
+未完成且已有可恢复权重的实验使用 `bash tools/train_lpi.sh lpi-005 --resume`。OOM 会停止，不自动降低 Batch；更改训练配方应创建新 ID。默认保存未提交源码快照，`--require-clean-git` 可启用严格模式。
 
 训练完成后使用 best 权重统一评价，依次执行 val 预测、阈值冻结、test 预测与分 SNR 统计：
 
 ```bash
-bash tools/evaluate_lpi.sh lpi-003
+bash tools/evaluate_lpi.sh lpi-005
 ```
 
 报告位于对应运行的 `evaluations/<UTC时间戳>/report/`。历史目录迁移可显式传 `--run-dir`，入口会核对身份、冻结配置与配置指纹。
@@ -98,10 +98,10 @@ bash tools/evaluate_lpi.sh lpi-003
 对单图或目录导出检测框图与 JSON：
 
 ```bash
-python demo.py --config-file configs/experiments/lpi/lpi-003.yaml \
-  --weights runs/lpi/lpi-003__repvit-m09-shared-img640-bs16-ep200-seed40244023/model_best.pth \
+python demo.py --config-file configs/experiments/lpi/lpi-005.yaml \
+  --weights runs/lpi/lpi-005__repvit-m09-shared-img640-bs16-ep200-seed40244023/model_best.pth \
   --input LPI_COCO/images/test/000049501.png \
-  --output runs/demo/lpi-003-single
+  --output runs/demo/lpi-005-single
 ```
 
 将 `--input` 替换为图片目录即可批量推理；输出目录不得包含同名产物。该展示阈值不等同于论文中由 val 冻结的工作点。
@@ -109,10 +109,12 @@ python demo.py --config-file configs/experiments/lpi/lpi-003.yaml \
 只验证短训练、空标注反传及评价链路时，使用独立测试 ID，执行前核对[实验索引](summary.json)和实际目录：
 
 ```bash
-python tools/smoke_lpi.py lpi-001 --test-id lpi-test-011 --iterations 2
+python tools/smoke_lpi.py lpi-001 --test-id lpi-test-017 --iterations 2
 ```
 
 测试指标不进入正式排名。新 YOLO 实验可从 `yolo-lpi-001` 创建 `yolo-lpi-004`，再通过相同训练 / 评价入口执行。
+
+框传输由 `MODEL.DiffusionDet.TRANSPORT` 选择，默认使用 `diffusion`。通过短训留出确认的单步 Flow 配方已冻结为待启动的 `lpi-004`。 [正式配置](configs/experiments/lpi/lpi-004.yaml) · [短训分析与训练指令](docs/reports/lpi-flow-matching/README.md)
 
 ## 5. 核心结果
 

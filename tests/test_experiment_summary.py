@@ -111,6 +111,22 @@ class SummaryTests(unittest.TestCase):
         self.assertEqual(entry['metrics']['unified_test']['AP'], .8)
         self.assertIn('fixed-20261013', entry['metrics']['unified_test']['evaluation'])
 
+    def test_flow_pilot_reports_are_screening_evidence(self):
+        run = self.root / 'runs/lpi/lpi-test-014__mnv4-flow-pilot-flow'
+        batch = run / 'evaluations/20261128T200000Z'
+        batch.mkdir(parents=True)
+        training = run / 'flow_pilot_training.json'
+        training.write_text(json.dumps({'source_experiment': 'lpi-002', 'seconds': 123}))
+        comparison = batch / 'flow_pilot.json'
+        comparison.write_text(json.dumps({'status': 'completed'}))
+        seeded = summary.empty_entry('lpi-test-014')
+        entry = summary.run_entry(run, seeded, self.root)
+        self.assertEqual(entry['kind'], 'screening')
+        self.assertEqual(entry['source_experiment'], 'lpi-002')
+        self.assertEqual(entry['timing']['seconds'], 123)
+        self.assertIsNone(entry['metrics']['unified_test'])
+        self.assertIn(str(comparison.relative_to(self.root)), entry['evidence']['sources'])
+
     def test_document_refresh_only_changes_marked_blocks(self):
         (self.root / 'docs').mkdir()
         text = '人工结论\n' + summary.BLOCK_START + '\n旧表\n' + summary.BLOCK_END + '\n尾部\n'
