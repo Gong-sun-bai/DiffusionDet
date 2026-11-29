@@ -1,0 +1,30 @@
+{
+  "version": "5.5.0",
+  "flags": {
+    "trial_label": true,
+    "human_review_required": true
+  },
+  "shapes": [
+    {
+      "label": "LFM",
+      "points": [
+        [
+          222,
+          304
+        ],
+        [
+          418,
+          336
+        ]
+      ],
+      "group_id": null,
+      "description": "time edges about 0.3us, frequency edges about 2MHz; channel1 may contain direct-path leakage",
+      "shape_type": "rectangle",
+      "flags": {}
+    }
+  ],
+  "imagePath": "../images/adc1546_ch1_100us.png",
+  "imageData": null,
+  "imageHeight": 640,
+  "imageWidth": 640
+}

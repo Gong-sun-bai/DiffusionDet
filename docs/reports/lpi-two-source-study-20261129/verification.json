@@ -1,0 +1,16 @@
+{
+  "read_only_data_size_mtime_check": "passed",
+  "decoded_adc_contiguous_frames": 172,
+  "main_real_images": 29,
+  "primary_model_checks": 10,
+  "adaptation_model_checks": 16,
+  "adaptation_baselines_same_image_hash": 4,
+  "proposed_context_windows": 240,
+  "formal_real_data_metrics": false,
+  "training_started": false,
+  "historical_panda_verify": "failed: known missing run directory",
+  "project_config_check": "passed",
+  "project_summary_check": "passed",
+  "doc_links": "passed",
+  "diff_whitespace": "passed"
+}

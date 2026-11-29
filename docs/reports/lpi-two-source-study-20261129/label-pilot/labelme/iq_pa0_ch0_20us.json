@@ -1,0 +1,30 @@
+{
+  "version": "5.5.0",
+  "flags": {
+    "trial_label": true,
+    "human_review_required": true
+  },
+  "shapes": [
+    {
+      "label": "LFM",
+      "points": [
+        [
+          273,
+          310
+        ],
+        [
+          408,
+          331
+        ]
+      ],
+      "group_id": null,
+      "description": "time edges about 0.3us, frequency edges about 2MHz",
+      "shape_type": "rectangle",
+      "flags": {}
+    }
+  ],
+  "imagePath": "../images/iq_pa0_ch0_20us.png",
+  "imageData": null,
+  "imageHeight": 640,
+  "imageWidth": 640
+}

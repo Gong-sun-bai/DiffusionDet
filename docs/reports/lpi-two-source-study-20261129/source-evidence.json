@@ -1,0 +1,1708 @@
+{
+  "sources": [
+    {
+      "path": "/media/troy/移动/笔记本的重要数据/成电数据/30号数据/uestc_offline/uestc_app/signleRun.m",
+      "file_sha256": "ebf0b54439f4a13a3a8b852b1d6a754eb099767652a50d10e612f571b8de6b56",
+      "line_basis": "decoded source lines",
+      "excerpts": [
+        {
+          "line": 8,
+          "text": "%% 数据参数"
+        },
+        {
+          "line": 9,
+          "text": "PRT = 200e-6;"
+        },
+        {
+          "line": 10,
+          "text": "Tp = 30e-6;"
+        },
+        {
+          "line": 11,
+          "text": "M = 1520;"
+        },
+        {
+          "line": 12,
+          "text": "M_use = M - 20;"
+        },
+        {
+          "line": 13,
+          "text": "use_data_begin_time = 7; % unit: s"
+        },
+        {
+          "line": 14,
+          "text": "B = 20e6;                                                %带宽"
+        },
+        {
+          "line": 15,
+          "text": "begin_drop_point = 120 * 200;"
+        },
+        {
+          "line": 16,
+          "text": "% data_bit = 35954688e3;"
+        },
+        {
+          "line": 17,
+          "text": "% data_total_time = data_bit/(200e6*2*4);"
+        },
+        {
+          "line": 18,
+          "text": ""
+        },
+        {
+          "line": 19,
+          "text": ""
+        },
+        {
+          "line": 20,
+          "text": ""
+        },
+        {
+          "line": 21,
+          "text": ""
+        },
+        {
+          "line": 22,
+          "text": "%%"
+        },
+        {
+          "line": 23,
+          "text": "num_point_per_PRT = round(PRT * 200e6);"
+        },
+        {
+          "line": 24,
+          "text": "num_point_per_pulse = round(Tp * 200e6);"
+        },
+        {
+          "line": 25,
+          "text": "read_time_use = M * PRT;"
+        },
+        {
+          "line": 26,
+          "text": "read_size = round(read_time_use * 200e6 * 2 * 4);  % num of bit"
+        },
+        {
+          "line": 27,
+          "text": "read_num = round(read_time_use * 200e6 * 4);  % num of coloum"
+        },
+        {
+          "line": 28,
+          "text": "use_data_begin_pointer = use_data_begin_time * 200e6 * 2 * 4;"
+        },
+        {
+          "line": 29,
+          "text": ""
+        },
+        {
+          "line": 30,
+          "text": "%% 读取文件设置"
+        },
+        {
+          "line": 31,
+          "text": "filePath = 'C:\\Users\\lenovo\\30号数据';"
+        },
+        {
+          "line": 32,
+          "text": "dataPath = fullfile(filePath, 'prt200tp30bw20default20210730154622');"
+        },
+        {
+          "line": 33,
+          "text": "dataDatPath = strcat(dataPath, '.dat');"
+        },
+        {
+          "line": 34,
+          "text": "fip_ch1 = fopen(dataDatPath, 'r');"
+        },
+        {
+          "line": 35,
+          "text": "s1 = fseek(fip_ch1, use_data_begin_pointer, 'bof');"
+        },
+        {
+          "line": 132,
+          "text": "%% 数据处理"
+        },
+        {
+          "line": 133,
+          "text": "data_ch2 = zeros(FRAME_LENGTH, frame_num);"
+        },
+        {
+          "line": 134,
+          "text": "data_ch1 = zeros(FRAME_LENGTH, frame_num);"
+        },
+        {
+          "line": 135,
+          "text": "for col = 1:frame_num"
+        },
+        {
+          "line": 136,
+          "text": "    for i = 1:FRAME_LENGTH"
+        },
+        {
+          "line": 137,
+          "text": "        data_ch1(i,col) = data(1 + (i-1)*CHANNEL_NUM,col);"
+        },
+        {
+          "line": 138,
+          "text": "        data_ch2(i,col) = data(2 + (i-1)*CHANNEL_NUM,col);"
+        },
+        {
+          "line": 139,
+          "text": "    end"
+        },
+        {
+          "line": 140,
+          "text": "end"
+        },
+        {
+          "line": 141,
+          "text": "sr_ch1 = data_ch1(:);"
+        },
+        {
+          "line": 142,
+          "text": "sr_ch2 = data_ch2(:);"
+        },
+        {
+          "line": 143,
+          "text": ""
+        },
+        {
+          "line": 144,
+          "text": ""
+        },
+        {
+          "line": 145,
+          "text": "clear data_ch1 data_ch1"
+        },
+        {
+          "line": 146,
+          "text": "%% 信号处理 -  构造匹配滤波函数                                         %载频"
+        },
+        {
+          "line": 147,
+          "text": "K = B/Tp;                                               %调频率"
+        },
+        {
+          "line": 148,
+          "text": "t = 0:1/200e6:Tp;"
+        },
+        {
+          "line": 149,
+          "text": "function_PC = exp(1j*pi*K*t.^2);"
+        },
+        {
+          "line": 150,
+          "text": ""
+        },
+        {
+          "line": 151,
+          "text": ""
+        },
+        {
+          "line": 152,
+          "text": "function_PC_to = conj(flip(function_PC));"
+        },
+        {
+          "line": 153,
+          "text": "%% 去直流"
+        },
+        {
+          "line": 154,
+          "text": "fre = linspace(-100e6,100e6,length(sr_ch1));"
+        },
+        {
+          "line": 155,
+          "text": ""
+        },
+        {
+          "line": 156,
+          "text": ""
+        },
+        {
+          "line": 157,
+          "text": "sr_ch1 = sr_ch1 - mean(sr_ch1);"
+        },
+        {
+          "line": 158,
+          "text": "sr_ch2 = sr_ch2 - mean(sr_ch2);"
+        },
+        {
+          "line": 159,
+          "text": "%% 下变频"
+        },
+        {
+          "line": 160,
+          "text": "f0 = -60e6;"
+        },
+        {
+          "line": 161,
+          "text": "total_t = length(sr_ch1) / 200e6;"
+        },
+        {
+          "line": 162,
+          "text": "t1 = linspace(0,total_t,length(sr_ch1));"
+        },
+        {
+          "line": 163,
+          "text": ""
+        },
+        {
+          "line": 164,
+          "text": ""
+        },
+        {
+          "line": 165,
+          "text": "downconvert_ch1_1_I =  sr_ch1 .* cos(-2 * pi * f0 * t1.');"
+        },
+        {
+          "line": 166,
+          "text": "downconvert_ch1_1_Q =  sr_ch1 .* sin(-2 * pi * f0 * t1.');"
+        },
+        {
+          "line": 167,
+          "text": "analysig_ch1           =  downconvert_ch1_1_I + 1i * downconvert_ch1_1_Q;"
+        },
+        {
+          "line": 168,
+          "text": ""
+        },
+        {
+          "line": 169,
+          "text": "downconvert_ch1_2_I =  sr_ch2 .* cos(-2 * pi * f0 * t1.');"
+        },
+        {
+          "line": 170,
+          "text": "downconvert_ch1_2_Q =  sr_ch2 .* sin(-2 * pi * f0 * t1.');"
+        },
+        {
+          "line": 171,
+          "text": "analysig_ch2           =  downconvert_ch1_2_I + 1i * downconvert_ch1_2_Q;"
+        },
+        {
+          "line": 172,
+          "text": "%% 构造低通滤波器滤除谐波"
+        },
+        {
+          "line": 173,
+          "text": "Hd = Test_LowPass;"
+        },
+        {
+          "line": 174,
+          "text": ""
+        },
+        {
+          "line": 175,
+          "text": "ddc_LP_1_output = filter(Hd, analysig_ch1);"
+        },
+        {
+          "line": 176,
+          "text": "ddc_LP_2_output = filter(Hd, analysig_ch2);"
+        }
+      ]
+    },
+    {
+      "path": "/media/troy/移动/笔记本的重要数据/成电数据/30号数据/uestc_offline/uestc_app/Test_LowPass.m",
+      "file_sha256": "f74cc5382b83d95892be29b2fa53fda2648f04fa7951f71777e3c22c727608cd",
+      "line_basis": "decoded source lines",
+      "excerpts": [
+        {
+          "line": 8,
+          "text": "% Equiripple Lowpass filter designed using the FIRPM function."
+        },
+        {
+          "line": 9,
+          "text": ""
+        },
+        {
+          "line": 10,
+          "text": "% All frequency values are in Hz."
+        },
+        {
+          "line": 11,
+          "text": "Fs = 200000000;  % Sampling Frequency"
+        },
+        {
+          "line": 12,
+          "text": ""
+        },
+        {
+          "line": 13,
+          "text": "N     = 3;         % Order"
+        },
+        {
+          "line": 14,
+          "text": "Fpass = 0;         % Passband Frequency"
+        },
+        {
+          "line": 15,
+          "text": "Fstop = 80000000;  % Stopband Frequency"
+        },
+        {
+          "line": 16,
+          "text": "Wpass = 1;         % Passband Weight"
+        },
+        {
+          "line": 17,
+          "text": "Wstop = 1;         % Stopband Weight"
+        },
+        {
+          "line": 18,
+          "text": "dens  = 20;        % Density Factor"
+        },
+        {
+          "line": 19,
+          "text": ""
+        },
+        {
+          "line": 20,
+          "text": "% Calculate the coefficients using the FIRPM function."
+        },
+        {
+          "line": 21,
+          "text": "b  = firpm(N, [0 Fpass Fstop Fs/2]/(Fs/2), [1 1 0 0], [Wpass Wstop], ..."
+        },
+        {
+          "line": 22,
+          "text": "           {dens});"
+        },
+        {
+          "line": 23,
+          "text": "Hd = dfilt.dffir(b);"
+        }
+      ]
+    },
+    {
+      "path": "/media/troy/移动/实测数据/G使用/showIQData.m",
+      "file_sha256": "27385f74240b501b90aa7e69b265e19d774d7078400df9785f1c41f72a0ce489",
+      "line_basis": "decoded source lines",
+      "excerpts": [
+        {
+          "line": 23,
+          "text": "% 发射信号参数"
+        },
+        {
+          "line": 24,
+          "text": "bufferPulse = 4;"
+        },
+        {
+          "line": 25,
+          "text": "magThreshold = -10;"
+        },
+        {
+          "line": 26,
+          "text": "f0 = 34e9; % 载波频率，Hz"
+        },
+        {
+          "line": 27,
+          "text": "requiredPulse = 500; % 需要的脉冲数量start"
+        },
+        {
+          "line": 28,
+          "text": "searchPulse = 600; % 用于提取脉冲的数量% 绘制 I 和 Q 分量波形对比"
+        },
+        {
+          "line": 29,
+          "text": "c = 3e8; % 光速，m"
+        },
+        {
+          "line": 30,
+          "text": "fc = 0e6; % 中频频率，Hz"
+        },
+        {
+          "line": 31,
+          "text": "duration = 4e-6; % 脉冲宽度，s"
+        },
+        {
+          "line": 32,
+          "text": "bandWidth = 10e6; % iq_file带宽，Hz"
+        },
+        {
+          "line": 33,
+          "text": "fs = 125e6; % 采样频率，Hz"
+        },
+        {
+          "line": 34,
+          "text": "M = 8; % 发射阵元个数tableFileName"
+        },
+        {
+          "line": 35,
+          "text": "lambda = c / f0; % 波长，m"
+        },
+        {
+          "line": 36,
+          "text": ""
+        },
+        {
+          "line": 37,
+          "text": "% 分析侧角内容"
+        },
+        {
+          "line": 38,
+          "text": "n1 = 5;"
+        },
+        {
+          "line": 39,
+          "text": "n2 = 6;"
+        },
+        {
+          "line": 40,
+          "text": "n3 = 9;"
+        },
+        {
+          "line": 41,
+          "text": "d1 = 25e-3;"
+        },
+        {
+          "line": 42,
+          "text": "d2 = 30e-3;"
+        },
+        {
+          "line": 43,
+          "text": "d3 = 45e-3;"
+        },
+        {
+          "line": 44,
+          "text": "ratio = 0.05;"
+        },
+        {
+          "line": 45,
+          "text": "N = 4; % 接收通道数目"
+        },
+        {
+          "line": 46,
+          "text": "pri = 100e-6;"
+        },
+        {
+          "line": 47,
+          "text": "lenInterval = floor(pri*fs); % 一个脉RFDA_LFM_34_channel_all_5Mhz_5Mhz_n10_0冲重复周期的采样点数"
+        },
+        {
+          "line": 48,
+          "text": "k = bandWidth/duration;"
+        },
+        {
+          "line": 49,
+          "text": "Ts = 1 / fs; % 采样间隔，s"
+        },
+        {
+          "line": 50,
+          "text": "t = (0: Ts: duration*(1-2*ratio)).';"
+        },
+        {
+          "line": 57,
+          "text": "% 干涉仪参数"
+        },
+        {
+          "line": 58,
+          "text": "sample_format = 'int16'; % 每组数据包含 8 个 int16（Q3, I3, Q2, I2, Q1, I1, Q0, I0）"
+        },
+        {
+          "line": 59,
+          "text": "num_samples = lenInterval * searchPulse; % 快排数量"
+        },
+        {
+          "line": 60,
+          "text": "samples_per_group = 8; % 每组包含 8 个样本"
+        },
+        {
+          "line": 61,
+          "text": "lenFileData = num_samples * samples_per_group; % 从文件中读取的总数据点数"
+        },
+        {
+          "line": 62,
+          "text": ""
+        },
+        {
+          "line": 63,
+          "text": "% 读取文件"
+        },
+        {
+          "line": 64,
+          "text": "disp('开始读取文件...');"
+        },
+        {
+          "line": 65,
+          "text": "fid = fopen(file_name1, 'rb');"
+        },
+        {
+          "line": 66,
+          "text": "if fid == -1"
+        },
+        {
+          "line": 67,
+          "text": "    error('文件打开失败，请检查路和文件名。');"
+        },
+        {
+          "line": 68,
+          "text": "end"
+        },
+        {
+          "line": 69,
+          "text": "data = fread(fid, lenFileData, sample_format); % 读取所有数据为 int16"
+        },
+        {
+          "line": 70,
+          "text": "fclose(fid);"
+        },
+        {
+          "line": 71,
+          "text": "% 检查数据长度"
+        },
+        {
+          "line": 72,
+          "text": "if length(data) < lenFileData"
+        },
+        {
+          "line": 73,
+          "text": "    warning('文件未达到预期长度，可能已损坏。');"
+        },
+        {
+          "line": 74,
+          "text": "    num_samples = floor(length(data) / samples_per_group); % 调整样本数量"
+        },
+        {
+          "line": 75,
+          "text": "end"
+        },
+        {
+          "line": 76,
+          "text": ""
+        },
+        {
+          "line": 77,
+          "text": "% 重塑数据为 8 列格式，每列对应一个通道"
+        },
+        {
+          "line": 78,
+          "text": "data = reshape(data, samples_per_group, []).';"
+        },
+        {
+          "line": 79,
+          "text": ""
+        },
+        {
+          "line": 80,
+          "text": "% 提取通道数据"
+        },
+        {
+          "line": 81,
+          "text": "Q3 = data(:, 1); I3 = data(:, 2);"
+        },
+        {
+          "line": 82,
+          "text": "Q2 = data(:, 3); I2 = data(:, 4);"
+        },
+        {
+          "line": 83,
+          "text": "Q1 = data(:, 5); I1 = data(:, 6);"
+        },
+        {
+          "line": 84,
+          "text": "Q0 = data(:, 7); I0 = data(:, 8);"
+        },
+        {
+          "line": 85,
+          "text": ""
+        },
+        {
+          "line": 86,
+          "text": "% 通道定义"
+        },
+        {
+          "line": 87,
+          "text": "channels = {"
+        },
+        {
+          "line": 88,
+          "text": "    'Channel 3', I3, Q3;"
+        },
+        {
+          "line": 89,
+          "text": "    'Channel 2', I2, Q2;"
+        },
+        {
+          "line": 90,
+          "text": "    'Channel 1', I1, Q1;"
+        },
+        {
+          "line": 91,
+          "text": "    'Channel 0', I0, Q0"
+        },
+        {
+          "line": 92,
+          "text": "    };"
+        },
+        {
+          "line": 93,
+          "text": ""
+        },
+        {
+          "line": 94,
+          "text": "% 生成复信号"
+        },
+        {
+          "line": 95,
+          "text": "iq_signals = struct(..."
+        },
+        {
+          "line": 96,
+          "text": "    'Channel3', I3 + 1j * Q3, ..."
+        },
+        {
+          "line": 97,
+          "text": "    'Channel2', I2 + 1j * Q2, ..."
+        },
+        {
+          "line": 98,
+          "text": "    'Channel1', I1 + 1j * Q1, ..."
+        },
+        {
+          "line": 99,
+          "text": "    'Channel0', I0 + 1j * Q0);"
+        }
+      ]
+    },
+    {
+      "path": "/media/troy/移动/实测数据/G使用/ProcessSignal/h407_rfss_iq.m",
+      "file_sha256": "a480186389f300b094a65d57d7beeca0d4f00ba04845259bf00a77832890c4fb",
+      "line_basis": "decoded source lines",
+      "excerpts": [
+        {
+          "line": 6,
+          "text": "% 配置"
+        },
+        {
+          "line": 7,
+          "text": "file_name = '/home/logicrf/Desktop/recv/RFDA_LFM_34_f10Mhz_b10Mhz_0.bin'; % 文件名"
+        },
+        {
+          "line": 8,
+          "text": "% num_samples = 8192; % 样本数量"
+        },
+        {
+          "line": 9,
+          "text": "num_samples = 20000; % 样本数量"
+        },
+        {
+          "line": 10,
+          "text": "samples_per_group = 8; % 每组包含 8 个样本 (Q3, I3, Q2, I2, Q1, I1, Q0, I0)"
+        },
+        {
+          "line": 11,
+          "text": "% 打开文件读取"
+        },
+        {
+          "line": 12,
+          "text": "disp('开始读取文件...');"
+        },
+        {
+          "line": 13,
+          "text": "fid = fopen(file_name, 'rb');"
+        },
+        {
+          "line": 14,
+          "text": "if fid == -1"
+        },
+        {
+          "line": 15,
+          "text": "    error('文件打开失败，请检查路径和文件名。');"
+        },
+        {
+          "line": 16,
+          "text": "end"
+        },
+        {
+          "line": 17,
+          "text": ""
+        },
+        {
+          "line": 18,
+          "text": "% 读取数据"
+        },
+        {
+          "line": 19,
+          "text": "total_data_points = num_samples * samples_per_group;"
+        },
+        {
+          "line": 20,
+          "text": "data = fread(fid, total_data_points, 'int16'); % 读取所有数据为 int16"
+        },
+        {
+          "line": 28,
+          "text": "% 重塑数据为 8 列格式，每列对应一个通道"
+        },
+        {
+          "line": 29,
+          "text": "data = mag2db(data/max(data));"
+        },
+        {
+          "line": 30,
+          "text": "data = reshape(data, samples_per_group, []).';"
+        },
+        {
+          "line": 31,
+          "text": ""
+        },
+        {
+          "line": 32,
+          "text": "% 提取通道数据"
+        },
+        {
+          "line": 33,
+          "text": "Q3 = data(:, 1); I3 = data(:, 2);"
+        },
+        {
+          "line": 34,
+          "text": "Q2 = data(:, 3); I2 = data(:, 4);"
+        },
+        {
+          "line": 35,
+          "text": "Q1 = data(:, 5); I1 = data(:, 6);"
+        },
+        {
+          "line": 36,
+          "text": "Q0 = data(:, 7); I0 = data(:, 8);"
+        }
+      ]
+    },
+    {
+      "path": "/media/troy/移动/实测数据/G使用/ProcessSignal/h407_rfss_fft.m",
+      "file_sha256": "86e5130a35883ca4bb81f42958e64d07244a93366e2f4255faa66dcdbead460a",
+      "line_basis": "decoded source lines",
+      "excerpts": [
+        {
+          "line": 7,
+          "text": "file_name = '/home/logicrf/Desktop/data/recv/RPA_35_n20_0_20241213114306_0165.bin'; % 文件名 % 文件名"
+        },
+        {
+          "line": 8,
+          "text": "file_size = 2 * 1024 * 1024 * 1024; % 文件大小 2GB"
+        },
+        {
+          "line": 9,
+          "text": "sample_format = 'int16'; % 每组数据包含 8 个 int16（Q3, I3, Q2, I2, Q1, I1, Q0, I0）"
+        },
+        {
+          "line": 10,
+          "text": "% num_samples = 8192; % 样本数量，理论上有134217728个数据"
+        },
+        {
+          "line": 11,
+          "text": "num_samples = 20000;"
+        },
+        {
+          "line": 12,
+          "text": "samples_per_group = 8; % 每组包含 8 个样本"
+        },
+        {
+          "line": 13,
+          "text": "total_data_points = num_samples * samples_per_group; % 总数据点数"
+        },
+        {
+          "line": 14,
+          "text": ""
+        },
+        {
+          "line": 15,
+          "text": "% 参数设置"
+        },
+        {
+          "line": 16,
+          "text": "f_center = 0e9; % 中心频率 3000 MHz"
+        },
+        {
+          "line": 17,
+          "text": "f_sampling = 5e9; % 原始采样率 5 GHz"
+        },
+        {
+          "line": 18,
+          "text": "decimation_factor = 40; % 抽取倍率"
+        },
+        {
+          "line": 19,
+          "text": "f_sampling_new = f_sampling / decimation_factor; % 抽取后的采样率 125 MHz"
+        },
+        {
+          "line": 20,
+          "text": ""
+        }
+      ]
+    },
+    {
+      "path": "/media/troy/移动/实测数据/G使用/MeasurementError/processAngleData1.mlx",
+      "file_sha256": "be43f4d7583b99c1bf7bde1bbdd706d8c4964774c7597017c846f483d5d4991d",
+      "line_basis": "XML itertext virtual lines",
+      "excerpts": [
+        {
+          "line": 7,
+          "text": "file_name = \"E:\\data\\RPA_SF_34_0.bin\""
+        },
+        {
+          "line": 8,
+          "text": "% file_name = '/home/logicrf/Desktop/data/recv/npa_sf_34_0.bin'; % 文件名"
+        },
+        {
+          "line": 9,
+          "text": "% file_name = '/home/logicrf/Desktop/data/recv/RFDA_SF_34_f10Mhz_b10Mhz_channel_5-8_0.bin'; % 文件名"
+        },
+        {
+          "line": 10,
+          "text": "signalType = 0; % 信号类型：0：雷达，1：干扰，2：通信，3：敌我识别"
+        },
+        {
+          "line": 11,
+          "text": "hasRF = true; % 是否采用射频隐身"
+        },
+        {
+          "line": 12,
+          "text": "baseSignal = 0; % 基带信号类型，0：单载频，1：LFM"
+        },
+        {
+          "line": 13,
+          "text": "realAngle = -15;"
+        },
+        {
+          "line": 14,
+          "text": "% theta = num2str(20);"
+        },
+        {
+          "line": 15,
+          "text": ""
+        },
+        {
+          "line": 16,
+          "text": "% 发射信号参数"
+        },
+        {
+          "line": 17,
+          "text": "f0 = 34e9; % 载波频率，Hz"
+        },
+        {
+          "line": 18,
+          "text": "requiredPulse = 500; % 需要的脉冲数量start"
+        },
+        {
+          "line": 19,
+          "text": "searchPulse = 600; % 用于提取脉冲的数量"
+        },
+        {
+          "line": 20,
+          "text": "c = 3e8; % 光速，m"
+        },
+        {
+          "line": 21,
+          "text": "fc = 0e6; % 中频频率，Hz"
+        },
+        {
+          "line": 22,
+          "text": "fm = f0 - fc; % 混频频率"
+        },
+        {
+          "line": 23,
+          "text": "duration = 4e-6; % 脉冲宽度，s"
+        },
+        {
+          "line": 24,
+          "text": "if signalType == 1"
+        },
+        {
+          "line": 25,
+          "text": "    duration = 20e-6;"
+        },
+        {
+          "line": 26,
+          "text": "end"
+        },
+        {
+          "line": 27,
+          "text": "bandWidth = 5e6; % iq_file带宽，Hz"
+        },
+        {
+          "line": 28,
+          "text": "fs = 125e6; % 采样频率，Hz"
+        },
+        {
+          "line": 29,
+          "text": "M = 8; % 发射阵元个数tableFileName"
+        },
+        {
+          "line": 65,
+          "text": "ratio = 0.00;"
+        },
+        {
+          "line": 66,
+          "text": "deltaF = 0.1e6; % 频偏da = c / f0; % 波长，m"
+        },
+        {
+          "line": 67,
+          "text": "N = 4; % 接收通道数目"
+        },
+        {
+          "line": 68,
+          "text": "prf = 2500; % 脉冲重复频率"
+        },
+        {
+          "line": 69,
+          "text": "pri = 1/prf;"
+        },
+        {
+          "line": 70,
+          "text": "pri = 100e-6;"
+        },
+        {
+          "line": 71,
+          "text": "lenInterval = floor(pri*fs); % 一个脉RFDA_LFM_34_channel_all_5Mhz_5Mhz_n10_0冲重复周期的采样点数"
+        },
+        {
+          "line": 72,
+          "text": "k = bandWidth/duration;"
+        },
+        {
+          "line": 73,
+          "text": "lambdaFDA = c / (f0+deltaF*(M-1)/2);"
+        },
+        {
+          "line": 74,
+          "text": "transTheta = deg2rad(0);"
+        },
+        {
+          "line": 75,
+          "text": "Ts = 1 / fs; % 采样间隔，s"
+        },
+        {
+          "line": 76,
+          "text": "t = (0: Ts: duration*(1-2*ratio)).';"
+        },
+        {
+          "line": 77,
+          "text": "lenT = length(t); % 脉冲宽度的采样点数"
+        },
+        {
+          "line": 78,
+          "text": "if baseSignal == 0"
+        },
+        {
+          "line": 79,
+          "text": "    refSignal = @(t) exp(1i*2*pi*fc*t); % 单频信号"
+        },
+        {
+          "line": 80,
+          "text": "elseif baseSignal == 1"
+        },
+        {
+          "line": 81,
+          "text": "    refSignal = @(t) exp(-1i*pi*k*(t-duration/2).^2);"
+        },
+        {
+          "line": 205,
+          "text": "tableFileName = './data/angel_table.mat';"
+        },
+        {
+          "line": 206,
+          "text": "if ~isfile(tableFileName)"
+        },
+        {
+          "line": 207,
+          "text": "    % 提取一个脉冲"
+        },
+        {
+          "line": 208,
+          "text": "    F1 = testSignal(index: index + lenT - 1);"
+        },
+        {
+          "line": 209,
+          "text": "    F2 = iq_signals.Channel1(index: index + lenT - 1);plot(dBPow);"
+        },
+        {
+          "line": 210,
+          "text": "% hold on"
+        },
+        {
+          "line": 211,
+          "text": "    F3 = iq_signals.Channel2(index: index + lenT - 1);"
+        },
+        {
+          "line": 212,
+          "text": "    F4 = iq_signals.Channel3(index: index + lenT - 1);"
+        },
+        {
+          "line": 213,
+          "text": "    % 调整相位差"
+        },
+        {
+          "line": 214,
+          "text": "    diffPhase1 = -angle(dot(F1, F2));"
+        },
+        {
+          "line": 215,
+          "text": "    diffPhase2 = -angle(dot(F1, F3));"
+        },
+        {
+          "line": 216,
+          "text": "    diffPhase3 = -angle(dot(F1, F4));"
+        },
+        {
+          "line": 217,
+          "text": "    angleTable = struct(key, [diffPhase1; diffPhase2; diffPhase3]);"
+        },
+        {
+          "line": 218,
+          "text": "    save(tableFileName, 'angleTable'); % 存储信号数据angleTable"
+        },
+        {
+          "line": 219,
+          "text": "else"
+        },
+        {
+          "line": 220,
+          "text": "    angleTable = load(tableFileName).angleTable;"
+        },
+        {
+          "line": 221,
+          "text": ""
+        },
+        {
+          "line": 222,
+          "text": "    load(tableFileName).angleTable;"
+        },
+        {
+          "line": 223,
+          "text": "    if isfield(angleTable, key)"
+        },
+        {
+          "line": 224,
+          "text": "        diffPhase = angleTable.(key);"
+        },
+        {
+          "line": 225,
+          "text": "        diffPhase1 = diffPhase(1);"
+        },
+        {
+          "line": 226,
+          "text": "        diffPhase2 = diffPhase(2);"
+        },
+        {
+          "line": 227,
+          "text": "        diffPhase3 = diffPhase(3);"
+        },
+        {
+          "line": 228,
+          "text": "    else"
+        },
+        {
+          "line": 229,
+          "text": "        % 提取一个脉冲"
+        },
+        {
+          "line": 230,
+          "text": "        F1 = testSignal(index: index + lenT - 1);"
+        },
+        {
+          "line": 231,
+          "text": "        F2 = iq_signals.Channel1(index: index + lenT - 1);"
+        },
+        {
+          "line": 232,
+          "text": "        F3 = iq_signals.Channel2(index: index + lenT - 1);"
+        },
+        {
+          "line": 233,
+          "text": "        F4 = iq_signals.Channel3(index: index + lenT - 1);"
+        },
+        {
+          "line": 234,
+          "text": "        % 调整相位差"
+        },
+        {
+          "line": 235,
+          "text": "        diffPhase1 = -angle(dot(F1, F2));"
+        },
+        {
+          "line": 236,
+          "text": "        diffPhase2 = -angle(dot(F1, F3));"
+        },
+        {
+          "line": 237,
+          "text": "        diffPhase3 = -angle(dot(F1, F4));"
+        },
+        {
+          "line": 238,
+          "text": "        angleTable.(key) = [diffPhase1; diffPhase2; diffPhase3];"
+        },
+        {
+          "line": 239,
+          "text": "        save(tableFileName, 'angleTable');"
+        },
+        {
+          "line": 240,
+          "text": "    end"
+        },
+        {
+          "line": 241,
+          "text": "end"
+        },
+        {
+          "line": 242,
+          "text": "% 利用相位差矫正信号35_0"
+        },
+        {
+          "line": 243,
+          "text": "iq_signals.Channel1 = iq_signals.Channel1 * exp(1i*diffPhase1);"
+        },
+        {
+          "line": 244,
+          "text": "iq_signals.Channel2 = iq_signals.Channel2 * exp(1i*diffPhase2);"
+        },
+        {
+          "line": 245,
+          "text": "iq_signals.Channel3 = iq_signals.Channel3 * exp(1i*diffPhase3);"
+        }
+      ]
+    },
+    {
+      "path": "/media/troy/移动/笔记本的重要数据/成电数据/30号数据/1546/DataofADSB.m",
+      "file_sha256": "08b613ed3c38a6ac8a415e92ee41aaea87abf943bc1dbd40ddc77ddb032eaa88",
+      "line_basis": "decoded source lines",
+      "excerpts": [
+        {
+          "line": 1,
+          "text": "c = 3e8;"
+        },
+        {
+          "line": 2,
+          "text": "output = GeoToEarth(ads.');"
+        },
+        {
+          "line": 3,
+          "text": "transm = GeoToEarth([114.3269 ;38.4175; 190]);"
+        },
+        {
+          "line": 4,
+          "text": "rec = GeoToEarth([114.3251 ;38.4212; 190]);"
+        },
+        {
+          "line": 5,
+          "text": "for i = 1 : length(output)"
+        },
+        {
+          "line": 6,
+          "text": "    A = (output - transm).';"
+        },
+        {
+          "line": 7,
+          "text": "    B = (output - rec).';"
+        },
+        {
+          "line": 8,
+          "text": "    range(i,1) = norm(A(i,:))/1000+norm(B(i,:))/1000;"
+        },
+        {
+          "line": 9,
+          "text": "end"
+        },
+        {
+          "line": 10,
+          "text": "figure;plot(ads(:,1) , ads(:,2));"
+        },
+        {
+          "line": 11,
+          "text": "figure;plot(range*1e3*1/c*1e6)"
+        },
+        {
+          "line": 12,
+          "text": "xlabel('采样点');ylabel('时差[us]');grid on;"
+        },
+        {
+          "line": 13,
+          "text": ""
+        },
+        {
+          "line": 14,
+          "text": "%figure;plot(ra*2/c*1e6)"
+        },
+        {
+          "line": 15,
+          "text": ""
+        },
+        {
+          "line": 16,
+          "text": "figure;plot((1:length(target_range))*0.304,target_range/c*1e6);grid on;"
+        },
+        {
+          "line": 17,
+          "text": "xlabel('时间[s]');ylabel('时差[us]');"
+        },
+        {
+          "line": 18,
+          "text": "figure;plot((1:length(target_Doppler))*0.304,target_Doppler);grid on;"
+        },
+        {
+          "line": 19,
+          "text": "xlabel('时间[s]');ylabel('频率[Hz]');"
+        }
+      ]
+    },
+    {
+      "path": "/media/troy/移动/笔记本的重要数据/成电数据/30号数据/uestc_offline/uestc_app/uestc_app.mlapp",
+      "line_basis": "XML itertext virtual lines",
+      "excerpts": [
+        {
+          "line": 1207,
+          "text": "% 1：方便脉冲压缩的数据块 data_ch1_prt"
+        },
+        {
+          "line": 1208,
+          "text": "% 2：方便检测的数据数据块 （一个PRT的多个通道） data_ch1_prt data_ch2_prt ... 归成一个矩阵"
+        },
+        {
+          "line": 1209,
+          "text": "%"
+        },
+        {
+          "line": 1210,
+          "text": ""
+        },
+        {
+          "line": 1211,
+          "text": ""
+        },
+        {
+          "line": 1212,
+          "text": ""
+        },
+        {
+          "line": 1213,
+          "text": ""
+        },
+        {
+          "line": 1214,
+          "text": ""
+        },
+        {
+          "line": 1215,
+          "text": "%% 数据处理"
+        },
+        {
+          "line": 1216,
+          "text": "data_ch2 = zeros(FRAME_LENGTH, frame_num);"
+        },
+        {
+          "line": 1217,
+          "text": "data_ch1 = zeros(FRAME_LENGTH, frame_num);"
+        },
+        {
+          "line": 1218,
+          "text": "for col = 1:frame_num"
+        },
+        {
+          "line": 1219,
+          "text": "    for i = 1:FRAME_LENGTH"
+        },
+        {
+          "line": 1220,
+          "text": "        data_ch1(i,col) = data(1 + (i-1)*CHANNEL_NUM,col);"
+        },
+        {
+          "line": 1221,
+          "text": "        data_ch2(i,col) = data(2 + (i-1)*CHANNEL_NUM,col);"
+        },
+        {
+          "line": 1222,
+          "text": "    end"
+        },
+        {
+          "line": 1293,
+          "text": "clear sr_ch2 sr_ch1"
+        },
+        {
+          "line": 1294,
+          "text": "%% 通道2去直达波"
+        },
+        {
+          "line": 1295,
+          "text": "disp('扣掉直达波（置0） .....')"
+        },
+        {
+          "line": 1296,
+          "text": ""
+        },
+        {
+          "line": 1297,
+          "text": ""
+        },
+        {
+          "line": 1298,
+          "text": "data_matrix_ch2(:, 1:begin_drop_point) = 0;"
+        },
+        {
+          "line": 1299,
+          "text": "%% 算法 脉冲维FFT"
+        },
+        {
+          "line": 1300,
+          "text": "% 脉冲维FFT"
+        },
+        {
+          "line": 1301,
+          "text": "signal_freq = fft(  ifft(  conj(fft(data_matrix_ch1.')) .* (fft(data_matrix_ch2.'))  ), [],  2);"
+        },
+        {
+          "line": 1302,
+          "text": "signal_freq_before = signal_freq;"
+        },
+        {
+          "line": 1303,
+          "text": ""
+        }
+      ]
+    }
+  ],
+  "documents": [
+    {
+      "path": "/media/troy/移动/笔记本的重要数据/成电数据/2.试验试验总体方案.docx",
+      "paragraph_basis": "word/document.xml w:p elements, 1-based",
+      "excerpts": [
+        {
+          "paragraph": 49,
+          "text": "星载外辐射源雷达是一种利用星载合成孔径雷达（Synthetic Aperture Radar, SAR）卫星作为照射源、接收平台放置在地面或舰载平台的被动雷达系统。与传统基于导航卫星、电视广播卫星或通讯卫星的外辐射源雷达相比，基于星载SAR卫星的外辐射源雷达具有辐射功率大、散射回波强和探测目标距离远等特点。1.完成了反射面馈源阵天线的安装、调试、通道校准和波束合成。"
+        },
+        {
+          "paragraph": 50,
+          "text": "2.搭建了外辐射雷达试验系统（试验系统由馈源阵天线、直达波天线、多通道接收机、多通道采集存储设备、高性能时间频率源和高性能计算机等组成），完成了试验系统的安装、调试和联试；目前试验系统能够正常工作。"
+        },
+        {
+          "paragraph": 51,
+          "text": "3.针对不同距离、不同方位角和俯仰角的民航飞机目标，利用外辐射雷达试验系统采集了大量的试验数据，并对试验数据进行了分析和处理，获得了不同距离飞机目标的时差和频差信息。"
+        },
+        {
+          "paragraph": 58,
+          "text": "试验系统由馈源阵天线、直达波天线、多通道接收机、多通道采集存储设备、高性能时间频率源和高性能计算机等组成"
+        },
+        {
+          "paragraph": 63,
+          "text": "项目组针对不同距离的民航飞机目标，利用外辐射雷达试验系统采集了大量的试验数据，提取了不同距离飞机目标的时差和频差曲线。"
+        },
+        {
+          "paragraph": 67,
+          "text": "载波频率：1.36 GHz "
+        },
+        {
+          "paragraph": 68,
+          "text": "信号脉宽：40us"
+        },
+        {
+          "paragraph": 69,
+          "text": "信号PRT：300us"
+        },
+        {
+          "paragraph": 70,
+          "text": "信号带宽：20MHz"
+        },
+        {
+          "paragraph": 71,
+          "text": "信号类型：线性调频信号"
+        },
+        {
+          "paragraph": 84,
+          "text": "载波频率：1.36 GHz "
+        },
+        {
+          "paragraph": 85,
+          "text": "信号脉宽：80us"
+        },
+        {
+          "paragraph": 86,
+          "text": "信号PRT：400us"
+        },
+        {
+          "paragraph": 87,
+          "text": "信号带宽：10MHz"
+        },
+        {
+          "paragraph": 88,
+          "text": "信号类型：线性调频信号"
+        },
+        {
+          "paragraph": 101,
+          "text": "载波频率：1.36 GHz "
+        },
+        {
+          "paragraph": 102,
+          "text": "信号脉宽：300us"
+        },
+        {
+          "paragraph": 103,
+          "text": "信号PRT：1000us"
+        },
+        {
+          "paragraph": 104,
+          "text": "信号带宽：10MHz"
+        },
+        {
+          "paragraph": 105,
+          "text": "信号类型：QPSK信号"
+        },
+        {
+          "paragraph": 118,
+          "text": "载波频率：1.36 GHz "
+        },
+        {
+          "paragraph": 119,
+          "text": "信号脉宽：200us"
+        },
+        {
+          "paragraph": 120,
+          "text": "信号PRT：900us"
+        },
+        {
+          "paragraph": 121,
+          "text": "信号带宽：10MHz"
+        },
+        {
+          "paragraph": 122,
+          "text": "信号类型：线性调频信号"
+        },
+        {
+          "paragraph": 135,
+          "text": "载波频率：1.36 GHz "
+        },
+        {
+          "paragraph": 136,
+          "text": "信号脉宽：300us"
+        },
+        {
+          "paragraph": 137,
+          "text": "信号PRT：1000us"
+        },
+        {
+          "paragraph": 138,
+          "text": "信号带宽：10MHz"
+        },
+        {
+          "paragraph": 139,
+          "text": "信号类型：QPSK信号"
+        },
+        {
+          "paragraph": 152,
+          "text": "载波频率：1.36 GHz "
+        },
+        {
+          "paragraph": 153,
+          "text": "信号脉宽：300us"
+        },
+        {
+          "paragraph": 154,
+          "text": "信号PRT：1000us"
+        },
+        {
+          "paragraph": 155,
+          "text": "信号带宽：10MHz"
+        },
+        {
+          "paragraph": 156,
+          "text": "信号类型：QPSK信号"
+        },
+        {
+          "paragraph": 169,
+          "text": "载波频率：1.36 GHz "
+        },
+        {
+          "paragraph": 170,
+          "text": "信号脉宽：300us"
+        },
+        {
+          "paragraph": 171,
+          "text": "信号PRT：1000us"
+        },
+        {
+          "paragraph": 172,
+          "text": "信号带宽：10MHz"
+        },
+        {
+          "paragraph": 173,
+          "text": "信号类型：QPSK信号"
+        },
+        {
+          "paragraph": 186,
+          "text": "载波频率：1.36 GHz "
+        },
+        {
+          "paragraph": 187,
+          "text": "信号脉宽：200us"
+        },
+        {
+          "paragraph": 188,
+          "text": "信号PRT：900us"
+        },
+        {
+          "paragraph": 189,
+          "text": "信号带宽：10MHz"
+        },
+        {
+          "paragraph": 190,
+          "text": "信号类型：QPSK信号"
+        },
+        {
+          "paragraph": 203,
+          "text": "载波频率：1.36 GHz "
+        },
+        {
+          "paragraph": 204,
+          "text": "信号脉宽：200us"
+        },
+        {
+          "paragraph": 205,
+          "text": "信号PRT：900us"
+        },
+        {
+          "paragraph": 206,
+          "text": "信号带宽：10MHz"
+        },
+        {
+          "paragraph": 207,
+          "text": "信号类型：QPSK信号"
+        },
+        {
+          "paragraph": 220,
+          "text": "载波频率：1.36 GHz "
+        },
+        {
+          "paragraph": 221,
+          "text": "信号脉宽：400us"
+        },
+        {
+          "paragraph": 222,
+          "text": "信号PRT：1200us"
+        },
+        {
+          "paragraph": 223,
+          "text": "信号带宽：20MHz"
+        },
+        {
+          "paragraph": 224,
+          "text": "信号类型：QPSK信号"
+        }
+      ]
+    },
+    {
+      "path": "/media/troy/移动/实测数据/外场试验报告/外场试验报告.docx",
+      "paragraph_basis": "word/document.xml w:p elements, 1-based",
+      "excerpts": [
+        {
+          "paragraph": 34,
+          "text": "构建了外辐射源雷达试验系统。试验系统由馈源阵天线、直达波天线、多通道接收机、多通道采集存储设备、高性能时间频率源和高性能计算机等组成。"
+        },
+        {
+          "paragraph": 35,
+          "text": "针对不同距离的民航飞机目标，利用外辐射雷达试验系统采集了大量的试验数据，并对试验数据进行了分析和处理，获得了不同距离飞机目标的时差信息和频差信息。进一步，利用ADS-B设备提供的飞机目标位置信息可以计算真实的时差信息,这样能够有效验证时差信息提取的正确性。"
+        },
+        {
+          "paragraph": 41,
+          "text": "试验系统由馈源阵天线、直达波天线、多通道接收机、多通道采集存储设备、高性能时间频率源和高性能计算机等组成,如下图所示:"
+        },
+        {
+          "paragraph": 46,
+          "text": "有源射频综合系统原理样机工作频段试验的工作参数如下：发射单频脉冲信号，频率33GHz~35GHz，脉冲宽度4us，脉冲重复周期100us。"
+        },
+        {
+          "paragraph": 47,
+          "text": "对有源射频综合系统原理样机发射信号的工作频段进行试验，原理样机位于无源探测系统阵面法线0°方向，距离约为100m。利用频相一体化射频隐身演示验证软件对采集的数据进行信号处理。"
+        },
+        {
+          "paragraph": 57,
+          "text": "无源探测系统提取的34GHz单频信号的IQ波形图和频域波形图分别如下图所示："
+        },
+        {
+          "paragraph": 62,
+          "text": "图4-3 34GHz单频信号的IQ波形图"
+        },
+        {
+          "paragraph": 63,
+          "text": "图4-4 34GHz单频信号的频域图"
+        },
+        {
+          "paragraph": 75,
+          "text": "有源射频综合系统原理样机调控维度试验的工作参数如下：发射LFM信号,频率34GHz,脉冲宽度4us,信号带宽5MHz，脉冲重复周期100us，通道数8。"
+        },
+        {
+          "paragraph": 76,
+          "text": "频域射频隐身参数：a.采用射频隐身：阵元频偏1MHz；b.未采用射频隐身：阵元频偏0Hz"
+        },
+        {
+          "paragraph": 77,
+          "text": "空域射频隐身参数：a.采用射频隐身：阵元频偏1MHz,通道数4；b.未采用射频隐身：阵元频偏0Hz，通道数4；"
+        },
+        {
+          "paragraph": 78,
+          "text": "波形域射频隐身参数：a.采用射频隐身：Costas编码波形；b.未采用射频隐身：阵元频偏0Hz，线性调频信号；"
+        },
+        {
+          "paragraph": 79,
+          "text": "能量域射频隐身参数：a.采用射频隐身：阵元频偏1MHz，每个通道功率下降3dB；b.未采用射频隐身：阵元频偏0Hz，每个通道功率下降3dB。 "
+        },
+        {
+          "paragraph": 80,
+          "text": "对有源射频综合系统原理样机射频隐身调控维度进行试验，原理样机位于无源探测系统阵面法线0°方向，距离约为100m。利用频相一体化射频隐身演示验证软件对采集的数据进行信号处理、分析。"
+        },
+        {
+          "paragraph": 154,
+          "text": "有源射频综合系统原理样机截获概率试验的工作参数如下：发射LFM信号，频率34GHz，脉冲宽度4us，信号带宽10MHz，脉冲重复周期100us；采用射频隐身：频偏1MHz未采用射频隐身：频偏0Hz。"
+        },
+        {
+          "paragraph": 155,
+          "text": "对有源射频综合系统原理样机的截获概率进行试验，原理样机位于无源探测系统阵面法线0°方向，距离约为100m。利用频相一体化射频隐身演示验证软件对采集的数据进行信号处理、分析。"
+        },
+        {
+          "paragraph": 174,
+          "text": "有源射频综合系统原理样机测向误差试验的工作参数如下：发射LFM信号，频率34GHz，脉冲宽度4us，信号带宽10MHz，脉冲重复周期100us；采用射频隐身：频偏1MHz未采用射频隐身：频偏0Hz。"
+        },
+        {
+          "paragraph": 175,
+          "text": "对有源射频综合系统原理样机的测向误差进行试验，原理样机位于无源探测系统阵面法线-30°-30°方向内，距离约为100m。利用频相一体化射频隐身演示验证软件对采集的数据进行信号处理、分析。"
+        }
+      ]
+    },
+    {
+      "path": "/media/troy/移动/实测数据/外场试验报告/测试记录表.docx",
+      "paragraph_basis": "word/document.xml w:p elements, 1-based",
+      "excerpts": [
+        {
+          "paragraph": 20,
+          "text": "34GHz"
+        },
+        {
+          "paragraph": 60,
+          "text": "发射LFM信号,频率34GHz,脉冲宽度4us,信号带宽5MHz，脉冲重复周期100us，通道数8"
+        },
+        {
+          "paragraph": 61,
+          "text": "频域射频隐身参数：a.采用射频隐身：阵元频偏1MHz；b.未采用射频隐身：阵元频偏0Hz"
+        },
+        {
+          "paragraph": 62,
+          "text": "空域射频隐身参数：a.采用射频隐身：阵元频偏1MHz,通道数4；b.未采用射频隐身：阵元频偏0Hz，通道数4；"
+        },
+        {
+          "paragraph": 63,
+          "text": "波形域射频隐身参数：a.采用射频隐身：Costas编码波形；b.未采用射频隐身：阵元频偏0Hz，线性调频信号；"
+        },
+        {
+          "paragraph": 64,
+          "text": "能量域射频隐身参数：a.采用射频隐身：阵元频偏1MHz，每个通道功率下降3dB；b.未采用射频隐身：阵元频偏0Hz，每个通道功率下降3dB。"
+        },
+        {
+          "paragraph": 110,
+          "text": "发射LFM信号,频率34GHz,脉冲宽度4us,信号带宽10MHz，脉冲重复周期100us;"
+        },
+        {
+          "paragraph": 156,
+          "text": "发射LFM信号,频率34GHz,脉冲宽度4us,信号带宽10MHz，脉冲重复周期100us; "
+        }
+      ]
+    }
+  ],
+  "interpretation_limits": [
+    "Generic parent reports are not per-file capture logs.",
+    "Four ADC fields do not imply two IQ pairs.",
+    "FDA is a transmitter/array setting, not a waveform label."
+  ]
+}

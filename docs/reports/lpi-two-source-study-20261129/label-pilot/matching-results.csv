@@ -1,0 +1,9 @@
+id,time_us,trial_label,selected_output,lfm_iou,tp,fp,fn,verdict
+adc1546_ch0_100us,100,LFM,LFM 0.9617,0.8308932648624807,1,0,0,匹配
+adc1546_ch1_100us,100,LFM,LFM 0.9651,0.8371540096609815,1,0,0,匹配
+iq_pa0_ch0_100us,100,LFM,none,,0,0,1,漏检
+iq_pa0_ch0_20us,20,LFM,LFM 0.9329,0.8087548746528659,1,0,0,匹配
+iq_pa30_ch0_100us,100,LFM,none,,0,0,1,漏检
+iq_pa30_ch0_20us,20,LFM,LFM 0.9308,0.7793671963550022,1,0,0,匹配
+iq_sf_ch0_100us,100,unknown_SF,none,,,,,无五类输出
+iq_sf_ch0_20us,20,unknown_SF,BPSK 0.9389,,,,,未知类误接收

@@ -1,0 +1,1670 @@
+{
+  "date": "2026-11-29",
+  "scope": "bounded raw decoding, physical-grid rendering, and optional frozen-model smoke; no GT evaluation",
+  "python": "3.10.19 | packaged by conda-forge | (main, Jan 26 2026, 23:45:08) [GCC 14.3.0]",
+  "numpy": "2.2.6",
+  "scipy": "1.15.3",
+  "config_sha256": "0fbe275a8cd5a00f8691065c31e65b98767f0acb8d5ce18677b20bc0b8396792",
+  "renderer_sha256": "0d197cf79650837fc685ca81ac3a326df38b3e4c8d5b26dcd9440e2e908a201f",
+  "processing": {
+    "adc": "field 0 real -> subtract block mean -> exp(+j2pi60MHz t) -> symmetric 257-tap Kaiser8.6 FIR cutoff25MHz -> x3",
+    "iq": "I0+jQ0 from raw int16 -> resample24/5, Kaiser8.6",
+    "common": "100us complete windows, 600MHz, existing Spectrogram RMS/STFT/fixed dB, no image/frequency stretching",
+    "no_dc_removal_for_iq": true,
+    "no_pulse_compression": true,
+    "annotation_generated": false
+  },
+  "sources": [
+    {
+      "id": "adc1546",
+      "path": "/media/troy/移动/笔记本的重要数据/成电数据/30号数据/1546/prt200tp30bw20default20210730154622.dat",
+      "bytes": 27271364608,
+      "mtime_ns": 1627631199611914700,
+      "kind": "adc",
+      "assumed_fs_hz": 200000000.0,
+      "assumed_pri_s": 0.0002,
+      "blocks": [
+        {
+          "block": 0,
+          "read_offset": 545427280,
+          "read_bytes": 8388608,
+          "prefix_sha256": "bbbe38006f10c110f5a5913a98646f028476804c65406e828bcfd7a5aab99280",
+          "decoded_points": 1026000,
+          "duration_ms": 5.13,
+          "complete_frames": 57,
+          "first_header": {
+            "byte_offset": 545452688,
+            "counter": 61589,
+            "cpi_field": 32,
+            "header_bytes": 288,
+            "sample_fields": 4,
+            "bitwidth": 16,
+            "points_per_field": 18000
+          },
+          "last_header": {
+            "byte_offset": 553532816,
+            "counter": 61645,
+            "cpi_field": 32,
+            "header_bytes": 288,
+            "sample_fields": 4,
+            "bitwidth": 16,
+            "points_per_field": 18000
+          },
+          "field_std": [
+            913.277391494207,
+            1826.0591908538568,
+            3.3926360922351613,
+            3.2850671113266254
+          ],
+          "field_zero_fraction": [
+            0.003639376218323587,
+            0.0012241715399610136,
+            0.0,
+            0.0
+          ],
+          "field_rail_fraction": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "detected_envelope_peaks": 25,
+          "pulse_half_prominence_width_us": [
+            29.640252808150926,
+            29.64150313959057,
+            29.640773250600468,
+            29.641749340236128,
+            29.640435980083858,
+            29.64291386553974,
+            29.642073854779735,
+            29.65216236915381,
+            29.651664165722615,
+            29.65158675395069,
+            29.64976567073667,
+            29.65009979918046,
+            29.65033233795373,
+            29.651662365153896,
+            29.651411379650817,
+            29.65335157693946,
+            29.6537198343029,
+            29.652195867682458,
+            29.654697860467714,
+            29.65229383634054,
+            29.655359547151605,
+            29.656270233560935,
+            29.65679659497575,
+            29.656375409790197,
+            29.656185587334914
+          ],
+          "peak_intervals_us": [
+            200.075,
+            199.865,
+            200.0,
+            200.095,
+            199.955,
+            200.025,
+            199.98,
+            200.05,
+            199.935,
+            200.03,
+            200.005,
+            199.98499999999999,
+            200.07,
+            199.98,
+            199.92999999999998,
+            200.02,
+            199.995,
+            200.01500000000001,
+            200.04500000000002,
+            200.185,
+            199.76,
+            200.02,
+            199.98499999999999,
+            200.01500000000001
+          ],
+          "first_peak_ridge": {
+            "ridge_fit_r2": 0.9999735074775556,
+            "ridge_span_mhz": 17.3828125,
+            "ridge_slope_mhz_per_us": 0.666558450896376,
+            "method": "coarse strongest-bin STFT ridge; not occupied bandwidth or GT"
+          }
+        },
+        {
+          "block": 1,
+          "read_offset": 9544977600,
+          "read_bytes": 8388608,
+          "prefix_sha256": "20bc5cad610f90e306bb292e9ff087c61035bdfe70a166626bf2705fbc05dd9d",
+          "decoded_points": 1044000,
+          "duration_ms": 5.22,
+          "complete_frames": 58,
+          "first_header": {
+            "byte_offset": 9544983824,
+            "counter": 123961,
+            "cpi_field": 32,
+            "header_bytes": 288,
+            "sample_fields": 4,
+            "bitwidth": 16,
+            "points_per_field": 18000
+          },
+          "last_header": {
+            "byte_offset": 9553208240,
+            "counter": 124018,
+            "cpi_field": 32,
+            "header_bytes": 288,
+            "sample_fields": 4,
+            "bitwidth": 16,
+            "points_per_field": 18000
+          },
+          "field_std": [
+            907.6276963604588,
+            1809.9473619441255,
+            3.39029872532144,
+            3.282794274310368
+          ],
+          "field_zero_fraction": [
+            0.0037231800766283525,
+            0.0012231800766283525,
+            0.0,
+            0.0
+          ],
+          "field_rail_fraction": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "detected_envelope_peaks": 26,
+          "pulse_half_prominence_width_us": [
+            29.65289167341657,
+            29.65547724050426,
+            29.656245421493804,
+            29.652551183158064,
+            29.65772045510297,
+            29.655210971797935,
+            29.65378060891002,
+            29.65498505952826,
+            29.656520617205825,
+            29.65656270326668,
+            29.657437735530838,
+            29.65847810524952,
+            29.65806432634534,
+            29.661019543207367,
+            29.660672467941186,
+            29.658538285340764,
+            29.659966310390157,
+            29.652638966583183,
+            29.650208855154926,
+            29.64880890581815,
+            29.648154827349355,
+            29.649659187704092,
+            29.64903399847506,
+            29.646379189739818,
+            29.648968484231737,
+            29.64646167960367
+          ],
+          "peak_intervals_us": [
+            200.025,
+            199.995,
+            199.915,
+            200.035,
+            200.08499999999998,
+            199.95000000000002,
+            199.98499999999999,
+            199.995,
+            199.97,
+            200.04,
+            200.0,
+            199.98499999999999,
+            199.995,
+            200.055,
+            199.97,
+            200.01500000000001,
+            199.965,
+            199.975,
+            200.01,
+            200.06,
+            199.94000000000003,
+            200.065,
+            199.98,
+            199.98499999999999,
+            200.005
+          ],
+          "first_peak_ridge": {
+            "ridge_fit_r2": 0.9999732443771547,
+            "ridge_span_mhz": 17.4267578125,
+            "ridge_slope_mhz_per_us": 0.6665551069051556,
+            "method": "coarse strongest-bin STFT ridge; not occupied bandwidth or GT"
+          }
+        },
+        {
+          "block": 2,
+          "read_offset": 19089955216,
+          "read_bytes": 8388608,
+          "prefix_sha256": "76a1aeadf7d9997c5bf55e2767e0380d862e71e1379db2e630e2c45727cea054",
+          "decoded_points": 1026000,
+          "duration_ms": 5.13,
+          "complete_frames": 57,
+          "first_header": {
+            "byte_offset": 19090067888,
+            "counter": 190114,
+            "cpi_field": 32,
+            "header_bytes": 288,
+            "sample_fields": 4,
+            "bitwidth": 16,
+            "points_per_field": 18000
+          },
+          "last_header": {
+            "byte_offset": 19098148016,
+            "counter": 190170,
+            "cpi_field": 32,
+            "header_bytes": 288,
+            "sample_fields": 4,
+            "bitwidth": 16,
+            "points_per_field": 18000
+          },
+          "field_std": [
+            919.7185499628158,
+            1842.0618744447297,
+            3.391307611780355,
+            3.283211357424514
+          ],
+          "field_zero_fraction": [
+            0.0035584795321637426,
+            0.0012475633528265108,
+            0.0,
+            0.0
+          ],
+          "field_rail_fraction": [
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "detected_envelope_peaks": 25,
+          "pulse_half_prominence_width_us": [
+            29.640347657452196,
+            29.63941570653118,
+            29.63905738422487,
+            29.64119257362356,
+            29.640468178284646,
+            29.64053607377311,
+            29.64202610607739,
+            29.64321885210928,
+            29.64135671873548,
+            29.638805324688438,
+            29.628187563699903,
+            29.629928719130692,
+            29.630954990668688,
+            29.628298405822136,
+            29.627426723637036,
+            29.625431593929534,
+            29.629193018997903,
+            29.62457759426383,
+            29.629084117147723,
+            29.627427419249432,
+            29.628619157710926,
+            29.625790920883883,
+            29.626627032742835,
+            29.62697913711367,
+            29.62489993398718
+          ],
+          "peak_intervals_us": [
+            200.0,
+            199.98,
+            200.05,
+            199.98,
+            199.95000000000002,
+            200.01500000000001,
+            200.04500000000002,
+            199.94500000000002,
+            200.02,
+            199.98999999999998,
+            200.035,
+            199.98499999999999,
+            200.01,
+            200.005,
+            199.95000000000002,
+            200.01,
+            200.065,
+            199.955,
+            200.0,
+            199.98499999999999,
+            200.0,
+            200.02,
+            199.98999999999998,
+            200.04500000000002
+          ],
+          "first_peak_ridge": {
+            "ridge_fit_r2": 0.9999733636178142,
+            "ridge_span_mhz": 17.3828125,
+            "ridge_slope_mhz_per_us": 0.6665339963592193,
+            "method": "coarse strongest-bin STFT ridge; not occupied bandwidth or GT"
+          }
+        }
+      ]
+    },
+    {
+      "id": "iq_pa0",
+      "path": "/media/troy/移动/实测数据/20241215/全阵列/0deg/RPA_LFM_34_b5Mhz_0.bin",
+      "bytes": 2147483648,
+      "mtime_ns": 1734256100020642000,
+      "kind": "iq",
+      "assumed_fs_hz": 125000000.0,
+      "assumed_pri_s": 0.0001,
+      "blocks": [
+        {
+          "block": 0,
+          "read_offset": 214748352,
+          "read_bytes": 2097152,
+          "prefix_sha256": "8ef2dbf0bd159f37f3b37f74d4152abb65161ef88ccaea12616006924c58d358",
+          "decoded_points": 131072,
+          "duration_ms": 1.0485760000000002,
+          "complete_frames": 0,
+          "first_header": null,
+          "last_header": null,
+          "field_std": [
+            60.86911220027543,
+            60.60773069788917,
+            98.10600907620871,
+            97.83973761850255,
+            36.89474791204571,
+            36.55015676536737,
+            67.39104875874833,
+            67.37720489191953
+          ],
+          "field_zero_fraction": [
+            0.0070037841796875,
+            0.00690460205078125,
+            0.00438690185546875,
+            0.004058837890625,
+            0.013946533203125,
+            0.01369476318359375,
+            0.00653839111328125,
+            0.0060272216796875
+          ],
+          "field_rail_fraction": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "detected_envelope_peaks": 9,
+          "pulse_half_prominence_width_us": [
+            1.1001872549748368,
+            1.4711136690481508,
+            1.2653377611928154,
+            0.5789690515467083,
+            0.4413724193602102,
+            0.5830135985347442,
+            0.5620629140050151,
+            0.40476783642254305,
+            0.3699181726332754
+          ],
+          "peak_intervals_us": [
+            100.344,
+            100.096,
+            97.88799999999999,
+            101.66399999999999,
+            101.98400000000001,
+            98.728,
+            99.55199999999999,
+            98.112
+          ],
+          "first_peak_ridge": {
+            "ridge_fit_r2": 0.9150042029708155,
+            "ridge_span_mhz": 1.5319824218749998,
+            "ridge_slope_mhz_per_us": -2.8997435605615594,
+            "method": "coarse strongest-bin STFT ridge; not occupied bandwidth or GT"
+          }
+        },
+        {
+          "block": 1,
+          "read_offset": 1503238544,
+          "read_bytes": 2097152,
+          "prefix_sha256": "ca3841497e2b396c7bf055c31f13db95a4a1cd47ed37afb82ea9ff4da094a202",
+          "decoded_points": 131072,
+          "duration_ms": 1.0485760000000002,
+          "complete_frames": 0,
+          "first_header": null,
+          "last_header": null,
+          "field_std": [
+            60.69341839173504,
+            60.39990651099305,
+            98.32653910148292,
+            97.7005612021099,
+            36.24453856992912,
+            36.352980028870874,
+            66.96064849926837,
+            67.01871377415219
+          ],
+          "field_zero_fraction": [
+            0.00716400146484375,
+            0.006866455078125,
+            0.004119873046875,
+            0.0043182373046875,
+            0.01373291015625,
+            0.01277923583984375,
+            0.005950927734375,
+            0.00579071044921875
+          ],
+          "field_rail_fraction": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "detected_envelope_peaks": 10,
+          "pulse_half_prominence_width_us": [
+            2.4614475446237774,
+            0.651485924098728,
+            0.46900071189657316,
+            2.2218991655011195,
+            0.33226282120862743,
+            0.36631185649451803,
+            1.1548271898704114,
+            0.6436151949478081,
+            0.34565111104445534,
+            0.9257209810931235
+          ],
+          "peak_intervals_us": [
+            102.728,
+            96.58399999999999,
+            101.70400000000001,
+            100.92,
+            97.168,
+            100.008,
+            103.65599999999999,
+            99.016,
+            99.336
+          ],
+          "first_peak_ridge": {
+            "ridge_fit_r2": 0.9872734900260405,
+            "ridge_span_mhz": 4.266357421874999,
+            "ridge_slope_mhz_per_us": -2.476512876947076,
+            "method": "coarse strongest-bin STFT ridge; not occupied bandwidth or GT"
+          }
+        }
+      ]
+    },
+    {
+      "id": "iq_fda0",
+      "path": "/media/troy/移动/实测数据/20241215/全阵列/0deg/RFDA_LFM_34_b5Mhz_f1Mhz_0.bin",
+      "bytes": 2147483648,
+      "mtime_ns": 1734256181328642000,
+      "kind": "iq",
+      "assumed_fs_hz": 125000000.0,
+      "assumed_pri_s": 0.0001,
+      "blocks": [
+        {
+          "block": 0,
+          "read_offset": 214748352,
+          "read_bytes": 2097152,
+          "prefix_sha256": "438ff60ede0f0e1938270380d72c9b39d5fde45733367f675fae049019709af2",
+          "decoded_points": 131072,
+          "duration_ms": 1.0485760000000002,
+          "complete_frames": 0,
+          "first_header": null,
+          "last_header": null,
+          "field_std": [
+            61.11737796616204,
+            61.08162913151075,
+            95.89440235433977,
+            96.30045452359869,
+            32.80305296453069,
+            33.08740159985662,
+            65.77033096228841,
+            65.48064436123468
+          ],
+          "field_zero_fraction": [
+            0.00635528564453125,
+            0.00695037841796875,
+            0.0042724609375,
+            0.0042877197265625,
+            0.01291656494140625,
+            0.01358795166015625,
+            0.0062103271484375,
+            0.00604248046875
+          ],
+          "field_rail_fraction": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "detected_envelope_peaks": 10,
+          "pulse_half_prominence_width_us": [
+            0.2414656770953443,
+            0.2176515299277671,
+            0.2201594520076178,
+            0.23568580235773698,
+            0.22611743500316514,
+            0.24756166234763807,
+            0.24047616157808807,
+            0.22971421874314546,
+            0.2159914067259524,
+            0.24163264322886246
+          ],
+          "peak_intervals_us": [
+            99.0,
+            98.992,
+            100.968,
+            99.072,
+            99.984,
+            101.03999999999999,
+            99.97600000000001,
+            100.952,
+            99.024
+          ],
+          "first_peak_ridge": null
+        },
+        {
+          "block": 1,
+          "read_offset": 1503238544,
+          "read_bytes": 2097152,
+          "prefix_sha256": "4e775e7af4ed85a97ac0287c82cc42be31ebd26fc7319aacee2d0166edd7a32d",
+          "decoded_points": 131072,
+          "duration_ms": 1.0485760000000002,
+          "complete_frames": 0,
+          "first_header": null,
+          "last_header": null,
+          "field_std": [
+            60.58815726407213,
+            60.685314083349674,
+            95.7977020274394,
+            96.30260420224785,
+            33.32070172898079,
+            33.260953491688184,
+            65.83772238020126,
+            66.12218067397994
+          ],
+          "field_zero_fraction": [
+            0.0067138671875,
+            0.00685882568359375,
+            0.00455474853515625,
+            0.0043182373046875,
+            0.0130157470703125,
+            0.01342010498046875,
+            0.006072998046875,
+            0.00646209716796875
+          ],
+          "field_rail_fraction": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "detected_envelope_peaks": 9,
+          "pulse_half_prominence_width_us": [
+            0.22446046706658673,
+            0.20634648265628494,
+            0.21694126911449713,
+            0.2073644529437879,
+            0.2652772023123689,
+            0.24844654637214258,
+            0.23421240066143217,
+            0.2169433270181762,
+            0.22679388647759333
+          ],
+          "peak_intervals_us": [
+            100.984,
+            100.024,
+            101.968,
+            97.01599999999999,
+            100.488,
+            101.52799999999999,
+            98.032,
+            103.032
+          ],
+          "first_peak_ridge": null
+        }
+      ]
+    },
+    {
+      "id": "iq_fda10",
+      "path": "/media/troy/移动/实测数据/20241215/RFDA_LFM_34_f10Mhz_b10Mhz_0.bin",
+      "bytes": 2147483648,
+      "mtime_ns": 1734158316718585000,
+      "kind": "iq",
+      "assumed_fs_hz": 125000000.0,
+      "assumed_pri_s": 0.0001,
+      "blocks": [
+        {
+          "block": 0,
+          "read_offset": 214748352,
+          "read_bytes": 2097152,
+          "prefix_sha256": "0a69df3f9ff499f3d5f29daf30a8f2f377f9cf5954f97f4c3762525cf5d27d21",
+          "decoded_points": 131072,
+          "duration_ms": 1.0485760000000002,
+          "complete_frames": 0,
+          "first_header": null,
+          "last_header": null,
+          "field_std": [
+            2105.027295599035,
+            2115.9606216715765,
+            2093.9777726410953,
+            2104.491170382689,
+            2250.00805255998,
+            2244.3373104099105,
+            2024.005466338699,
+            2014.1305594447065
+          ],
+          "field_zero_fraction": [
+            0.00202178955078125,
+            0.0018310546875,
+            0.0020599365234375,
+            0.00200653076171875,
+            0.001983642578125,
+            0.00196075439453125,
+            0.00255584716796875,
+            0.00212860107421875
+          ],
+          "field_rail_fraction": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "detected_envelope_peaks": 10,
+          "pulse_half_prominence_width_us": [
+            3.924300941292073,
+            3.9243840787780644,
+            3.9254204036490994,
+            3.92894512866647,
+            3.920245216077019,
+            3.9495344368073857,
+            3.9236258938420794,
+            3.948547350094537,
+            3.921611103687319,
+            3.9467181354271013
+          ],
+          "peak_intervals_us": [
+            99.84,
+            101.328,
+            98.67200000000001,
+            100.14399999999999,
+            99.81599999999999,
+            100.19200000000001,
+            99.808,
+            100.088,
+            101.176
+          ],
+          "first_peak_ridge": {
+            "ridge_fit_r2": 0.002390724226797314,
+            "ridge_span_mhz": 9.030151367187498,
+            "ridge_slope_mhz_per_us": -0.15193628086219169,
+            "method": "coarse strongest-bin STFT ridge; not occupied bandwidth or GT"
+          }
+        },
+        {
+          "block": 1,
+          "read_offset": 1503238544,
+          "read_bytes": 2097152,
+          "prefix_sha256": "43a44c262eb55af5a27e69801241e515fe499c2f7ed3ed79312d940975ee70d8",
+          "decoded_points": 131072,
+          "duration_ms": 1.0485760000000002,
+          "complete_frames": 0,
+          "first_header": null,
+          "last_header": null,
+          "field_std": [
+            2189.9005350175194,
+            2204.9008142265993,
+            2187.1335033286177,
+            2201.43818132021,
+            2342.10259017203,
+            2346.6135878127575,
+            2116.5977891535067,
+            2109.4369343854287
+          ],
+          "field_zero_fraction": [
+            0.00180816650390625,
+            0.00205230712890625,
+            0.0020599365234375,
+            0.001922607421875,
+            0.00200653076171875,
+            0.00196075439453125,
+            0.00217437744140625,
+            0.00215911865234375
+          ],
+          "field_rail_fraction": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "detected_envelope_peaks": 9,
+          "pulse_half_prominence_width_us": [
+            3.924763110431566,
+            3.9203547113331445,
+            3.9295808964050374,
+            3.918880977408611,
+            3.932244551497104,
+            3.9155637272191237,
+            3.9437561698663046,
+            3.9186458468630443,
+            3.925231539352564
+          ],
+          "peak_intervals_us": [
+            100.152,
+            99.848,
+            100.152,
+            99.824,
+            100.064,
+            102.792,
+            97.208,
+            101.136
+          ],
+          "first_peak_ridge": {
+            "ridge_fit_r2": 0.2556899736852687,
+            "ridge_span_mhz": 11.349487304687498,
+            "ridge_slope_mhz_per_us": -1.6675286202765656,
+            "method": "coarse strongest-bin STFT ridge; not occupied bandwidth or GT"
+          }
+        }
+      ]
+    },
+    {
+      "id": "iq_pa30",
+      "path": "/media/troy/移动/实测数据/20241215/全阵列/30deg/RPA_LFM_34_b5e6_f0e6_0.bin",
+      "bytes": 2147483648,
+      "mtime_ns": 1734257406640642000,
+      "kind": "iq",
+      "assumed_fs_hz": 125000000.0,
+      "assumed_pri_s": 0.0001,
+      "blocks": [
+        {
+          "block": 0,
+          "read_offset": 214748352,
+          "read_bytes": 2097152,
+          "prefix_sha256": "ae1592f976e71b841ce0f0ce8ec76f6287d91a1e595c1b29938f997bcdd55e95",
+          "decoded_points": 131072,
+          "duration_ms": 1.0485760000000002,
+          "complete_frames": 0,
+          "first_header": null,
+          "last_header": null,
+          "field_std": [
+            59.98867966973846,
+            59.73906624118484,
+            90.85541392003323,
+            90.98945985432256,
+            34.08848660991231,
+            33.6777859996103,
+            70.1778247402879,
+            70.17439350930812
+          ],
+          "field_zero_fraction": [
+            0.00724029541015625,
+            0.0066986083984375,
+            0.0045166015625,
+            0.0046234130859375,
+            0.0132904052734375,
+            0.01329803466796875,
+            0.00595855712890625,
+            0.0059661865234375
+          ],
+          "field_rail_fraction": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "detected_envelope_peaks": 9,
+          "pulse_half_prominence_width_us": [
+            0.4663181204953726,
+            0.4073962741910655,
+            0.35768376963358606,
+            0.39580137506138996,
+            0.40675643228017727,
+            0.44066533314739353,
+            0.6979436151841656,
+            0.5988847598921275,
+            0.926648713085684
+          ],
+          "peak_intervals_us": [
+            102.07199999999999,
+            100.432,
+            98.0,
+            102.208,
+            97.688,
+            99.792,
+            100.688,
+            98.92
+          ],
+          "first_peak_ridge": null
+        },
+        {
+          "block": 1,
+          "read_offset": 1503238544,
+          "read_bytes": 2097152,
+          "prefix_sha256": "2b6469a5ae10fe4df57b759645bb2637bd9347819b693d6c8b41f757f9ac175b",
+          "decoded_points": 131072,
+          "duration_ms": 1.0485760000000002,
+          "complete_frames": 0,
+          "first_header": null,
+          "last_header": null,
+          "field_std": [
+            59.48265265317114,
+            59.47638799557163,
+            90.46908151676466,
+            90.55527172991982,
+            33.67378209850833,
+            33.60535593804388,
+            70.11900495168103,
+            70.14752136567752
+          ],
+          "field_zero_fraction": [
+            0.00720977783203125,
+            0.0072174072265625,
+            0.0045166015625,
+            0.004058837890625,
+            0.013336181640625,
+            0.012542724609375,
+            0.005950927734375,
+            0.00565338134765625
+          ],
+          "field_rail_fraction": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "detected_envelope_peaks": 10,
+          "pulse_half_prominence_width_us": [
+            0.24296879890900167,
+            0.5788352023597109,
+            0.6194008949943819,
+            0.47863580956560325,
+            0.2851571370245074,
+            0.34012217316695026,
+            1.4357678945655934,
+            1.2624767143991775,
+            1.2889469027072191,
+            0.37343986066943036
+          ],
+          "peak_intervals_us": [
+            97.184,
+            101.056,
+            98.072,
+            100.792,
+            100.176,
+            99.4,
+            102.47200000000001,
+            99.496,
+            98.464
+          ],
+          "first_peak_ridge": null
+        }
+      ]
+    },
+    {
+      "id": "iq_sf",
+      "path": "/media/troy/移动/实测数据/20241215/RPA_SF_34_0.bin",
+      "bytes": 2147483648,
+      "mtime_ns": 1734159162386606000,
+      "kind": "iq",
+      "assumed_fs_hz": 125000000.0,
+      "assumed_pri_s": 0.0001,
+      "blocks": [
+        {
+          "block": 0,
+          "read_offset": 214748352,
+          "read_bytes": 2097152,
+          "prefix_sha256": "7a3fdde35a5a345fc927eb31d8fef4475e6eb4823d38273f3c732e023d3cd856",
+          "decoded_points": 131072,
+          "duration_ms": 1.0485760000000002,
+          "complete_frames": 0,
+          "first_header": null,
+          "last_header": null,
+          "field_std": [
+            2753.977427266026,
+            2866.4125293401835,
+            2747.5114341575895,
+            2837.595268306588,
+            2833.7127256346553,
+            2795.748705619636,
+            2839.1154641214393,
+            2745.106013375354
+          ],
+          "field_zero_fraction": [
+            0.00211334228515625,
+            0.0018463134765625,
+            0.00193023681640625,
+            0.00201416015625,
+            0.0021514892578125,
+            0.00203704833984375,
+            0.002227783203125,
+            0.00194549560546875
+          ],
+          "field_rail_fraction": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "detected_envelope_peaks": 9,
+          "pulse_half_prominence_width_us": [
+            3.926072454337511,
+            3.9389492231223557,
+            3.9382618173430095,
+            3.9317656586095113,
+            3.9327067652958214,
+            3.9340463880124736,
+            3.9244293668726455,
+            3.9310664012469356,
+            3.9285463823495665
+          ],
+          "peak_intervals_us": [
+            97.24,
+            102.23200000000001,
+            101.50399999999999,
+            96.28,
+            102.37599999999999,
+            98.168,
+            99.44800000000001,
+            101.82400000000001
+          ],
+          "first_peak_ridge": {
+            "ridge_fit_r2": 0.35510640666573023,
+            "ridge_span_mhz": 0.10070800781249947,
+            "ridge_slope_mhz_per_us": -0.01866155121036553,
+            "method": "coarse strongest-bin STFT ridge; not occupied bandwidth or GT"
+          }
+        },
+        {
+          "block": 1,
+          "read_offset": 1503238544,
+          "read_bytes": 2097152,
+          "prefix_sha256": "efde4ecbc6115698a10ce9e7fb273cd31465cd4f509b5f14fd09bced4d3c1238",
+          "decoded_points": 131072,
+          "duration_ms": 1.0485760000000002,
+          "complete_frames": 0,
+          "first_header": null,
+          "last_header": null,
+          "field_std": [
+            2699.336280464107,
+            2663.7537960618633,
+            2626.6592709902393,
+            2690.3953785357776,
+            2554.356945345723,
+            2809.0247712116693,
+            2688.547900217181,
+            2630.3989995249585
+          ],
+          "field_zero_fraction": [
+            0.00191497802734375,
+            0.001922607421875,
+            0.00200653076171875,
+            0.00206756591796875,
+            0.0019378662109375,
+            0.00179290771484375,
+            0.0023040771484375,
+            0.00203704833984375
+          ],
+          "field_rail_fraction": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ],
+          "detected_envelope_peaks": 10,
+          "pulse_half_prominence_width_us": [
+            3.9293846037947078,
+            3.9305643678162596,
+            3.941872668571392,
+            3.9225293181331367,
+            3.9303878863286226,
+            3.937085593334399,
+            3.92002807264158,
+            3.925153741569259,
+            3.944018692328362,
+            3.9277671329010047
+          ],
+          "peak_intervals_us": [
+            101.11999999999999,
+            97.648,
+            100.392,
+            101.544,
+            98.072,
+            100.63199999999999,
+            101.264,
+            98.096,
+            100.888
+          ],
+          "first_peak_ridge": {
+            "ridge_fit_r2": 0.05201793579569425,
+            "ridge_span_mhz": 0.06103515624999999,
+            "ridge_slope_mhz_per_us": -0.006577878810274899,
+            "method": "coarse strongest-bin STFT ridge; not occupied bandwidth or GT"
+          }
+        }
+      ]
+    }
+  ],
+  "images": [
+    {
+      "id": "adc1546_b0_0_signal_candidate",
+      "source_id": "adc1546",
+      "block": 0,
+      "sampling_role": "signal_candidate",
+      "native_crop_start": 13560,
+      "native_crop_points": 20000,
+      "output_points": 60000,
+      "resample": [
+        3,
+        1
+      ],
+      "sha256": "18b0c4ab50d74cab77d8ec4b945a7b1e53b3814a9c375e6429d82a57dd05d72b",
+      "image": "/home/troy/workspace/DiffusionDet/runs/analysis/lpi-two-source-study-20261129T111427Z/images/adc1546_b0_0_signal_candidate.png",
+      "gt_status": "unannotated",
+      "black_fraction": 0.92400146484375,
+      "white_fraction": 5.615234375e-05,
+      "source_crop_first_byte": 545561456,
+      "source_crop_crosses_packet_headers": true
+    },
+    {
+      "id": "adc1546_b0_1_signal_candidate",
+      "source_id": "adc1546",
+      "block": 0,
+      "sampling_role": "signal_candidate",
+      "native_crop_start": 53561,
+      "native_crop_points": 20000,
+      "output_points": 60000,
+      "resample": [
+        3,
+        1
+      ],
+      "sha256": "562e51bf8309c4c23f7a67dd8db67e2b1922fea7afa858166c041b90523af098",
+      "image": "/home/troy/workspace/DiffusionDet/runs/analysis/lpi-two-source-study-20261129T111427Z/images/adc1546_b0_1_signal_candidate.png",
+      "gt_status": "unannotated",
+      "black_fraction": 0.9262939453125,
+      "white_fraction": 5.859375e-05,
+      "source_crop_first_byte": 545882040,
+      "source_crop_crosses_packet_headers": true
+    },
+    {
+      "id": "adc1546_b0_2_quiet_candidate_uncertified",
+      "source_id": "adc1546",
+      "block": 0,
+      "sampling_role": "quiet_candidate_uncertified",
+      "native_crop_start": 32000,
+      "native_crop_points": 20000,
+      "output_points": 60000,
+      "resample": [
+        3,
+        1
+      ],
+      "sha256": "7adc97f4f92cd355910e8f02adfdd3054a54f59e7a6c067cd725b20b4b330676",
+      "image": "/home/troy/workspace/DiffusionDet/runs/analysis/lpi-two-source-study-20261129T111427Z/images/adc1546_b0_2_quiet_candidate_uncertified.png",
+      "gt_status": "unannotated",
+      "black_fraction": 0.88793212890625,
+      "white_fraction": 0.0,
+      "source_crop_first_byte": 545709264,
+      "source_crop_crosses_packet_headers": true
+    },
+    {
+      "id": "adc1546_b1_0_signal_candidate",
+      "source_id": "adc1546",
+      "block": 1,
+      "sampling_role": "signal_candidate",
+      "native_crop_start": 39009,
+      "native_crop_points": 20000,
+      "output_points": 60000,
+      "resample": [
+        3,
+        1
+      ],
+      "sha256": "1412bad035e9fed44506a4def13efaabde4287d2ef98c948e60f8b7c42eb1294",
+      "image": "/home/troy/workspace/DiffusionDet/runs/analysis/lpi-two-source-study-20261129T111427Z/images/adc1546_b1_0_signal_candidate.png",
+      "gt_status": "unannotated",
+      "black_fraction": 0.9265576171875,
+      "white_fraction": 5.615234375e-05,
+      "source_crop_first_byte": 9545296760,
+      "source_crop_crosses_packet_headers": true
+    },
+    {
+      "id": "adc1546_b1_1_quiet_candidate_uncertified",
+      "source_id": "adc1546",
+      "block": 1,
+      "sampling_role": "quiet_candidate_uncertified",
+      "native_crop_start": 20000,
+      "native_crop_points": 20000,
+      "output_points": 60000,
+      "resample": [
+        3,
+        1
+      ],
+      "sha256": "ee37e167b02f6e04556c8df87474165331843d10eddaeae585cd1ddd42977fd0",
+      "image": "/home/troy/workspace/DiffusionDet/runs/analysis/lpi-two-source-study-20261129T111427Z/images/adc1546_b1_1_quiet_candidate_uncertified.png",
+      "gt_status": "unannotated",
+      "black_fraction": 0.88838623046875,
+      "white_fraction": 0.0,
+      "source_crop_first_byte": 9545144400,
+      "source_crop_crosses_packet_headers": true
+    },
+    {
+      "id": "adc1546_b2_0_signal_candidate",
+      "source_id": "adc1546",
+      "block": 2,
+      "sampling_role": "signal_candidate",
+      "native_crop_start": 6445,
+      "native_crop_points": 20000,
+      "output_points": 60000,
+      "resample": [
+        3,
+        1
+      ],
+      "sha256": "27f7e0c8578a646bed8a6b900cb49827ec352326c86729bf215891400cec25e9",
+      "image": "/home/troy/workspace/DiffusionDet/runs/analysis/lpi-two-source-study-20261129T111427Z/images/adc1546_b2_0_signal_candidate.png",
+      "gt_status": "unannotated",
+      "black_fraction": 0.92435546875,
+      "white_fraction": 5.615234375e-05,
+      "source_crop_first_byte": 19090119736,
+      "source_crop_crosses_packet_headers": true
+    },
+    {
+      "id": "adc1546_b2_1_signal_candidate",
+      "source_id": "adc1546",
+      "block": 2,
+      "sampling_role": "signal_candidate",
+      "native_crop_start": 46445,
+      "native_crop_points": 20000,
+      "output_points": 60000,
+      "resample": [
+        3,
+        1
+      ],
+      "sha256": "f7c0d911773b1f8a8efed54da104a231beff56184cc8e2c002cc4b8af18b073e",
+      "image": "/home/troy/workspace/DiffusionDet/runs/analysis/lpi-two-source-study-20261129T111427Z/images/adc1546_b2_1_signal_candidate.png",
+      "gt_status": "unannotated",
+      "black_fraction": 0.92853515625,
+      "white_fraction": 5.615234375e-05,
+      "source_crop_first_byte": 19090440312,
+      "source_crop_crosses_packet_headers": true
+    },
+    {
+      "id": "adc1546_b2_2_quiet_candidate_uncertified",
+      "source_id": "adc1546",
+      "block": 2,
+      "sampling_role": "quiet_candidate_uncertified",
+      "native_crop_start": 26000,
+      "native_crop_points": 20000,
+      "output_points": 60000,
+      "resample": [
+        3,
+        1
+      ],
+      "sha256": "ed3463f446dc9dbf4974b5bbff38dbcd173ec309bba41adaeb1d611e66c165a4",
+      "image": "/home/troy/workspace/DiffusionDet/runs/analysis/lpi-two-source-study-20261129T111427Z/images/adc1546_b2_2_quiet_candidate_uncertified.png",
+      "gt_status": "unannotated",
+      "black_fraction": 0.888115234375,
+      "white_fraction": 1.220703125e-05,
+      "source_crop_first_byte": 19090276464,
+      "source_crop_crosses_packet_headers": true
+    },
+    {
+      "id": "iq_pa0_b0_0_signal_candidate",
+      "source_id": "iq_pa0",
+      "block": 0,
+      "sampling_role": "signal_candidate",
+      "native_crop_start": 9928,
+      "native_crop_points": 12500,
+      "output_points": 60000,
+      "resample": [
+        24,
+        5
+      ],
+      "sha256": "bddfdb7249782c441706747663f6a7544cde848fa1ccf0c6068d42b30840ce11",
+      "image": "/home/troy/workspace/DiffusionDet/runs/analysis/lpi-two-source-study-20261129T111427Z/images/iq_pa0_b0_0_signal_candidate.png",
+      "gt_status": "unannotated",
+      "black_fraction": 0.7436669921875,
+      "white_fraction": 0.0,
+      "source_crop_first_byte": 214907200
+    },
+    {
+      "id": "iq_pa0_b0_1_signal_candidate",
+      "source_id": "iq_pa0",
+      "block": 0,
+      "sampling_role": "signal_candidate",
+      "native_crop_start": 22457,
+      "native_crop_points": 12500,
+      "output_points": 60000,
+      "resample": [
+        24,
+        5
+      ],
+      "sha256": "b56a6922ca1306569cf7d53f163df3bcc0aaeb39a1db95c0a7653bf7fdbcc4b1",
+      "image": "/home/troy/workspace/DiffusionDet/runs/analysis/lpi-two-source-study-20261129T111427Z/images/iq_pa0_b0_1_signal_candidate.png",
+      "gt_status": "unannotated",
+      "black_fraction": 0.7436767578125,
+      "white_fraction": 0.0,
+      "source_crop_first_byte": 215107664
+    },
+    {
+      "id": "iq_pa0_b1_0_signal_candidate",
+      "source_id": "iq_pa0",
+      "block": 1,
+      "sampling_role": "signal_candidate",
+      "native_crop_start": 4133,
+      "native_crop_points": 12500,
+      "output_points": 60000,
+      "resample": [
+        24,
+        5
+      ],
+      "sha256": "543036bf95e3458b25a6a3f2a317e67d7ecb4c8e3e0ba6111bea1868bf9e1908",
+      "image": "/home/troy/workspace/DiffusionDet/runs/analysis/lpi-two-source-study-20261129T111427Z/images/iq_pa0_b1_0_signal_candidate.png",
+      "gt_status": "unannotated",
+      "black_fraction": 0.7444873046875,
+      "white_fraction": 0.0,
+      "source_crop_first_byte": 1503304672
+    },
+    {
+      "id": "iq_pa0_b1_1_signal_candidate",
+      "source_id": "iq_pa0",
+      "block": 1,
+      "sampling_role": "signal_candidate",
+      "native_crop_start": 16924,
+      "native_crop_points": 12500,
+      "output_points": 60000,
+      "resample": [
+        24,
+        5
+      ],
+      "sha256": "a5c816de672b35dce31ec9aa8d1e9d081fc1f5ddb29707435f043dbe213365fa",
+      "image": "/home/troy/workspace/DiffusionDet/runs/analysis/lpi-two-source-study-20261129T111427Z/images/iq_pa0_b1_1_signal_candidate.png",
+      "gt_status": "unannotated",
+      "black_fraction": 0.74329833984375,
+      "white_fraction": 0.0,
+      "source_crop_first_byte": 1503509328
+    },
+    {
+      "id": "iq_fda0_b0_0_signal_candidate",
+      "source_id": "iq_fda0",
+      "block": 0,
+      "sampling_role": "signal_candidate",
+      "native_crop_start": 4266,
+      "native_crop_points": 12500,
+      "output_points": 60000,
+      "resample": [
+        24,
+        5
+      ],
+      "sha256": "935776ff0e0bbf0ca0934cdeb6a97a9e4d15b22d8bfa2458c03b3799681bb6fb",
+      "image": "/home/troy/workspace/DiffusionDet/runs/analysis/lpi-two-source-study-20261129T111427Z/images/iq_fda0_b0_0_signal_candidate.png",
+      "gt_status": "unannotated",
+      "black_fraction": 0.74302978515625,
+      "white_fraction": 0.0,
+      "source_crop_first_byte": 214816608
+    },
+    {
+      "id": "iq_fda0_b0_1_signal_candidate",
+      "source_id": "iq_fda0",
+      "block": 0,
+      "sampling_role": "signal_candidate",
+      "native_crop_start": 16643,
+      "native_crop_points": 12500,
+      "output_points": 60000,
+      "resample": [
+        24,
+        5
+      ],
+      "sha256": "55b4294914d4ad891a4386b2b8615537fc1d21a68b5cbe52be0537e0334a89f2",
+      "image": "/home/troy/workspace/DiffusionDet/runs/analysis/lpi-two-source-study-20261129T111427Z/images/iq_fda0_b0_1_signal_candidate.png",
+      "gt_status": "unannotated",
+      "black_fraction": 0.7442333984375,
+      "white_fraction": 0.0,
+      "source_crop_first_byte": 215014640
+    },
+    {
+      "id": "iq_fda0_b1_0_signal_candidate",
+      "source_id": "iq_fda0",
+      "block": 1,
+      "sampling_role": "signal_candidate",
+      "native_crop_start": 10833,
+      "native_crop_points": 12500,
+      "output_points": 60000,
+      "resample": [
+        24,
+        5
+      ],
+      "sha256": "885368bb9eadb49e4508de1a073911fb2a9f1274f7964b6ecb2af9effaeee256",
+      "image": "/home/troy/workspace/DiffusionDet/runs/analysis/lpi-two-source-study-20261129T111427Z/images/iq_fda0_b1_0_signal_candidate.png",
+      "gt_status": "unannotated",
+      "black_fraction": 0.743173828125,
+      "white_fraction": 0.0,
+      "source_crop_first_byte": 1503411872
+    },
+    {
+      "id": "iq_fda0_b1_1_signal_candidate",
+      "source_id": "iq_fda0",
+      "block": 1,
+      "sampling_role": "signal_candidate",
+      "native_crop_start": 23459,
+      "native_crop_points": 12500,
+      "output_points": 60000,
+      "resample": [
+        24,
+        5
+      ],
+      "sha256": "f3590b4107754a9199e3113df1c9232fd3c5e30c58ce3f8232b9a76e547f663c",
+      "image": "/home/troy/workspace/DiffusionDet/runs/analysis/lpi-two-source-study-20261129T111427Z/images/iq_fda0_b1_1_signal_candidate.png",
+      "gt_status": "unannotated",
+      "black_fraction": 0.74303466796875,
+      "white_fraction": 0.0,
+      "source_crop_first_byte": 1503613888
+    },
+    {
+      "id": "iq_fda10_b0_0_signal_candidate",
+      "source_id": "iq_fda10",
+      "block": 0,
+      "sampling_role": "signal_candidate",
+      "native_crop_start": 1127,
+      "native_crop_points": 12500,
+      "output_points": 60000,
+      "resample": [
+        24,
+        5
+      ],
+      "sha256": "452fd2aa4d3cab51eab005c47a52435cdefb4a19d8e30205d38acf6329ec5b82",
+      "image": "/home/troy/workspace/DiffusionDet/runs/analysis/lpi-two-source-study-20261129T111427Z/images/iq_fda10_b0_0_signal_candidate.png",
+      "gt_status": "unannotated",
+      "black_fraction": 0.7659375,
+      "white_fraction": 0.00013916015625,
+      "source_crop_first_byte": 214766384
+    },
+    {
+      "id": "iq_fda10_b0_1_signal_candidate",
+      "source_id": "iq_fda10",
+      "block": 0,
+      "sampling_role": "signal_candidate",
+      "native_crop_start": 13627,
+      "native_crop_points": 12500,
+      "output_points": 60000,
+      "resample": [
+        24,
+        5
+      ],
+      "sha256": "eb4cbbe5bb1fa502934d2909910cacdaff8462bcf1dad7a8b089b9a9d415388c",
+      "image": "/home/troy/workspace/DiffusionDet/runs/analysis/lpi-two-source-study-20261129T111427Z/images/iq_fda10_b0_1_signal_candidate.png",
+      "gt_status": "unannotated",
+      "black_fraction": 0.76593994140625,
+      "white_fraction": 0.0001318359375,
+      "source_crop_first_byte": 214966384
+    },
+    {
+      "id": "iq_fda10_b1_0_signal_candidate",
+      "source_id": "iq_fda10",
+      "block": 1,
+      "sampling_role": "signal_candidate",
+      "native_crop_start": 7946,
+      "native_crop_points": 12500,
+      "output_points": 60000,
+      "resample": [
+        24,
+        5
+      ],
+      "sha256": "c7387faf1e1dac83222d4794e1213dd8e2215d1afe643af2a1505940dfc093f1",
+      "image": "/home/troy/workspace/DiffusionDet/runs/analysis/lpi-two-source-study-20261129T111427Z/images/iq_fda10_b1_0_signal_candidate.png",
+      "gt_status": "unannotated",
+      "black_fraction": 0.76559814453125,
+      "white_fraction": 0.00012451171875,
+      "source_crop_first_byte": 1503365680
+    },
+    {
+      "id": "iq_fda10_b1_1_signal_candidate",
+      "source_id": "iq_fda10",
+      "block": 1,
+      "sampling_role": "signal_candidate",
+      "native_crop_start": 20446,
+      "native_crop_points": 12500,
+      "output_points": 60000,
+      "resample": [
+        24,
+        5
+      ],
+      "sha256": "ca01e37888b187400f89be1c01c96450fecc8a34071fedc37ca588c7ff4770e3",
+      "image": "/home/troy/workspace/DiffusionDet/runs/analysis/lpi-two-source-study-20261129T111427Z/images/iq_fda10_b1_1_signal_candidate.png",
+      "gt_status": "unannotated",
+      "black_fraction": 0.76570068359375,
+      "white_fraction": 0.00011962890625,
+      "source_crop_first_byte": 1503565680
+    },
+    {
+      "id": "iq_pa30_b0_0_signal_candidate",
+      "source_id": "iq_pa30",
+      "block": 0,
+      "sampling_role": "signal_candidate",
+      "native_crop_start": 6810,
+      "native_crop_points": 12500,
+      "output_points": 60000,
+      "resample": [
+        24,
+        5
+      ],
+      "sha256": "00834b3387c7f6068b47da2505a5e05adc16c335c1d42ef1ec1c24a680b8f62d",
+      "image": "/home/troy/workspace/DiffusionDet/runs/analysis/lpi-two-source-study-20261129T111427Z/images/iq_pa30_b0_0_signal_candidate.png",
+      "gt_status": "unannotated",
+      "black_fraction": 0.7437744140625,
+      "white_fraction": 0.0,
+      "source_crop_first_byte": 214857312
+    },
+    {
+      "id": "iq_pa30_b0_1_signal_candidate",
+      "source_id": "iq_pa30",
+      "block": 0,
+      "sampling_role": "signal_candidate",
+      "native_crop_start": 19562,
+      "native_crop_points": 12500,
+      "output_points": 60000,
+      "resample": [
+        24,
+        5
+      ],
+      "sha256": "0c5341b132c2a6f370c467514c201fc07002864711bf1e3af8bae351338f5f51",
+      "image": "/home/troy/workspace/DiffusionDet/runs/analysis/lpi-two-source-study-20261129T111427Z/images/iq_pa30_b0_1_signal_candidate.png",
+      "gt_status": "unannotated",
+      "black_fraction": 0.74353271484375,
+      "white_fraction": 0.0,
+      "source_crop_first_byte": 215061344
+    },
+    {
+      "id": "iq_pa30_b1_0_signal_candidate",
+      "source_id": "iq_pa30",
+      "block": 1,
+      "sampling_role": "signal_candidate",
+      "native_crop_start": 1483,
+      "native_crop_points": 12500,
+      "output_points": 60000,
+      "resample": [
+        24,
+        5
+      ],
+      "sha256": "f879424aef3b1356ea6f32f2a622b99479ac3f43fead6cfc5d3b848c2e70c7ef",
+      "image": "/home/troy/workspace/DiffusionDet/runs/analysis/lpi-two-source-study-20261129T111427Z/images/iq_pa30_b1_0_signal_candidate.png",
+      "gt_status": "unannotated",
+      "black_fraction": 0.7434814453125,
+      "white_fraction": 0.0,
+      "source_crop_first_byte": 1503262272
+    },
+    {
+      "id": "iq_pa30_b1_1_signal_candidate",
+      "source_id": "iq_pa30",
+      "block": 1,
+      "sampling_role": "signal_candidate",
+      "native_crop_start": 13644,
+      "native_crop_points": 12500,
+      "output_points": 60000,
+      "resample": [
+        24,
+        5
+      ],
+      "sha256": "187ad4ff844f15815caf7c5752bf9a8aed358c5ed71dc3a5b833f1d34ff1a462",
+      "image": "/home/troy/workspace/DiffusionDet/runs/analysis/lpi-two-source-study-20261129T111427Z/images/iq_pa30_b1_1_signal_candidate.png",
+      "gt_status": "unannotated",
+      "black_fraction": 0.74363037109375,
+      "white_fraction": 0.0,
+      "source_crop_first_byte": 1503456848
+    },
+    {
+      "id": "iq_sf_b0_0_unknown_waveform_control",
+      "source_id": "iq_sf",
+      "block": 0,
+      "sampling_role": "unknown_waveform_control",
+      "native_crop_start": 6535,
+      "native_crop_points": 12500,
+      "output_points": 60000,
+      "resample": [
+        24,
+        5
+      ],
+      "sha256": "4cbd7e39ec2c703e3cb4addffe1538881964b9e398993283a8dd2f2d0f9c099e",
+      "image": "/home/troy/workspace/DiffusionDet/runs/analysis/lpi-two-source-study-20261129T111427Z/images/iq_sf_b0_0_unknown_waveform_control.png",
+      "gt_status": "unannotated",
+      "black_fraction": 0.77154052734375,
+      "white_fraction": 0.00037353515625,
+      "source_crop_first_byte": 214852912
+    },
+    {
+      "id": "iq_sf_b0_1_unknown_waveform_control",
+      "source_id": "iq_sf",
+      "block": 0,
+      "sampling_role": "unknown_waveform_control",
+      "native_crop_start": 19033,
+      "native_crop_points": 12500,
+      "output_points": 60000,
+      "resample": [
+        24,
+        5
+      ],
+      "sha256": "b7c5eb59fdc3fff9df31b0ebfe327dcc2b71de6d8b4a3261f2d5f55204787f38",
+      "image": "/home/troy/workspace/DiffusionDet/runs/analysis/lpi-two-source-study-20261129T111427Z/images/iq_sf_b0_1_unknown_waveform_control.png",
+      "gt_status": "unannotated",
+      "black_fraction": 0.7712939453125,
+      "white_fraction": 0.00037841796875,
+      "source_crop_first_byte": 215052880
+    },
+    {
+      "id": "iq_sf_b1_0_unknown_waveform_control",
+      "source_id": "iq_sf",
+      "block": 1,
+      "sampling_role": "unknown_waveform_control",
+      "native_crop_start": 853,
+      "native_crop_points": 12500,
+      "output_points": 60000,
+      "resample": [
+        24,
+        5
+      ],
+      "sha256": "cd7dca80a4b2f6379bd7883d4507cf40abbef3ac3446e03a1b1dbbdd8005261b",
+      "image": "/home/troy/workspace/DiffusionDet/runs/analysis/lpi-two-source-study-20261129T111427Z/images/iq_sf_b1_0_unknown_waveform_control.png",
+      "gt_status": "unannotated",
+      "black_fraction": 0.77166015625,
+      "white_fraction": 0.0003759765625,
+      "source_crop_first_byte": 1503252192
+    },
+    {
+      "id": "iq_sf_b1_1_unknown_waveform_control",
+      "source_id": "iq_sf",
+      "block": 1,
+      "sampling_role": "unknown_waveform_control",
+      "native_crop_start": 13353,
+      "native_crop_points": 12500,
+      "output_points": 60000,
+      "resample": [
+        24,
+        5
+      ],
+      "sha256": "a98e5bd3c2d0453a0d6b77d4ba52bf0568df71a435a823f328b968177bcbebf0",
+      "image": "/home/troy/workspace/DiffusionDet/runs/analysis/lpi-two-source-study-20261129T111427Z/images/iq_sf_b1_1_unknown_waveform_control.png",
+      "gt_status": "unannotated",
+      "black_fraction": 0.7714404296875,
+      "white_fraction": 0.0003759765625,
+      "source_crop_first_byte": 1503452192
+    }
+  ],
+  "simulation_controls": [
+    {
+      "image": "/home/troy/workspace/DiffusionDet/runs/analysis/lpi-two-source-study-20261129T111427Z/inference-inputs/simulation_control_0.png",
+      "source": "/home/troy/workspace/DiffusionDet/LPI_COCO/images/val/000039644.png",
+      "annotations": [
+        {
+          "area": 9056,
+          "bbox": [
+            326,
+            289,
+            283,
+            32
+          ],
+          "category_id": 1,
+          "id": 396441,
+          "image_id": 39644,
+          "iscrowd": 0
+        }
+      ]
+    },
+    {
+      "image": "/home/troy/workspace/DiffusionDet/runs/analysis/lpi-two-source-study-20261129T111427Z/inference-inputs/simulation_control_1.png",
+      "source": "/home/troy/workspace/DiffusionDet/LPI_COCO/images/val/000039677.png",
+      "annotations": [
+        {
+          "area": 13452,
+          "bbox": [
+            74,
+            254,
+            228,
+            59
+          ],
+          "category_id": 1,
+          "id": 396771,
+          "image_id": 39677,
+          "iscrowd": 0
+        }
+      ]
+    }
+  ],
+  "checks": {
+    "frame_counters_consecutive_in_samples": true,
+    "source_size_and_mtime_unchanged": true,
+    "all_images_640_rgb_identical_channels": true,
+    "all_resampled_windows_60000_points": true
+  }
+}

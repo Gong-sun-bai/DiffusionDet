@@ -1,0 +1,28 @@
+﻿path,purpose,action
+/media/troy/移动/笔记本的重要数据/成电数据/30号数据/1546/ADSB range.jpg,1546同目录辅助材料，保留全部,copy
+/media/troy/移动/笔记本的重要数据/成电数据/30号数据/1546/CSN3916 2021073016.txt,1546同目录辅助材料，保留全部,copy
+/media/troy/移动/笔记本的重要数据/成电数据/30号数据/1546/DataofADSB.m,1546同目录辅助材料，保留全部,copy
+/media/troy/移动/笔记本的重要数据/成电数据/30号数据/1546/Doppler.jpg,1546同目录辅助材料，保留全部,copy
+/media/troy/移动/笔记本的重要数据/成电数据/30号数据/1546/GeoToEarth.m,1546同目录辅助材料，保留全部,copy
+/media/troy/移动/笔记本的重要数据/成电数据/30号数据/1546/Range.jpg,1546同目录辅助材料，保留全部,copy
+/media/troy/移动/笔记本的重要数据/成电数据/30号数据/1546/SNR.mat,1546同目录辅助材料，保留全部,copy
+/media/troy/移动/笔记本的重要数据/成电数据/30号数据/1546/dopplerData.mat,1546同目录辅助材料，保留全部,copy
+/media/troy/移动/笔记本的重要数据/成电数据/30号数据/1546/rangeData.mat,1546同目录辅助材料，保留全部,copy
+/media/troy/移动/笔记本的重要数据/成电数据/2.试验试验总体方案.docx,2021父级背景方案,copy
+/media/troy/移动/笔记本的重要数据/成电数据/30号数据/uestc_offline/uestc_app/signleRun.m,1546文件对应读取/DDC参考,copy
+/media/troy/移动/笔记本的重要数据/成电数据/30号数据/uestc_offline/uestc_app/read_data.m,历史包格式参考,copy
+/media/troy/移动/笔记本的重要数据/成电数据/30号数据/uestc_offline/uestc_app/Test_LowPass.m,历史滤波器参考，不原样继承,copy
+/media/troy/移动/笔记本的重要数据/成电数据/30号数据/uestc_offline/uestc_app/uestc_app.mlapp,参考/接收处理角色证据,copy
+/media/troy/移动/实测数据/外场试验报告/外场试验报告.docx,2024试验背景,copy
+/media/troy/移动/实测数据/外场试验报告/测试记录表.docx,2024参数说明,copy
+/media/troy/移动/实测数据/G使用/showIQData.m,四通道交织与125MHz说明,copy
+/media/troy/移动/实测数据/G使用/ProcessSignal/h407_rfss_iq.m,明确引用root RFDA文件的读取说明,copy
+/media/troy/移动/实测数据/G使用/ProcessSignal/h407_rfss_fft.m,125MHz存储采样率说明,copy
+/media/troy/移动/实测数据/20241215/全阵列/angel_table.mat,相位校准，不是框标注,copy
+/media/troy/移动/实测数据/20241215/半开阵列/angel_table1215.mat,相位校准，不是框标注,copy
+/media/troy/移动/笔记本的重要数据/成电数据/30号数据/1546/prt200tp30bw20default20210730154622.dat,原始数据仅抽取有上下文的完整片段,bounded extraction; do not copy full recording
+/media/troy/移动/实测数据/20241215/全阵列/0deg/RPA_LFM_34_b5Mhz_0.bin,原始数据仅抽取有上下文的完整片段,bounded extraction; do not copy full recording
+/media/troy/移动/实测数据/20241215/全阵列/0deg/RFDA_LFM_34_b5Mhz_f1Mhz_0.bin,原始数据仅抽取有上下文的完整片段,bounded extraction; do not copy full recording
+/media/troy/移动/实测数据/20241215/RFDA_LFM_34_f10Mhz_b10Mhz_0.bin,原始数据仅抽取有上下文的完整片段,bounded extraction; do not copy full recording
+/media/troy/移动/实测数据/20241215/全阵列/30deg/RPA_LFM_34_b5e6_f0e6_0.bin,原始数据仅抽取有上下文的完整片段,bounded extraction; do not copy full recording
+/media/troy/移动/实测数据/20241215/RPA_SF_34_0.bin,原始数据仅抽取有上下文的完整片段,bounded extraction; do not copy full recording

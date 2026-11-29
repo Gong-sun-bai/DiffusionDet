@@ -1,0 +1,199 @@
+{
+  "model": "lpi-001",
+  "threshold": 0.41,
+  "real_data_gt_available": false,
+  "repeat_identical": true,
+  "rows": [
+    {
+      "image": "adc1546_b0_0_signal_candidate.png",
+      "max_lfm_score": 0.968808650970459,
+      "above_threshold_classes": [
+        "LFM"
+      ]
+    },
+    {
+      "image": "adc1546_b0_2_quiet_candidate_uncertified.png",
+      "max_lfm_score": 0.006389268208295107,
+      "above_threshold_classes": []
+    },
+    {
+      "image": "iq_fda0_b0_0_signal_candidate.png",
+      "max_lfm_score": 0.0030868584290146828,
+      "above_threshold_classes": []
+    },
+    {
+      "image": "iq_fda10_b0_0_signal_candidate.png",
+      "max_lfm_score": 0.020510613918304443,
+      "above_threshold_classes": []
+    },
+    {
+      "image": "iq_pa0_b0_0_signal_candidate.png",
+      "max_lfm_score": 0.0037025779020041227,
+      "above_threshold_classes": []
+    },
+    {
+      "image": "iq_pa30_b0_0_signal_candidate.png",
+      "max_lfm_score": 0.0032197898253798485,
+      "above_threshold_classes": []
+    },
+    {
+      "image": "iq_sf_b0_0_unknown_waveform_control.png",
+      "max_lfm_score": 0.019040655344724655,
+      "above_threshold_classes": []
+    },
+    {
+      "image": "simulation_control_0.png",
+      "max_lfm_score": 0.9715700745582581,
+      "above_threshold_classes": [
+        "LFM"
+      ]
+    },
+    {
+      "image": "simulation_control_1.png",
+      "max_lfm_score": 0.969974160194397,
+      "above_threshold_classes": [
+        "LFM"
+      ]
+    }
+  ],
+  "receiver_check": {
+    "max_lfm_score": 0.9663484692573547,
+    "above_threshold_classes": [
+      "LFM"
+    ]
+  },
+  "exploratory_adaptation": [
+    {
+      "source_id": "iq_pa0",
+      "time_us": 100,
+      "frequency_span_mhz": 600,
+      "max_lfm_score": 0.0037025779020041227,
+      "above_threshold": []
+    },
+    {
+      "source_id": "iq_pa0",
+      "time_us": 100,
+      "frequency_span_mhz": 125,
+      "max_lfm_score": 0.0036956961266696453,
+      "above_threshold": []
+    },
+    {
+      "source_id": "iq_pa0",
+      "time_us": 20,
+      "frequency_span_mhz": 600,
+      "max_lfm_score": 0.9395573735237122,
+      "above_threshold": [
+        [
+          "LFM",
+          0.9395573735237122
+        ]
+      ]
+    },
+    {
+      "source_id": "iq_pa0",
+      "time_us": 20,
+      "frequency_span_mhz": 125,
+      "max_lfm_score": 0.00561577407643199,
+      "above_threshold": []
+    },
+    {
+      "source_id": "iq_fda10",
+      "time_us": 100,
+      "frequency_span_mhz": 600,
+      "max_lfm_score": 0.020510613918304443,
+      "above_threshold": []
+    },
+    {
+      "source_id": "iq_fda10",
+      "time_us": 100,
+      "frequency_span_mhz": 125,
+      "max_lfm_score": 0.004447161220014095,
+      "above_threshold": []
+    },
+    {
+      "source_id": "iq_fda10",
+      "time_us": 20,
+      "frequency_span_mhz": 600,
+      "max_lfm_score": 0.8130972981452942,
+      "above_threshold": [
+        [
+          "LFM",
+          0.8130972981452942
+        ]
+      ]
+    },
+    {
+      "source_id": "iq_fda10",
+      "time_us": 20,
+      "frequency_span_mhz": 125,
+      "max_lfm_score": 0.005458976607769728,
+      "above_threshold": []
+    },
+    {
+      "source_id": "iq_pa30",
+      "time_us": 100,
+      "frequency_span_mhz": 600,
+      "max_lfm_score": 0.0032197898253798485,
+      "above_threshold": []
+    },
+    {
+      "source_id": "iq_pa30",
+      "time_us": 100,
+      "frequency_span_mhz": 125,
+      "max_lfm_score": 0.007901712320744991,
+      "above_threshold": []
+    },
+    {
+      "source_id": "iq_pa30",
+      "time_us": 20,
+      "frequency_span_mhz": 600,
+      "max_lfm_score": 0.927570104598999,
+      "above_threshold": [
+        [
+          "LFM",
+          0.927570104598999
+        ]
+      ]
+    },
+    {
+      "source_id": "iq_pa30",
+      "time_us": 20,
+      "frequency_span_mhz": 125,
+      "max_lfm_score": 0.006958224810659885,
+      "above_threshold": []
+    },
+    {
+      "source_id": "iq_sf",
+      "time_us": 100,
+      "frequency_span_mhz": 600,
+      "max_lfm_score": 0.019040655344724655,
+      "above_threshold": []
+    },
+    {
+      "source_id": "iq_sf",
+      "time_us": 100,
+      "frequency_span_mhz": 125,
+      "max_lfm_score": 0.009438692592084408,
+      "above_threshold": []
+    },
+    {
+      "source_id": "iq_sf",
+      "time_us": 20,
+      "frequency_span_mhz": 600,
+      "max_lfm_score": 0.011137415654957294,
+      "above_threshold": [
+        [
+          "BPSK",
+          0.9390237331390381
+        ]
+      ]
+    },
+    {
+      "source_id": "iq_sf",
+      "time_us": 20,
+      "frequency_span_mhz": 125,
+      "max_lfm_score": 0.03676589950919151,
+      "above_threshold": []
+    }
+  ]
+}

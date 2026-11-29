@@ -1,0 +1,18 @@
+{
+  "git_commit": "b98588751439ab0d8c6bb99620cf812cde274ab0",
+  "source_sha256": {
+    "diffusiondet/detector.py": "276f33015ea7c3ea0684ab8dafbb8f9cfd7946ab7a8a9c3ffa75e126a19603da",
+    "diffusiondet/config.py": "bb6204695ab434a80b4dbe5ea92567d0e84f9c3f8cb7b6b85b3265eade03588d",
+    "diffusiondet/head.py": "c8d4a431c92b60f11cc3cacf4ad24b92369b2429949eeabbae02d43dffd593d0",
+    "diffusiondet/dataset_mapper.py": "240bf2c9b7645f1d47579a0e02f0b499aa46925e23e161e0d7f241929c14f53f",
+    "dataser_process/lpi_sim/time_frequency.py": "0d197cf79650837fc685ca81ac3a326df38b3e4c8d5b26dcd9440e2e908a201f",
+    "tools/lpi_predict.py": "1d2ceb62a0d8c390449ddc3ca5b986f8923e244107576381e59d374cc21ca1cb",
+    "demo.py": "572a6f2ee7e5e6ad84a08b144cacbd7145a917f6e468ed411837e1e4b90decba"
+  },
+  "analysis_script_sha256": {
+    "model_smoke.py": "c05574c5f9edee02960f753786f5b57c27a9552bc2ad2467f654e5e697d8139f",
+    "adaptation_probe.py": "dcda5abe5974d5a972fe043e04f8604deba607a824a280aef5206cc7e8294470",
+    "analyze.py": "bfbe7d4026290667fca14de6cb0013df03aebe4c7aeea879edce207f92a78ea1",
+    "fold_diagnostics.py": "90150a3914232c6f8e1273980bea68460c6dcbef5b4394eb78162e9617b51405"
+  }
+}

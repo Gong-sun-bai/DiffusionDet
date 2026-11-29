@@ -1,0 +1,9 @@
+﻿source_id,source_path,channel,role,proposed_windows,window_us,status
+adc1546,/media/troy/移动/笔记本的重要数据/成电数据/30号数据/1546/prt200tp30bw20default20210730154622.dat,reference field0,LFM候选,40,100,proposed; not generated or ground-truth annotated
+adc1546,/media/troy/移动/笔记本的重要数据/成电数据/30号数据/1546/prt200tp30bw20default20210730154622.dat,receive field1,LFM候选；与参考配对,40,100,proposed; not generated or ground-truth annotated
+adc1546,/media/troy/移动/笔记本的重要数据/成电数据/30号数据/1546/prt200tp30bw20default20210730154622.dat,receive field1,背景候选；必须人工确认,20,100,proposed; not generated or ground-truth annotated
+iq_pa0,/media/troy/移动/实测数据/20241215/全阵列/0deg/RPA_LFM_34_b5Mhz_0.bin,Channel0,短脉冲LFM候选,40,100,proposed; not generated or ground-truth annotated
+iq_pa30,/media/troy/移动/实测数据/20241215/全阵列/30deg/RPA_LFM_34_b5e6_f0e6_0.bin,Channel0,角度变化LFM候选,40,100,proposed; not generated or ground-truth annotated
+iq_fda10,/media/troy/移动/实测数据/20241215/RFDA_LFM_34_f10Mhz_b10Mhz_0.bin,Channel0,复合扫频挑战；暂不算单LFM GT,20,100,proposed; not generated or ground-truth annotated
+iq_fda0,/media/troy/移动/实测数据/20241215/全阵列/0deg/RFDA_LFM_34_b5Mhz_f1Mhz_0.bin,Channel0,拍频/弱信号挑战；暂不算单LFM GT,20,100,proposed; not generated or ground-truth annotated
+iq_sf,/media/troy/移动/实测数据/20241215/RPA_SF_34_0.bin,Channel0,未知单频控制；不是纯噪声,20,100,proposed; not generated or ground-truth annotated

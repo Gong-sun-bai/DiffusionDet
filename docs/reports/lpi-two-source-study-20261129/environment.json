@@ -1,0 +1,11 @@
+{
+  "torch": "2.10.0+cu128",
+  "cuda": true,
+  "device": "NVIDIA GeForce RTX 2080 Ti",
+  "torchvision": "0.25.0+cu128",
+  "timm": "1.0.24",
+  "detectron2": "/home/troy/workspace/DiffusionDet/detectron2/__init__.py",
+  "extension": "/home/troy/workspace/DiffusionDet/detectron2/_C.cpython-310-x86_64-linux-gnu.so",
+  "free_memory_mb": 20873.125,
+  "total_memory_mb": 21999.0625
+}

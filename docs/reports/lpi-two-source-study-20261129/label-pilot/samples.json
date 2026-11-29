@@ -1,0 +1,336 @@
+{
+  "description": "Eight trial-label views of four events; no new model inference before annotation.",
+  "annotation_status": "trial labels fixed before new inference; human review required",
+  "records": [
+    {
+      "id": "adc1546_ch0_100us",
+      "source_id": "adc1546",
+      "source_path": "/media/troy/移动/笔记本的重要数据/成电数据/30号数据/1546/prt200tp30bw20default20210730154622.dat",
+      "read_offset": 9544977600,
+      "read_bytes": 8388608,
+      "source_block": 1,
+      "channel": 0,
+      "source_native_fs_hz": 200000000.0,
+      "native_context_start": 39009,
+      "view_offset_in_context_us": 0.0,
+      "time_us": 100,
+      "frequency_span_mhz": 600,
+      "event_group": "adc1546_block1_event0",
+      "image": "images/adc1546_ch0_100us.png",
+      "image_width": 640,
+      "image_height": 640,
+      "role": "lfm_candidate",
+      "black_fraction": 0.9265576171875,
+      "white_fraction": 5.615234375e-05,
+      "trial_label": "LFM",
+      "bbox_xywh": [
+        222,
+        304,
+        196,
+        32
+      ],
+      "physical_box": {
+        "time_us": [
+          34.7,
+          65.2
+        ],
+        "freq_mhz": [
+          -14.5,
+          14.5
+        ]
+      },
+      "annotation_method": "AI-assisted visual trial rectangle, fixed before new predictions",
+      "review_status": "independent_human_review_required",
+      "boundary_uncertainty": "time edges about 0.3us, frequency edges about 2MHz; channel1 may contain direct-path leakage"
+    },
+    {
+      "id": "adc1546_ch1_100us",
+      "source_id": "adc1546",
+      "source_path": "/media/troy/移动/笔记本的重要数据/成电数据/30号数据/1546/prt200tp30bw20default20210730154622.dat",
+      "read_offset": 9544977600,
+      "read_bytes": 8388608,
+      "source_block": 1,
+      "channel": 1,
+      "source_native_fs_hz": 200000000.0,
+      "native_context_start": 39009,
+      "view_offset_in_context_us": 0.0,
+      "time_us": 100,
+      "frequency_span_mhz": 600,
+      "event_group": "adc1546_block1_event0",
+      "image": "images/adc1546_ch1_100us.png",
+      "image_width": 640,
+      "image_height": 640,
+      "role": "lfm_candidate",
+      "black_fraction": 0.90507080078125,
+      "white_fraction": 0.00038330078125,
+      "trial_label": "LFM",
+      "bbox_xywh": [
+        222,
+        304,
+        196,
+        32
+      ],
+      "physical_box": {
+        "time_us": [
+          34.7,
+          65.2
+        ],
+        "freq_mhz": [
+          -14.5,
+          14.5
+        ]
+      },
+      "annotation_method": "AI-assisted visual trial rectangle, fixed before new predictions",
+      "review_status": "independent_human_review_required",
+      "boundary_uncertainty": "time edges about 0.3us, frequency edges about 2MHz; channel1 may contain direct-path leakage"
+    },
+    {
+      "id": "iq_pa0_ch0_100us",
+      "source_id": "iq_pa0",
+      "source_path": "/media/troy/移动/实测数据/20241215/全阵列/0deg/RPA_LFM_34_b5Mhz_0.bin",
+      "read_offset": 1503238544,
+      "read_bytes": 2097152,
+      "source_block": 1,
+      "channel": 0,
+      "source_native_fs_hz": 125000000.0,
+      "native_context_start": 4133,
+      "view_offset_in_context_us": 0.0,
+      "time_us": 100,
+      "frequency_span_mhz": 600,
+      "event_group": "iq_pa0_block1_event0",
+      "image": "images/iq_pa0_ch0_100us.png",
+      "image_width": 640,
+      "image_height": 640,
+      "role": "lfm_candidate",
+      "black_fraction": 0.74303955078125,
+      "white_fraction": 0.0,
+      "trial_label": "LFM",
+      "bbox_xywh": [
+        310,
+        310,
+        28,
+        21
+      ],
+      "physical_box": {
+        "time_us": [
+          48.55,
+          52.75
+        ],
+        "freq_mhz": [
+          -10,
+          9
+        ]
+      },
+      "annotation_method": "AI-assisted visual trial rectangle, fixed before new predictions",
+      "review_status": "independent_human_review_required",
+      "boundary_uncertainty": "time edges about 0.3us, frequency edges about 2MHz"
+    },
+    {
+      "id": "iq_pa0_ch0_20us",
+      "source_id": "iq_pa0",
+      "source_path": "/media/troy/移动/实测数据/20241215/全阵列/0deg/RPA_LFM_34_b5Mhz_0.bin",
+      "read_offset": 1503238544,
+      "read_bytes": 2097152,
+      "source_block": 1,
+      "channel": 0,
+      "source_native_fs_hz": 125000000.0,
+      "native_context_start": 4133,
+      "view_offset_in_context_us": 40.0,
+      "time_us": 20,
+      "frequency_span_mhz": 600,
+      "event_group": "iq_pa0_block1_event0",
+      "image": "images/iq_pa0_ch0_20us.png",
+      "image_width": 640,
+      "image_height": 640,
+      "role": "lfm_candidate",
+      "black_fraction": 0.739970703125,
+      "white_fraction": 0.0,
+      "trial_label": "LFM",
+      "bbox_xywh": [
+        273,
+        310,
+        135,
+        21
+      ],
+      "physical_box": {
+        "time_us": [
+          8.549999999999997,
+          12.75
+        ],
+        "freq_mhz": [
+          -10,
+          9
+        ]
+      },
+      "annotation_method": "AI-assisted visual trial rectangle, fixed before new predictions",
+      "review_status": "independent_human_review_required",
+      "boundary_uncertainty": "time edges about 0.3us, frequency edges about 2MHz"
+    },
+    {
+      "id": "iq_pa30_ch0_100us",
+      "source_id": "iq_pa30",
+      "source_path": "/media/troy/移动/实测数据/20241215/全阵列/30deg/RPA_LFM_34_b5e6_f0e6_0.bin",
+      "read_offset": 1503238544,
+      "read_bytes": 2097152,
+      "source_block": 1,
+      "channel": 0,
+      "source_native_fs_hz": 125000000.0,
+      "native_context_start": 1483,
+      "view_offset_in_context_us": 0.0,
+      "time_us": 100,
+      "frequency_span_mhz": 600,
+      "event_group": "iq_pa30_block1_event0",
+      "image": "images/iq_pa30_ch0_100us.png",
+      "image_width": 640,
+      "image_height": 640,
+      "role": "lfm_candidate",
+      "black_fraction": 0.7424951171875,
+      "white_fraction": 0.0,
+      "trial_label": "LFM",
+      "bbox_xywh": [
+        294,
+        309,
+        28,
+        21
+      ],
+      "physical_box": {
+        "time_us": [
+          46.0,
+          50.3
+        ],
+        "freq_mhz": [
+          -9,
+          10
+        ]
+      },
+      "annotation_method": "AI-assisted visual trial rectangle, fixed before new predictions",
+      "review_status": "independent_human_review_required",
+      "boundary_uncertainty": "time edges about 0.4us, frequency edges about 2MHz; weaker received ridge"
+    },
+    {
+      "id": "iq_pa30_ch0_20us",
+      "source_id": "iq_pa30",
+      "source_path": "/media/troy/移动/实测数据/20241215/全阵列/30deg/RPA_LFM_34_b5e6_f0e6_0.bin",
+      "read_offset": 1503238544,
+      "read_bytes": 2097152,
+      "source_block": 1,
+      "channel": 0,
+      "source_native_fs_hz": 125000000.0,
+      "native_context_start": 1483,
+      "view_offset_in_context_us": 40.0,
+      "time_us": 20,
+      "frequency_span_mhz": 600,
+      "event_group": "iq_pa30_block1_event0",
+      "image": "images/iq_pa30_ch0_20us.png",
+      "image_width": 640,
+      "image_height": 640,
+      "role": "lfm_candidate",
+      "black_fraction": 0.73292724609375,
+      "white_fraction": 0.0,
+      "trial_label": "LFM",
+      "bbox_xywh": [
+        192,
+        309,
+        138,
+        21
+      ],
+      "physical_box": {
+        "time_us": [
+          6.0,
+          10.299999999999997
+        ],
+        "freq_mhz": [
+          -9,
+          10
+        ]
+      },
+      "annotation_method": "AI-assisted visual trial rectangle, fixed before new predictions",
+      "review_status": "independent_human_review_required",
+      "boundary_uncertainty": "time edges about 0.4us, frequency edges about 2MHz; weaker received ridge"
+    },
+    {
+      "id": "iq_sf_ch0_100us",
+      "source_id": "iq_sf",
+      "source_path": "/media/troy/移动/实测数据/20241215/RPA_SF_34_0.bin",
+      "read_offset": 1503238544,
+      "read_bytes": 2097152,
+      "source_block": 1,
+      "channel": 0,
+      "source_native_fs_hz": 125000000.0,
+      "native_context_start": 853,
+      "view_offset_in_context_us": 0.0,
+      "time_us": 100,
+      "frequency_span_mhz": 600,
+      "event_group": "iq_sf_block1_event0",
+      "image": "images/iq_sf_ch0_100us.png",
+      "image_width": 640,
+      "image_height": 640,
+      "role": "unknown_waveform",
+      "black_fraction": 0.77167724609375,
+      "white_fraction": 0.0003759765625,
+      "trial_label": "unknown_SF",
+      "bbox_xywh": [
+        305,
+        315,
+        30,
+        10
+      ],
+      "physical_box": {
+        "time_us": [
+          47.8,
+          52.2
+        ],
+        "freq_mhz": [
+          -4.5,
+          4.5
+        ]
+      },
+      "annotation_method": "AI-assisted visual trial rectangle, fixed before new predictions",
+      "review_status": "independent_human_review_required",
+      "boundary_uncertainty": "unknown waveform outline only; not a project-five-class ground truth"
+    },
+    {
+      "id": "iq_sf_ch0_20us",
+      "source_id": "iq_sf",
+      "source_path": "/media/troy/移动/实测数据/20241215/RPA_SF_34_0.bin",
+      "read_offset": 1503238544,
+      "read_bytes": 2097152,
+      "source_block": 1,
+      "channel": 0,
+      "source_native_fs_hz": 125000000.0,
+      "native_context_start": 853,
+      "view_offset_in_context_us": 40.0,
+      "time_us": 20,
+      "frequency_span_mhz": 600,
+      "event_group": "iq_sf_block1_event0",
+      "image": "images/iq_sf_ch0_20us.png",
+      "image_width": 640,
+      "image_height": 640,
+      "role": "unknown_waveform",
+      "black_fraction": 0.79802001953125,
+      "white_fraction": 0.00058349609375,
+      "trial_label": "unknown_SF",
+      "bbox_xywh": [
+        249,
+        315,
+        142,
+        10
+      ],
+      "physical_box": {
+        "time_us": [
+          7.799999999999997,
+          12.200000000000003
+        ],
+        "freq_mhz": [
+          -4.5,
+          4.5
+        ]
+      },
+      "annotation_method": "AI-assisted visual trial rectangle, fixed before new predictions",
+      "review_status": "independent_human_review_required",
+      "boundary_uncertainty": "unknown waveform outline only; not a project-five-class ground truth"
+    }
+  ],
+  "annotation_fixed_utc": "2026-11-29T11:50:11.436857+00:00",
+  "rules": "One rectangle around each complete, recognizable main ridge; include STFT ridge thickness, exclude isolated switching transients and sidelobes. SF is unknown, never background."
+}

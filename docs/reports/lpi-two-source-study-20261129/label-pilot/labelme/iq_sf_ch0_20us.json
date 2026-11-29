@@ -1,0 +1,30 @@
+{
+  "version": "5.5.0",
+  "flags": {
+    "trial_label": true,
+    "human_review_required": true
+  },
+  "shapes": [
+    {
+      "label": "unknown_SF",
+      "points": [
+        [
+          249,
+          315
+        ],
+        [
+          391,
+          325
+        ]
+      ],
+      "group_id": null,
+      "description": "unknown waveform outline only; not a project-five-class ground truth",
+      "shape_type": "rectangle",
+      "flags": {}
+    }
+  ],
+  "imagePath": "../images/iq_sf_ch0_20us.png",
+  "imageData": null,
+  "imageHeight": 640,
+  "imageWidth": 640
+}

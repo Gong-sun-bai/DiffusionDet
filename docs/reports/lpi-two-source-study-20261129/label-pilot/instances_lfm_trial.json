@@ -1,0 +1,157 @@
+{
+  "info": {
+    "description": "AI-assisted trial labels, independent human review required; diagnostic use only"
+  },
+  "images": [
+    {
+      "id": 1,
+      "file_name": "images/adc1546_ch0_100us.png",
+      "width": 640,
+      "height": 640,
+      "event_group": "adc1546_block1_event0",
+      "trial_label": true
+    },
+    {
+      "id": 2,
+      "file_name": "images/adc1546_ch1_100us.png",
+      "width": 640,
+      "height": 640,
+      "event_group": "adc1546_block1_event0",
+      "trial_label": true
+    },
+    {
+      "id": 3,
+      "file_name": "images/iq_pa0_ch0_100us.png",
+      "width": 640,
+      "height": 640,
+      "event_group": "iq_pa0_block1_event0",
+      "trial_label": true
+    },
+    {
+      "id": 4,
+      "file_name": "images/iq_pa0_ch0_20us.png",
+      "width": 640,
+      "height": 640,
+      "event_group": "iq_pa0_block1_event0",
+      "trial_label": true
+    },
+    {
+      "id": 5,
+      "file_name": "images/iq_pa30_ch0_100us.png",
+      "width": 640,
+      "height": 640,
+      "event_group": "iq_pa30_block1_event0",
+      "trial_label": true
+    },
+    {
+      "id": 6,
+      "file_name": "images/iq_pa30_ch0_20us.png",
+      "width": 640,
+      "height": 640,
+      "event_group": "iq_pa30_block1_event0",
+      "trial_label": true
+    }
+  ],
+  "annotations": [
+    {
+      "id": 1,
+      "image_id": 1,
+      "category_id": 1,
+      "bbox": [
+        222,
+        304,
+        196,
+        32
+      ],
+      "area": 6272,
+      "iscrowd": 0
+    },
+    {
+      "id": 2,
+      "image_id": 2,
+      "category_id": 1,
+      "bbox": [
+        222,
+        304,
+        196,
+        32
+      ],
+      "area": 6272,
+      "iscrowd": 0
+    },
+    {
+      "id": 3,
+      "image_id": 3,
+      "category_id": 1,
+      "bbox": [
+        310,
+        310,
+        28,
+        21
+      ],
+      "area": 588,
+      "iscrowd": 0
+    },
+    {
+      "id": 4,
+      "image_id": 4,
+      "category_id": 1,
+      "bbox": [
+        273,
+        310,
+        135,
+        21
+      ],
+      "area": 2835,
+      "iscrowd": 0
+    },
+    {
+      "id": 5,
+      "image_id": 5,
+      "category_id": 1,
+      "bbox": [
+        294,
+        309,
+        28,
+        21
+      ],
+      "area": 588,
+      "iscrowd": 0
+    },
+    {
+      "id": 6,
+      "image_id": 6,
+      "category_id": 1,
+      "bbox": [
+        192,
+        309,
+        138,
+        21
+      ],
+      "area": 2898,
+      "iscrowd": 0
+    }
+  ],
+  "categories": [
+    {
+      "id": 1,
+      "name": "LFM"
+    },
+    {
+      "id": 2,
+      "name": "NLFM"
+    },
+    {
+      "id": 3,
+      "name": "BPSK"
+    },
+    {
+      "id": 4,
+      "name": "BFSK"
+    },
+    {
+      "id": 5,
+      "name": "Frank"
+    }
+  ]
+}
