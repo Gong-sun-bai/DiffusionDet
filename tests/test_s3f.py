@@ -13,7 +13,9 @@ from tools.s3f.center import center
 from tools.s3f.data import SIZES, jobs, make_scene, write_json
 from tools.s3f.decision import (
     differences,
+    evaluated_arms,
     gate,
+    interaction,
     paired_interval,
     previous,
     training_arms,
@@ -192,6 +194,21 @@ class DispatchTests(unittest.TestCase):
                 {"0", "2"},
             )
             self.assertTrue(all("--center" in c.args[0] for c in mock.call_args_list))
+
+    def test_frozen_interaction_uses_all_four_cells(self):
+        arms = evaluated_arms(["flow", "rank_center"])
+        self.assertEqual(set(arms), {"flow", "flow_center", "rank", "rank_center"})
+        self.assertEqual(evaluated_arms(["flow", "roi"]), ["flow", "roi"])
+        result = interaction(
+            {
+                k: {"s": [v, 10]}
+                for k, v in zip(
+                    ["flow", "rank", "flow_center", "rank_center"], [2, 3, 1, 6]
+                )
+            }
+        )
+        self.assertAlmostEqual(result["estimate"], 0.4)
+        self.assertEqual(result["ci95"], [0.4, 0.4])
 
     def test_center_does_not_need_labels(self):
         gray = torch.tensor([[90, 120, 90], [140, 180, 140]]).expand(3, -1, -1).float()

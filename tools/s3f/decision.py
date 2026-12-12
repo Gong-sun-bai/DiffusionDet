@@ -13,6 +13,30 @@ def training_arms(arms):
     return list(dict.fromkeys(CENTERED.get(a, a) for a in arms))
 
 
+def interaction(pools, reps=2000):
+    # Paired difference-in-differences. The same scene indices apply to the four cells.
+    names = ("rank_center", "rank", "flow_center", "flow")
+    ids = sorted(pools["flow"])
+    data = np.array([[pools[name][k] for k in ids] for name in names])
+    if not np.all(data[:, :, 1] == data[0, :, 1]):
+        raise ValueError("Inconsistent scene counts")
+    hits = np.array([1, -1, -1, 1]) @ data[:, :, 0]
+    counts = data[0, :, 1]
+    index = np.random.default_rng(1312).integers(len(ids), size=(reps, len(ids)))
+    values = hits[index].sum(1) / counts[index].sum(1)
+    return {
+        "estimate": float(hits.sum() / counts.sum()),
+        "ci95": np.quantile(values, [0.025, 0.975]).tolist(),
+    }
+
+
+def evaluated_arms(arms):
+    """Keep the prespecified interaction contrast, without expanding the shortlist."""
+    if "rank" in arms or "rank_center" in arms:
+        return list(dict.fromkeys([*arms, "flow_center", "rank", "rank_center"]))
+    return list(arms)
+
+
 def run_dir(root, arm, seed):
     return root / f"{arm}-{seed}"
 
@@ -119,8 +143,15 @@ def decide(root, profile, arms, seeds, stage):
     comparisons = {}
     eligible = []
     files = {}
-    for arm in arms:
+    expanded = evaluated_arms(arms) if profile != "cpu" else arms
+    pool = {}
+    for arm in expanded:
         trials = [read_run(root, arm, s, split, profile) for s in seeds]
+        if arm in ("flow", "flow_center", "rank", "rank_center"):
+            pool[arm] = {
+                k: np.sum([t[1][k] for t in trials], axis=0).tolist()
+                for k in trials[0][1]
+            }
         for s in seeds:
             folder = run_dir(root, arm, s)
             for f in (
@@ -147,7 +178,7 @@ def decide(root, profile, arms, seeds, stage):
             "shift_ci95": ci,
             "failed": failed,
         }
-        if not failed and arm not in CONTROL and profile == "pilot":
+        if not failed and arm in arms and arm not in CONTROL and profile == "pilot":
             eligible.append(arm)
     eligible.sort(key=lambda k: (-comparisons[k]["mean"]["shift"], k))
     selected = eligible[: 2 if stage == "screen" else 1]
@@ -161,6 +192,8 @@ def decide(root, profile, arms, seeds, stage):
         "comparisons": comparisons,
         "evidence": files,
     }
+    if len(pool) == 4:
+        record["interaction"] = interaction(pool)
     write_json(root / (stage + ".json"), record)
     return record
 

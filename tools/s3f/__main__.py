@@ -10,7 +10,7 @@ import sys
 from concurrent.futures import ThreadPoolExecutor
 
 from .data import ROOT, SIZES, build, file_hash, read_json, write_json
-from .decision import CENTERED, decide, previous, run_dir, training_arms
+from .decision import CENTERED, decide, evaluated_arms, previous, run_dir, training_arms
 
 
 def sources():
@@ -160,7 +160,8 @@ def execute(a, root, base):
     if stage == "full" and len(slots) != 1:
         raise ValueError("Select one GPU per full run")
     bind(root, base, a.resume)
-    dispatch(root, a.profile, tasks, slots, a.resume, arms)
+    controls = evaluated_arms(arms) if a.profile != "cpu" else arms
+    dispatch(root, a.profile, tasks, slots, a.resume, controls)
     if stage != "full":
         record = decide(root, a.profile, arms, seeds, stage)
         print(f"{decision}  selected={record['selected']}")

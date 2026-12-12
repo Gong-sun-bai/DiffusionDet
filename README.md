@@ -1,5 +1,7 @@
 # 轻量化 DiffusionDet：LPI 雷达时频信号检测
 
+**实验分支**　[S3F 泛化研究与首轮诊断](docs/reports/s3f-pilot/README.md) · [小规模数据、并行筛选和全量训练命令](docs/reports/s3f-pilot/RUN.md)。CPU 数据只用于诊断，正式结论仍以原六模型为准。
+
 面向 LFM、NLFM、BPSK、BFSK、Frank 五类 LPI 雷达信号，保留 DiffusionDet 的框空间扩散检测框架，采用预训练 RepViT / MobileNetV4、窄 FPN 和六级共享动态头降低模型体量。当前 RepViT 方案以 **9.44M 参数达到统一 test AP 93.5208%**；结果基于单训练种子与本地仿真数据，下一阶段开展方法论重新设计，寻找创新点。
 
 ## 1. 环境配置与安装

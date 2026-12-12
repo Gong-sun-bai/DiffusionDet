@@ -447,6 +447,10 @@ def collect(root=ROOT, previous=None):
     result = {'schema_version': 1, 'units': 'AP/Pd/Pfa/Precision/F1 in [0,1]; time in seconds',
               'primary_comparison': {'source': PRIMARY, 'experiments': sorted(fixed)} if fixed else (previous or {}).get('primary_comparison'),
               'experiments': [entries[k] for k in sorted(entries)]}
+    # Diagnostic runs have separate sample sizes and cannot enter the fixed comparison.
+    study = 'docs/reports/s3f-pilot/results.json'
+    if (root / study).is_file():
+        result['auxiliary_studies'] = {'s3f_cpu_diagnostic': study}
     validate(result)
     return result
 

@@ -81,39 +81,29 @@ def paired_control(base, root, profile, arm, seed, device, split, resume):
 def run(root):
     seed = SEEDS[0]
     base = ROOT / ".cache/s3f/cpu"
+    report = {"results": {}}
     cal = load_split(base, "cpu", "cal")
-    noise = [sample(base / "cal", r)["image"][0] for r in cal if not r["labels"]]
-    level = torch.stack(noise).median().item()
-    rows = load_split(base, "cpu", "tune")
-    report = {"level": level, "calibration_noise_windows": len(noise), "results": {}}
-    for name in ("flow", "rank"):
-        ref, old = read_run(root, name, seed, "tune", "cpu")
-        folder = run_dir(root, name, seed)
+    report["calibration_noise_windows"] = sum(not r["labels"] for r in cal)
+    for arm in ("flow", "rank"):
+        ref, old = read_run(root, arm, seed, "tune", "cpu")
+        folder = run_dir(root, arm, seed)
         if ref["weights"] != file_hash(folder / "final.pth") or ref[
             "data"
         ] != file_hash(base / "manifest.json"):
             raise ValueError("Inconsistent control")
-        model = build_model(config("cpu", name, seed, "cpu", False))
-        model.load_state_dict(
-            torch.load(folder / "final.pth", map_location="cpu", weights_only=True)
-        )
-        model.eval()
-        pred, _ = predict(
-            model, base, "tune", rows, seed, "cpu", lambda image: center(image, level)
-        )
-        result, scenes = metrics(rows, pred, ref["thresholds"])
-        result.update(
-            weights=ref["weights"],
-            thresholds=ref["thresholds"],
-            delta_ci95=paired_interval([(old, scenes)]),
-        )
-        report["results"][name] = result
+        paired_control(base, root, "cpu", arm, seed, "cpu", "tune", resume=True)
+        trial, scenes = read_run(root, arm + "_center", seed, "tune", "cpu")
+        if (
+            trial["weights"] != ref["weights"]
+            or trial["thresholds"] != ref["thresholds"]
+        ):
+            raise ValueError("Changed reference")
+        report["level"] = float(trial["gray_level"])
+        rows = {k: trial[k] for k in ("weights", "thresholds", "coco", "f1", "low_fa")}
+        rows["delta_ci95"] = paired_interval([(old, scenes)])
+        report["results"][arm] = rows
         print(
-            name,
-            result["f1"]["shift"]["Pd"],
-            result["f1"]["FP_win"],
-            result["f1"]["FP_obj"],
-            flush=True,
+            arm, rows["f1"]["shift"]["Pd"], rows["f1"]["FP_win"], rows["f1"]["FP_obj"]
         )
     write_json(root / "centering.json", report)
 

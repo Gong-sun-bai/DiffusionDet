@@ -1,4 +1,7 @@
 {
+  "auxiliary_studies": {
+    "s3f_cpu_diagnostic": "docs/reports/s3f-pilot/results.json"
+  },
   "experiments": [
     {
       "budget": {
@@ -26,13 +29,13 @@
         }
       ],
       "evidence": {
-        "availability": "available",
+        "availability": "partial",
         "checkpoint_exists": {
-          "best": true,
-          "final": true
+          "best": false,
+          "final": false
         },
         "extractor_version": 4,
-        "run_dir_exists": true,
+        "run_dir_exists": false,
         "signature": {
           "best_checkpoint.json": [
             107,
@@ -232,13 +235,13 @@
         }
       ],
       "evidence": {
-        "availability": "available",
+        "availability": "partial",
         "checkpoint_exists": {
-          "best": true,
-          "final": true
+          "best": false,
+          "final": false
         },
         "extractor_version": 4,
-        "run_dir_exists": true,
+        "run_dir_exists": false,
         "signature": {
           "best_checkpoint.json": [
             107,
@@ -427,13 +430,13 @@
         }
       ],
       "evidence": {
-        "availability": "available",
+        "availability": "partial",
         "checkpoint_exists": {
-          "best": true,
-          "final": true
+          "best": false,
+          "final": false
         },
         "extractor_version": 4,
-        "run_dir_exists": true,
+        "run_dir_exists": false,
         "signature": {
           "best_checkpoint.json": [
             107,
@@ -611,13 +614,13 @@
       "dirty": true,
       "evaluations": [],
       "evidence": {
-        "availability": "available",
+        "availability": "missing",
         "checkpoint_exists": {
           "best": false,
           "final": false
         },
         "extractor_version": 4,
-        "run_dir_exists": true,
+        "run_dir_exists": false,
         "signature": {
           "config.yaml": [
             8321,
@@ -796,13 +799,13 @@
       "dirty": true,
       "evaluations": [],
       "evidence": {
-        "availability": "available",
+        "availability": "partial",
         "checkpoint_exists": {
-          "best": true,
-          "final": true
+          "best": false,
+          "final": false
         },
         "extractor_version": 4,
-        "run_dir_exists": true,
+        "run_dir_exists": false,
         "signature": {
           "best_checkpoint.json": [
             88,
@@ -958,13 +961,13 @@
       "dirty": true,
       "evaluations": [],
       "evidence": {
-        "availability": "available",
+        "availability": "partial",
         "checkpoint_exists": {
-          "best": true,
-          "final": true
+          "best": false,
+          "final": false
         },
         "extractor_version": 4,
-        "run_dir_exists": true,
+        "run_dir_exists": false,
         "signature": {
           "best_checkpoint.json": [
             88,
@@ -1138,13 +1141,13 @@
       "dirty": true,
       "evaluations": [],
       "evidence": {
-        "availability": "available",
+        "availability": "partial",
         "checkpoint_exists": {
-          "best": true,
-          "final": true
+          "best": false,
+          "final": false
         },
         "extractor_version": 4,
-        "run_dir_exists": true,
+        "run_dir_exists": false,
         "signature": {
           "best_checkpoint.json": [
             88,
@@ -1316,13 +1319,13 @@
       "dirty": null,
       "evaluations": [],
       "evidence": {
-        "availability": "available",
+        "availability": "missing",
         "checkpoint_exists": {
           "best": false,
           "final": false
         },
         "extractor_version": 4,
-        "run_dir_exists": true,
+        "run_dir_exists": false,
         "signature": {
           "bs12/result.json": [
             7234,
@@ -1458,13 +1461,13 @@
       "dirty": null,
       "evaluations": [],
       "evidence": {
-        "availability": "available",
+        "availability": "missing",
         "checkpoint_exists": {
           "best": false,
           "final": false
         },
         "extractor_version": 4,
-        "run_dir_exists": true,
+        "run_dir_exists": false,
         "signature": {
           "bs20/result.json": [
             9240,
@@ -1594,13 +1597,13 @@
       "dirty": true,
       "evaluations": [],
       "evidence": {
-        "availability": "available",
+        "availability": "partial",
         "checkpoint_exists": {
-          "best": true,
-          "final": true
+          "best": false,
+          "final": false
         },
         "extractor_version": 4,
-        "run_dir_exists": true,
+        "run_dir_exists": false,
         "signature": {
           "best_checkpoint.json": [
             106,
@@ -1779,13 +1782,13 @@
       "dirty": true,
       "evaluations": [],
       "evidence": {
-        "availability": "available",
+        "availability": "partial",
         "checkpoint_exists": {
-          "best": true,
-          "final": true
+          "best": false,
+          "final": false
         },
         "extractor_version": 4,
-        "run_dir_exists": true,
+        "run_dir_exists": false,
         "signature": {
           "best_checkpoint.json": [
             106,
@@ -1958,13 +1961,13 @@
       "dirty": null,
       "evaluations": [],
       "evidence": {
-        "availability": "available",
+        "availability": "missing",
         "checkpoint_exists": {
           "best": false,
           "final": false
         },
         "extractor_version": 4,
-        "run_dir_exists": true,
+        "run_dir_exists": false,
         "signature": {
           "bs10/result.json": [
             10646,
@@ -2189,13 +2192,13 @@
       "dirty": true,
       "evaluations": [],
       "evidence": {
-        "availability": "available",
+        "availability": "partial",
         "checkpoint_exists": {
-          "best": true,
-          "final": true
+          "best": false,
+          "final": false
         },
         "extractor_version": 4,
-        "run_dir_exists": true,
+        "run_dir_exists": false,
         "signature": {
           "best_checkpoint.json": [
             88,
@@ -2367,13 +2370,13 @@
       "dirty": true,
       "evaluations": [],
       "evidence": {
-        "availability": "available",
+        "availability": "partial",
         "checkpoint_exists": {
-          "best": true,
-          "final": true
+          "best": false,
+          "final": false
         },
         "extractor_version": 4,
-        "run_dir_exists": true,
+        "run_dir_exists": false,
         "signature": {
           "best_checkpoint.json": [
             88,
@@ -2538,13 +2541,13 @@
       "dirty": true,
       "evaluations": [],
       "evidence": {
-        "availability": "available",
+        "availability": "partial",
         "checkpoint_exists": {
-          "best": true,
-          "final": true
+          "best": false,
+          "final": false
         },
         "extractor_version": 4,
-        "run_dir_exists": true,
+        "run_dir_exists": false,
         "signature": {
           "best_checkpoint.json": [
             88,
@@ -2710,13 +2713,13 @@
       "dirty": true,
       "evaluations": [],
       "evidence": {
-        "availability": "available",
+        "availability": "partial",
         "checkpoint_exists": {
-          "best": true,
-          "final": true
+          "best": false,
+          "final": false
         },
         "extractor_version": 4,
-        "run_dir_exists": true,
+        "run_dir_exists": false,
         "signature": {
           "best_checkpoint.json": [
             105,
@@ -2864,13 +2867,13 @@
       "dirty": true,
       "evaluations": [],
       "evidence": {
-        "availability": "available",
+        "availability": "partial",
         "checkpoint_exists": {
-          "best": true,
-          "final": true
+          "best": false,
+          "final": false
         },
         "extractor_version": 4,
-        "run_dir_exists": true,
+        "run_dir_exists": false,
         "signature": {
           "best_checkpoint.json": [
             105,
@@ -3029,13 +3032,13 @@
       "dirty": true,
       "evaluations": [],
       "evidence": {
-        "availability": "available",
+        "availability": "partial",
         "checkpoint_exists": {
-          "best": true,
-          "final": true
+          "best": false,
+          "final": false
         },
         "extractor_version": 4,
-        "run_dir_exists": true,
+        "run_dir_exists": false,
         "signature": {
           "best_checkpoint.json": [
             106,
@@ -3265,13 +3268,13 @@
       "dirty": null,
       "evaluations": [],
       "evidence": {
-        "availability": "available",
+        "availability": "partial",
         "checkpoint_exists": {
           "best": false,
-          "final": true
+          "final": false
         },
         "extractor_version": 4,
-        "run_dir_exists": true,
+        "run_dir_exists": false,
         "signature": {
           "config.yaml": [
             6986,
@@ -3375,13 +3378,13 @@
       "dirty": null,
       "evaluations": [],
       "evidence": {
-        "availability": "available",
+        "availability": "partial",
         "checkpoint_exists": {
           "best": false,
-          "final": true
+          "final": false
         },
         "extractor_version": 4,
-        "run_dir_exists": true,
+        "run_dir_exists": false,
         "signature": {
           "config.yaml": [
             6957,
@@ -3485,13 +3488,13 @@
       "dirty": null,
       "evaluations": [],
       "evidence": {
-        "availability": "available",
+        "availability": "partial",
         "checkpoint_exists": {
           "best": false,
-          "final": true
+          "final": false
         },
         "extractor_version": 4,
-        "run_dir_exists": true,
+        "run_dir_exists": false,
         "signature": {
           "config.yaml": [
             6941,
@@ -3597,13 +3600,13 @@
       "dirty": null,
       "evaluations": [],
       "evidence": {
-        "availability": "available",
+        "availability": "partial",
         "checkpoint_exists": {
           "best": false,
-          "final": true
+          "final": false
         },
         "extractor_version": 4,
-        "run_dir_exists": true,
+        "run_dir_exists": false,
         "signature": {
           "config.yaml": [
             7110,
@@ -3707,13 +3710,13 @@
       "dirty": null,
       "evaluations": [],
       "evidence": {
-        "availability": "available",
+        "availability": "partial",
         "checkpoint_exists": {
           "best": false,
-          "final": true
+          "final": false
         },
         "extractor_version": 4,
-        "run_dir_exists": true,
+        "run_dir_exists": false,
         "signature": {
           "config.yaml": [
             7114,
@@ -3818,13 +3821,13 @@
       "dirty": true,
       "evaluations": [],
       "evidence": {
-        "availability": "available",
+        "availability": "partial",
         "checkpoint_exists": {
           "best": false,
-          "final": true
+          "final": false
         },
         "extractor_version": 4,
-        "run_dir_exists": true,
+        "run_dir_exists": false,
         "signature": {
           "config.yaml": [
             7683,
@@ -3943,13 +3946,13 @@
       "dirty": true,
       "evaluations": [],
       "evidence": {
-        "availability": "available",
+        "availability": "partial",
         "checkpoint_exists": {
-          "best": true,
-          "final": true
+          "best": false,
+          "final": false
         },
         "extractor_version": 4,
-        "run_dir_exists": true,
+        "run_dir_exists": false,
         "signature": {
           "best_checkpoint.json": [
             107,
@@ -4066,13 +4069,13 @@
       "dirty": true,
       "evaluations": [],
       "evidence": {
-        "availability": "available",
+        "availability": "partial",
         "checkpoint_exists": {
-          "best": true,
-          "final": true
+          "best": false,
+          "final": false
         },
         "extractor_version": 4,
-        "run_dir_exists": true,
+        "run_dir_exists": false,
         "signature": {
           "best_checkpoint.json": [
             106,
@@ -4215,13 +4218,13 @@
       "dirty": true,
       "evaluations": [],
       "evidence": {
-        "availability": "available",
+        "availability": "partial",
         "checkpoint_exists": {
-          "best": true,
-          "final": true
+          "best": false,
+          "final": false
         },
         "extractor_version": 4,
-        "run_dir_exists": true,
+        "run_dir_exists": false,
         "signature": {
           "best_checkpoint.json": [
             105,
@@ -4365,13 +4368,13 @@
       "dirty": true,
       "evaluations": [],
       "evidence": {
-        "availability": "available",
+        "availability": "partial",
         "checkpoint_exists": {
-          "best": true,
-          "final": true
+          "best": false,
+          "final": false
         },
         "extractor_version": 4,
-        "run_dir_exists": true,
+        "run_dir_exists": false,
         "signature": {
           "best_checkpoint.json": [
             106,
@@ -4514,13 +4517,13 @@
       "dirty": true,
       "evaluations": [],
       "evidence": {
-        "availability": "available",
+        "availability": "partial",
         "checkpoint_exists": {
-          "best": true,
-          "final": true
+          "best": false,
+          "final": false
         },
         "extractor_version": 4,
-        "run_dir_exists": true,
+        "run_dir_exists": false,
         "signature": {
           "best_checkpoint.json": [
             106,
@@ -4663,13 +4666,13 @@
       "dirty": true,
       "evaluations": [],
       "evidence": {
-        "availability": "available",
+        "availability": "partial",
         "checkpoint_exists": {
-          "best": true,
-          "final": true
+          "best": false,
+          "final": false
         },
         "extractor_version": 4,
-        "run_dir_exists": true,
+        "run_dir_exists": false,
         "signature": {
           "best_checkpoint.json": [
             106,
@@ -4813,13 +4816,13 @@
       "dirty": true,
       "evaluations": [],
       "evidence": {
-        "availability": "available",
+        "availability": "partial",
         "checkpoint_exists": {
-          "best": true,
-          "final": true
+          "best": false,
+          "final": false
         },
         "extractor_version": 4,
-        "run_dir_exists": true,
+        "run_dir_exists": false,
         "signature": {
           "best_checkpoint.json": [
             106,
@@ -4963,13 +4966,13 @@
       "dirty": true,
       "evaluations": [],
       "evidence": {
-        "availability": "available",
+        "availability": "partial",
         "checkpoint_exists": {
-          "best": true,
-          "final": true
+          "best": false,
+          "final": false
         },
         "extractor_version": 4,
-        "run_dir_exists": true,
+        "run_dir_exists": false,
         "signature": {
           "best_checkpoint.json": [
             105,
@@ -5113,13 +5116,13 @@
       "dirty": true,
       "evaluations": [],
       "evidence": {
-        "availability": "available",
+        "availability": "partial",
         "checkpoint_exists": {
-          "best": true,
-          "final": true
+          "best": false,
+          "final": false
         },
         "extractor_version": 4,
-        "run_dir_exists": true,
+        "run_dir_exists": false,
         "signature": {
           "best_checkpoint.json": [
             107,
@@ -5267,13 +5270,13 @@
       "dirty": false,
       "evaluations": [],
       "evidence": {
-        "availability": "available",
+        "availability": "partial",
         "checkpoint_exists": {
-          "best": true,
-          "final": true
+          "best": false,
+          "final": false
         },
         "extractor_version": 4,
-        "run_dir_exists": true,
+        "run_dir_exists": false,
         "signature": {
           "best_checkpoint.json": [
             107,
@@ -5386,13 +5389,13 @@
       "dirty": true,
       "evaluations": [],
       "evidence": {
-        "availability": "available",
+        "availability": "partial",
         "checkpoint_exists": {
-          "best": true,
-          "final": true
+          "best": false,
+          "final": false
         },
         "extractor_version": 4,
-        "run_dir_exists": true,
+        "run_dir_exists": false,
         "signature": {
           "best_checkpoint.json": [
             107,
@@ -5506,13 +5509,13 @@
       "dirty": true,
       "evaluations": [],
       "evidence": {
-        "availability": "available",
+        "availability": "missing",
         "checkpoint_exists": {
           "best": false,
-          "final": true
+          "final": false
         },
         "extractor_version": 4,
-        "run_dir_exists": true,
+        "run_dir_exists": false,
         "signature": {
           "config.yaml": [
             7887,
@@ -5617,13 +5620,13 @@
         }
       ],
       "evidence": {
-        "availability": "available",
+        "availability": "partial",
         "checkpoint_exists": {
-          "best": true,
-          "final": true
+          "best": false,
+          "final": false
         },
         "extractor_version": 4,
-        "run_dir_exists": true,
+        "run_dir_exists": false,
         "signature": {
           "config.yaml": [
             1143,
@@ -5775,13 +5778,13 @@
         }
       ],
       "evidence": {
-        "availability": "available",
+        "availability": "partial",
         "checkpoint_exists": {
-          "best": true,
-          "final": true
+          "best": false,
+          "final": false
         },
         "extractor_version": 4,
-        "run_dir_exists": true,
+        "run_dir_exists": false,
         "signature": {
           "config.yaml": [
             1143,
@@ -5933,13 +5936,13 @@
         }
       ],
       "evidence": {
-        "availability": "available",
+        "availability": "partial",
         "checkpoint_exists": {
-          "best": true,
-          "final": true
+          "best": false,
+          "final": false
         },
         "extractor_version": 4,
-        "run_dir_exists": true,
+        "run_dir_exists": false,
         "signature": {
           "config.yaml": [
             1143,
@@ -6082,13 +6085,13 @@
       "dirty": true,
       "evaluations": [],
       "evidence": {
-        "availability": "available",
+        "availability": "partial",
         "checkpoint_exists": {
-          "best": true,
-          "final": true
+          "best": false,
+          "final": false
         },
         "extractor_version": 4,
-        "run_dir_exists": true,
+        "run_dir_exists": false,
         "signature": {
           "config.yaml": [
             1114,
@@ -6191,13 +6194,13 @@
       "dirty": true,
       "evaluations": [],
       "evidence": {
-        "availability": "available",
+        "availability": "partial",
         "checkpoint_exists": {
-          "best": true,
-          "final": true
+          "best": false,
+          "final": false
         },
         "extractor_version": 4,
-        "run_dir_exists": true,
+        "run_dir_exists": false,
         "signature": {
           "config.yaml": [
             1114,
@@ -6303,13 +6306,13 @@
       "dirty": true,
       "evaluations": [],
       "evidence": {
-        "availability": "available",
+        "availability": "partial",
         "checkpoint_exists": {
-          "best": true,
-          "final": true
+          "best": false,
+          "final": false
         },
         "extractor_version": 4,
-        "run_dir_exists": true,
+        "run_dir_exists": false,
         "signature": {
           "config.yaml": [
             1114,
@@ -6415,13 +6418,13 @@
       "dirty": true,
       "evaluations": [],
       "evidence": {
-        "availability": "available",
+        "availability": "partial",
         "checkpoint_exists": {
-          "best": true,
-          "final": true
+          "best": false,
+          "final": false
         },
         "extractor_version": 4,
-        "run_dir_exists": true,
+        "run_dir_exists": false,
         "signature": {
           "config.yaml": [
             1114,
@@ -6527,13 +6530,13 @@
       "dirty": true,
       "evaluations": [],
       "evidence": {
-        "availability": "available",
+        "availability": "partial",
         "checkpoint_exists": {
-          "best": true,
-          "final": true
+          "best": false,
+          "final": false
         },
         "extractor_version": 4,
-        "run_dir_exists": true,
+        "run_dir_exists": false,
         "signature": {
           "config.yaml": [
             1114,
@@ -6639,13 +6642,13 @@
       "dirty": null,
       "evaluations": [],
       "evidence": {
-        "availability": "available",
+        "availability": "missing",
         "checkpoint_exists": {
           "best": false,
           "final": false
         },
         "extractor_version": 4,
-        "run_dir_exists": true,
+        "run_dir_exists": false,
         "signature": {
           "bs16/result.json": [
             4089,
@@ -6769,13 +6772,13 @@
       "dirty": null,
       "evaluations": [],
       "evidence": {
-        "availability": "available",
+        "availability": "missing",
         "checkpoint_exists": {
           "best": false,
           "final": false
         },
         "extractor_version": 4,
-        "run_dir_exists": true,
+        "run_dir_exists": false,
         "signature": {
           "bs16/result.json": [
             3527,
@@ -6887,13 +6890,13 @@
       "dirty": null,
       "evaluations": [],
       "evidence": {
-        "availability": "available",
+        "availability": "missing",
         "checkpoint_exists": {
           "best": false,
           "final": false
         },
         "extractor_version": 4,
-        "run_dir_exists": true,
+        "run_dir_exists": false,
         "signature": {
           "bs112-r2/result.json": [
             2372,
@@ -7011,13 +7014,13 @@
       "dirty": true,
       "evaluations": [],
       "evidence": {
-        "availability": "available",
+        "availability": "partial",
         "checkpoint_exists": {
-          "best": true,
-          "final": true
+          "best": false,
+          "final": false
         },
         "extractor_version": 4,
-        "run_dir_exists": true,
+        "run_dir_exists": false,
         "signature": {
           "config.yaml": [
             1123,
@@ -7132,13 +7135,13 @@
       "dirty": true,
       "evaluations": [],
       "evidence": {
-        "availability": "available",
+        "availability": "partial",
         "checkpoint_exists": {
-          "best": true,
-          "final": true
+          "best": false,
+          "final": false
         },
         "extractor_version": 4,
-        "run_dir_exists": true,
+        "run_dir_exists": false,
         "signature": {
           "config.yaml": [
             1123,
@@ -7253,13 +7256,13 @@
       "dirty": true,
       "evaluations": [],
       "evidence": {
-        "availability": "available",
+        "availability": "partial",
         "checkpoint_exists": {
-          "best": true,
-          "final": true
+          "best": false,
+          "final": false
         },
         "extractor_version": 4,
-        "run_dir_exists": true,
+        "run_dir_exists": false,
         "signature": {
           "config.yaml": [
             1123,
@@ -7374,13 +7377,13 @@
       "dirty": true,
       "evaluations": [],
       "evidence": {
-        "availability": "available",
+        "availability": "partial",
         "checkpoint_exists": {
-          "best": true,
-          "final": true
+          "best": false,
+          "final": false
         },
         "extractor_version": 4,
-        "run_dir_exists": true,
+        "run_dir_exists": false,
         "signature": {
           "config.yaml": [
             1114,
