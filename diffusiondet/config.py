@@ -61,6 +61,17 @@ def add_diffusiondet_config(cfg):
     cfg.MODEL.DiffusionDet.RENEWAL_THRESHOLD = 0.5
     cfg.MODEL.DiffusionDet.ENSEMBLE_MODE = "legacy_nonfinal"
 
+    # Only the paired experiment runner supplies the additional training metadata.
+    s3f = cfg.MODEL.DiffusionDet.S3F = CN()
+    s3f.ENABLED = False
+    s3f.QUALITY = "off"
+    s3f.QUALITY_WEIGHT = 0.2
+    s3f.PAIR = "off"
+    s3f.PAIR_WEIGHT = 0.5
+    s3f.MASK_WEIGHT = 0.0
+    s3f.FA_WEIGHT = 0.0
+    s3f.RANK_WEIGHT = 0.0
+
     # Inference
     cfg.MODEL.DiffusionDet.USE_NMS = True
 

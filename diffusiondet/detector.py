@@ -187,6 +187,11 @@ class DiffusionDet(nn.Module):
             cfg=cfg, num_classes=self.num_classes, matcher=matcher, weight_dict=weight_dict, eos_coef=no_object_weight,
             losses=losses, use_focal=self.use_focal,)
 
+        self.s3f = None
+        if transport.S3F.ENABLED:
+            from .s3f import S3F
+            self.s3f = S3F(transport.S3F, self.hidden_dim)
+
         pixel_mean = torch.Tensor(cfg.MODEL.PIXEL_MEAN).to(self.device).view(3, 1, 1)
         pixel_std = torch.Tensor(cfg.MODEL.PIXEL_STD).to(self.device).view(3, 1, 1)
         self.normalizer = lambda x: (x - pixel_mean) / pixel_std
@@ -561,6 +566,9 @@ class DiffusionDet(nn.Module):
             feature = src[f]
             features.append(feature)
 
+        if self.s3f is not None:
+            features, quality = self.s3f.condition(features)
+
         # Prepare Proposals.
         if not self.training:
             if self.transport == "flow_matching":
@@ -616,6 +624,10 @@ class DiffusionDet(nn.Module):
                     images_whwh,
                 )
             )
+        if self.s3f is not None:
+            loss_dict.update(self.s3f.losses(
+                features[0], quality, batched_inputs, output, targets, self.criterion.matcher
+            ))
         return loss_dict
 
     def prepare_diffusion_repeat(self, gt_boxes):
