@@ -284,7 +284,7 @@
     }
   },
   "full": {
-    "state": "not_started",
+    "state": "launched",
     "epochs": 200,
     "steps_per_run": 100000,
     "monitor_epochs": [
@@ -296,12 +296,59 @@
     "seed_pairs": 3,
     "candidate": "frequency",
     "test_images": 8200,
-    "test_predictions": 0,
     "expected_hours_without_validation": 226.68,
     "preflight": {
       "train": 12000,
       "selection": 600,
       "parameters": 6038121
+    },
+    "test_predictions_at_launch": 0,
+    "launch": {
+      "started": "2026-12-13T18:45:37+08:00",
+      "service": "dd-paired-full-20261213.service",
+      "timer": "dd-paired-full-20261213-check.timer",
+      "batch": "runs/paired_bg_batches/full-20261213",
+      "status": "runs/paired_bg_batches/full-20261213/status.json",
+      "progress": "runs/paired_bg_batches/full-20261213/progress.md",
+      "jobs": [
+        [
+          "pb-001",
+          "raw",
+          40244023
+        ],
+        [
+          "pb-002",
+          "frequency",
+          40244023
+        ],
+        [
+          "pb-003",
+          "raw",
+          40244024
+        ],
+        [
+          "pb-004",
+          "frequency",
+          40244024
+        ],
+        [
+          "pb-005",
+          "raw",
+          40244025
+        ],
+        [
+          "pb-006",
+          "frequency",
+          40244025
+        ]
+      ],
+      "hashes": {
+        "plan.json": "baa534f0321a458f3eec1168ae6dd30c0a870f74e459204651588afaed3a71cd",
+        "queue.py": "e350523addeb384bd7e52e919dd7fbd7caab75e1e39b69d5e86c97e1c92bb5b0",
+        "check.py": "33463f9a86b5a2d0200cc3d2e68b42f36ed246f7bc2ca85153ccfb53e5841e8d"
+      },
+      "initial_source": "62e24cd930b546900374a6ef86e03a85fee4ccee94646dbeeb767d376949c194",
+      "initial_weights": "fd101c3ec908077c2bbcf7bce464717f279a4c5bcd6d1974ac4b29de4a7e322b"
     }
   },
   "protocol_sha256": {
@@ -333,7 +380,7 @@
     "transfer.json": "14fe64484e2d8665bcb546367dc7225948c9621c7c72187c141b3345fbd906ab"
   },
   "report_files_sha256": {
-    "README.md": "570470ff3de206fdbf9a20b9afea87e5ffe452363383de32f40155b78ff072cc",
+    "README.md": "1413a2077f3b6d7fdebb73ef1722f951d9ec92727ce4abd9cbd748199fdef4a5",
     "duration.png": "56153289982f9cf78b3d6af645c35de403de18f2ad56d244a11e15909d3303c6",
     "interaction.png": "8bd619871c79f4b3eb2a2c208956b3bcf883179c2fc9cddcfe943bc0c78c3b9d",
     "sensitivity.png": "68159dbcc96380d3b71219e10efe558a73b006de1d14fe56edc3f414a3f9cb1a",
@@ -341,6 +388,6 @@
     "论文初稿.docx": "1860dfd3746e657babb0d7ff84f3cbc926669a9d57fd93ea8001ca3cc10a8c65",
     "论文初稿.md": "e7b2863e5ac1316854cea974b33c61f94c08086856704aa2fea474b0dcf9c7c5",
     "论文初稿.pdf": "dd414d54e1c5dbba3b25a58137c1d883668eb702dde04cb66da8e6768ba38ad6",
-    "运行指南.md": "8a5f94d9faf33780fb6baaf195068224c63ef25b5f2b2dc152d5dcdbde7d0d11"
+    "运行指南.md": "c6914e105c9f5069d4b3a8f73e598547089949ebccac87ff7807032d61c22ca8"
   }
 }

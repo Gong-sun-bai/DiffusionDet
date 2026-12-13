@@ -55,6 +55,8 @@ def train_epoch(model, optimizer, images, rows, order, arm, cfg, start):
         torch.nn.utils.clip_grad_norm_(model.parameters(), cfg["clip_grad_norm"], error_if_nonfinite=True)
         optimizer.step()
         losses.append(float(loss.detach()))
+        if step == 1 or step % 50 == 0:
+            print(f"step={step} loss={losses[-1]:.5f} lr={optimizer.param_groups[0]['lr']:.7g}", flush=True)
     return losses
 
 
