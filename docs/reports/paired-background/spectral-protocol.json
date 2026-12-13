@@ -1,0 +1,15 @@
+{
+  "origin": "根据独立双轴消融提出的后续问题，先前发现仅作探索。使用全新场景，不动完整 test。",
+  "seed": 2026121319,
+  "n": 180,
+  "per_family": 180,
+  "arms": ["raw", "frequency", "conditional"],
+  "primary_detector": "lpi-002",
+  "threshold": 0.45,
+  "inference_seed": 40244023,
+  "conditions": "沿用中程七视图、四背景族的参数分布。单次冻结，主比较 frequency - raw，新增公式 conditional - frequency 单独检验。",
+  "formula": "频率项 41 点平滑，功率均值归一化。短时超出时间中位灰度超过 3 dB 的列，用列相对功率倒数收缩相对谱偏差。无其他调参。",
+  "statistics": "共同固定阈值，按场景和空窗族分层成对重采样 5000 次。两项增益检验分别报告 Bonferroni 校正的 97.5% 区间。",
+  "primary": "frequency 的全体目标 F1 至少增加 2 点，调整后区间下界大于 0，四困难条件合计 Pd 和常见条件逐档最多降 1 点，混合 Pd 最多降 2 点，AP 最多降 0.5 点，各族空窗最多增 1，P95 增幅最多 15%。",
+  "secondary": "conditional 对 frequency 的 F1 调整后区间下界大于 0，混合 Pd 不降低，且混合空窗误报不增加才支持附加项。"
+}

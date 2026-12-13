@@ -1,0 +1,346 @@
+{
+  "name": "轻量扩散检测器的时频背景校正与误报分析",
+  "date": "2026-12-13",
+  "branch": "experiment/paired-background-study",
+  "base_commit": "370f2e3430fba7a1bf85580c564b10311733ffe9",
+  "workspace": "保留已有未提交修改。运行时版本以各自 start.json、source.json 和 snapshot 为准。",
+  "ranking": "auxiliary_only",
+  "units": "AP, F1, Pd, Pfa 和差值均为比例。延迟以毫秒计。",
+  "proposal": {
+    "name": "S3F_DiffusionDet_LPI_Methodology_Proposal.docx",
+    "sha256": "ad271cb7ecdb40687c1bb445209a86e9bee0410aab5e7591daa670258da1c1ab"
+  },
+  "other_worktree": {
+    "branch": "experiment/s3f-generalization-pilot",
+    "head": "9faf8de",
+    "copied_from": [
+      "docs/reports/s3f-pilot/gpu/metrics.csv",
+      "runs/analysis/s3f-test-001/snr/20261213T015240Z/summary.json"
+    ]
+  },
+  "data": {
+    "path": ".cache/paired_bg",
+    "images": 30505,
+    "annotations": 57840,
+    "scene_ids_including_blank": 14755,
+    "audit": "evidence/data.json"
+  },
+  "runs": [
+    {
+      "id": "adapt-test-001",
+      "path": "runs/paired_bg/adapt-test-001__axis-adaptation",
+      "state": "completed",
+      "start_sha256": "f406ac7ddfbbfb8dfa1c520d299f854a58cac9c2582e3e04449489a20fc974ea",
+      "source_sha256": "38821c11d77fb32199898ba1f67f50dc9601b1c2ccb4d010788bd54217ebe942",
+      "finished_sha256": "6c4e5e75a11bbe7f8e8183d3353589889308d497ba233765506d0b6067c0931d",
+      "comparison_sha256": "eea6c67c55010a8212adbb06eb333503f7764eec0be5398dd9d2b2fe879d7b24",
+      "evaluations": [
+        {
+          "utc": "20261213T023903.533815Z",
+          "evidence": "epoch-1.json"
+        },
+        {
+          "utc": "20261213T024151.089779Z",
+          "evidence": "epoch-3.json"
+        },
+        {
+          "utc": "20261213T024438.235293Z",
+          "evidence": "epoch-9.json"
+        }
+      ],
+      "training": {
+        "raw": {
+          "order": "cab9a610033b299f42d1316fc2c2c0d6c40746ae2b36887e0693f5176851183c",
+          "log_sha256": "b22f8a91e147d98e2af0ccf38f14d97a07497f432d46a2a4eeb1507db319a29c",
+          "weights": {
+            "1": "1b27e2188e8af4445babe0b69515df5e9f96dfed25c6760a6d35ded42c9c5c99",
+            "3": "703f050823f695a9834a3d0d5a652c3ef2330380ec4dee51044783e769699432",
+            "9": "d56bfdb57f0939c191cad6343851e45b7be2c8071249ddc3e6cece3c57bbc139"
+          }
+        },
+        "analytic": {
+          "order": "cab9a610033b299f42d1316fc2c2c0d6c40746ae2b36887e0693f5176851183c",
+          "log_sha256": "f82851dd541841bd971e21e78120478a08e80755a692cd7f167bbdb331a0c810",
+          "weights": {
+            "1": "e54c87645322fbdfbb32028168baef9f7caa7851e048713571053558b54ea1ac",
+            "3": "ff6d94d48cb7fee2496c1d13461e5508edab2cbc7eccff9a1a6232faf0e4130b",
+            "9": "d29a0ffab48453c417ab1c4ffcf80857d11fbe085fbdd27bafefb06d89a082d7"
+          }
+        }
+      }
+    },
+    {
+      "id": "adapt-test-002",
+      "path": "runs/paired_bg/adapt-test-002__axis-adaptation",
+      "state": "completed",
+      "start_sha256": "ab65a32ebf5765ba0407364891be38762bbfd7558a5b7a679d5e36b0bf11b21f",
+      "source_sha256": "0349b1a1c44b98aa9fd4e07e0ab7fc67a5c8c156477bd01ea2edee364f872a62",
+      "finished_sha256": "e793b6760afdbad94df5a2102e1fd9c21b70892b5bcbbadfe403dbd49b06ba41",
+      "comparison_sha256": "18d24b0f6cb4927d12b0b5d607510ce15386f30ad6397f80d28b1ba5c1e51064",
+      "evaluations": [
+        {
+          "utc": "20261213T071644.715640Z",
+          "evidence": "frequency-epoch-1.json"
+        },
+        {
+          "utc": "20261213T071810.188501Z",
+          "evidence": "frequency-epoch-3.json"
+        },
+        {
+          "utc": "20261213T071934.552271Z",
+          "evidence": "frequency-epoch-9.json"
+        }
+      ],
+      "training": {
+        "frequency": {
+          "order": "cab9a610033b299f42d1316fc2c2c0d6c40746ae2b36887e0693f5176851183c",
+          "log_sha256": "ac87543d73010f6728a6afda0909b5d2cdf1eb40e7748f35fe03a7fbb3e17562",
+          "weights": {
+            "1": "9c1d6385f165e04bf43f4e80e525fdc0da291d24bdf245538d18e03f53b5c351",
+            "3": "36cd3d45eaa796532da2708123f86455455bdfa46950d1b91865c764ae602213",
+            "9": "533b93e8d54a59a80dc5e043da4e09c6bc034185572310316cee36c4400fd399"
+          }
+        }
+      }
+    },
+    {
+      "id": "axis-test-001",
+      "path": "runs/paired_bg/axis-test-001__axis/lpi-002",
+      "state": "interrupted",
+      "start_sha256": "6bc710e04d86c1c3df6c45f18e41abb0437b8a3314f0a6d38e2740d8621f0a03",
+      "source_sha256": "1c913ec78445c553ba5a7c047992c3afa9abda1dce6b6a85fe6bef719b8214be",
+      "raw_cal_sha256": "4229b4d39fc52662e06be333b22ee419cb55d4e1cf7d905d29745204f60d577a",
+      "confirmed_images": 0
+    },
+    {
+      "id": "axis-test-002",
+      "path": "runs/paired_bg/axis-test-002__axis/lpi-001",
+      "state": "completed",
+      "start_sha256": "10efa71fcd7212d349d78c9e9e95585c2bfb3ca89284121257cf4a5458c8cee1",
+      "source_sha256": "4841fabf312d753aaf940d8ab1fd29881b1ac65c633724691c5aeb51b6985cfa",
+      "finished_sha256": "5b2c9df977a9d2be078f5904d4980b1c51f719cbb01bcf8546e5fb9c78dbf2a5",
+      "decision_sha256": "04ad8defcd6b38d3630b1631b7f2dfb3f7568b860fcce5009bae3a4b07c18afa",
+      "evaluations": [
+        {
+          "utc": "20261213T022517.186687Z",
+          "evidence": "axis-lpi-001.json"
+        }
+      ]
+    },
+    {
+      "id": "axis-test-002",
+      "path": "runs/paired_bg/axis-test-002__axis/lpi-002",
+      "state": "completed",
+      "start_sha256": "a8a1955b34e1f58dbe197e42afc2b93f3b349149d133f1f437a515fd34003d08",
+      "source_sha256": "1c913ec78445c553ba5a7c047992c3afa9abda1dce6b6a85fe6bef719b8214be",
+      "finished_sha256": "959a82ebe7aaea4981acf9e97d6957147af0fa967581af020f94154d291fd741",
+      "decision_sha256": "e6823ab63c3a62985f1e81b81a65bdff1e4195b2321bbe3988da0e9ea6645e58",
+      "evaluations": [
+        {
+          "utc": "20261213T021715.862796Z",
+          "evidence": "axis-lpi-002.json"
+        }
+      ]
+    },
+    {
+      "id": "bg-test-001",
+      "path": "runs/paired_bg/bg-test-001__paired-background/short",
+      "state": "completed",
+      "start_sha256": "80fad65bba7a18fd5eb3e76fc617ea6396bf34a6d5c818f0bf824aa80e073e10",
+      "source_sha256": "bde63d642e0a378d225fabb28aec31718bf4e438e5e85f97e467fcdfeb716a97",
+      "finished_sha256": "acf69a92937621a2b29ebec60d593654013dde02a41034debce417523df70b53",
+      "decision_sha256": "0d177fa8e410714448646b38604af38c4246e6adfcd9793f3599e3a289541256",
+      "evaluations": [
+        {
+          "utc": "20261213T021012.466257Z",
+          "evidence": "short.json"
+        }
+      ]
+    },
+    {
+      "id": "pipeline-test-001",
+      "path": "runs/paired_bg/pipeline-test-001__pipeline",
+      "state": "failed",
+      "start_sha256": "cd4097400a3143696ab1da6889181d9c593bbe31af50baccab399269669d7634",
+      "reason": "PyTorch 拒绝以 .saving 命名的临时文件。修改为 model_latest.tmp.pth 后用新编号重测。"
+    },
+    {
+      "id": "pipeline-test-002",
+      "path": "runs/paired_bg/pipeline-test-002__pipeline",
+      "state": "smoke_passed",
+      "start_sha256": "4b06a41270a73adaf4b9965947549addb5d46ad854ea939d67d3f8f7217a3070",
+      "verification_sha256": "4ac715ebb665efeea32741562cef84ef848e5dfe440aafa1f306e1fd7b8beb09",
+      "training_groups": 6,
+      "resume_from": [
+        0,
+        1
+      ],
+      "steps_per_group": 2,
+      "peak_bytes": 18984235520,
+      "comparison": "test-78a32436ec1e/evaluations/20261213T072442.091707Z/comparison.json",
+      "monitor_epochs": []
+    },
+    {
+      "id": "pipeline-test-003",
+      "path": "runs/paired_bg/pipeline-test-003__pipeline",
+      "state": "smoke_passed",
+      "start_sha256": "62d2824a2216fe97b392741c7a6d661e1dc5b6be591bbd4d004e5408c2b82d83",
+      "verification_sha256": "fa858ceef0df579b6416dfd9bf480098ff5c3243e782bfbb312ca901183ff0a1",
+      "training_groups": 6,
+      "resume_from": [
+        0,
+        1
+      ],
+      "steps_per_group": 2,
+      "peak_bytes": 18984235520,
+      "comparison": "test-78a32436ec1e/evaluations/20261213T072616.532279Z/comparison.json",
+      "monitor_epochs": [
+        2
+      ]
+    },
+    {
+      "id": "spectral-test-001",
+      "path": "runs/paired_bg/spectral-test-001__spectral",
+      "state": "completed",
+      "start_sha256": "cfe93cd0fe81b066778a785ee031075261214f2ff364401a74ff09ebcdd961b6",
+      "source_sha256": "df7579b0caae759e6c4a364a6ea5b79b2669e116aa5da27de193e49de21f9676",
+      "decision_sha256": "057c7867d0754186fe08ac1c3ec740c1ca4a5db132191b79f10a415d1fa30ae3",
+      "evaluations": [
+        {
+          "utc": "20261213T024815.102660Z",
+          "evidence": "spectral.json"
+        }
+      ]
+    },
+    {
+      "id": "transfer-test-001",
+      "path": "runs/paired_bg/transfer-test-001__transfer",
+      "state": "completed",
+      "start_sha256": "c6e11cc626de199df907f39b035bc835f2a39d25316be151afb0000ef1dbec8f",
+      "source_sha256": "67ccff477d201e8f4fdbff87d949e864c7e7765e3a768c9bc66e3773d17af2ff",
+      "evaluations": [
+        {
+          "utc": "20261213T072113.012151Z",
+          "evidence": "transfer.json"
+        }
+      ]
+    }
+  ],
+  "results": {
+    "short_twin_pass": false,
+    "axis_pass": {
+      "lpi-001": false,
+      "lpi-002": false
+    },
+    "frequency_pass": true,
+    "conditional_pass": false,
+    "frequency_minus_raw": {
+      "ci95": [
+        0.023648841936037078,
+        0.037484130541676
+      ],
+      "ci_bonferroni": [
+        0.02273006903809425,
+        0.03858240521392247
+      ],
+      "delta": 0.030499895296758672
+    },
+    "frequency_epoch9": {
+      "advance": true,
+      "f1": {
+        "ci95": [
+          0.008948594754114731,
+          0.024111526452653836
+        ],
+        "ci_bonferroni": [
+          0.007603717053470469,
+          0.026034539546005396
+        ],
+        "delta": 0.016377902534831956
+      },
+      "mixed_pd": 0.014062500000000089,
+      "shift_pd": {
+        "ci95": [
+          0.013178279980386664,
+          0.03271838545085004
+        ],
+        "ci_bonferroni": [
+          0.011471518987341773,
+          0.03517707189018538
+        ],
+        "delta": 0.02265625
+      }
+    },
+    "transfer": {
+      "ci95": [
+        0.00046841179183630406,
+        0.009801596846407298
+      ],
+      "ci_bonferroni": [
+        0.00046841179183630406,
+        0.009801596846407298
+      ],
+      "delta": 0.004752871904042721
+    }
+  },
+  "full": {
+    "state": "not_started",
+    "epochs": 200,
+    "steps_per_run": 100000,
+    "monitor_epochs": [
+      50,
+      100,
+      150,
+      200
+    ],
+    "seed_pairs": 3,
+    "candidate": "frequency",
+    "test_images": 8200,
+    "test_predictions": 0,
+    "expected_hours_without_validation": 226.68,
+    "preflight": {
+      "train": 12000,
+      "selection": 600,
+      "parameters": 6038121
+    }
+  },
+  "protocol_sha256": {
+    "adapt-protocol.json": "370a4a75eafc42bca003fd335ce0951b9624c0c4984a9a31b6df5e191c533b74",
+    "axis-protocol.json": "45db7c13d19014fdea17db82720cbd6407b083d76153b2738766bca97f064547",
+    "frequency-adapt-protocol.json": "d67678477ab6aec03bc4ef14e8a70170df8478fef2ca1cf8d0f64cd7097c2881",
+    "full-protocol.json": "687e9cf8595bfb021c8a15490e1423c76e85318e6f278e352cfa59867441bcca",
+    "protocol.json": "c00d715c742c7436d9d58b47663f694bb2e0f95f172825287f9d918f353c9e41",
+    "spectral-protocol.json": "7a20a9b2a4ab0ee5e9e34f8dd02becdf6f77433992f7d16e784a1a09a393f027",
+    "transfer-protocol.json": "ba3a5e92d939645d71a5caee2a4eb0d2f0ccd8577ffd3aa02a40941fbd69e64c"
+  },
+  "evidence_sha256": {
+    "axis-lpi-001.json": "5504d1f7423e5f47807611fed809f43a678a1c8dea22f2185f4c2ae8ca06ce56",
+    "axis-lpi-002.json": "30df8c1d7e3797dd1c8293af6bf0ee2c1a6c3bc6ad44d121485b98e5b411a609",
+    "data.json": "034a352feb5d88e79f4566c49c7b317683275904fd5fa2472f2f73f00a33f7c6",
+    "epoch-1.json": "7fb5f3023edece43aa7fb3d4aaf26c465a394ac15b80eddfa327e28d1095a852",
+    "epoch-3.json": "25171bff0799faa84ecb407a631db56af4c93e50045e7f99c5954d758aec49c7",
+    "epoch-9.json": "7caa698ec13f126573ea93d14b11251337bfba27553e365ca859efc2119b61fb",
+    "frequency-epoch-1.json": "3d39220f75f1d323dd8a023e12274a96c161ed2a40dc6a40eeceef663211fd0d",
+    "frequency-epoch-3.json": "3d8e4ce6be425336b101a94e76d30977bdb392664c5b6c8673d60e3828d4e73a",
+    "frequency-epoch-9.json": "e38ed4b61fd7bf8b98b8c185f229f207887ed3879e7efb9276172bc60da18b63",
+    "history.json": "9bed609fc46a3ac166f2859aa16767bab0a347c18b01bceb813f79c98e010f40",
+    "interaction.json": "acb9f768a0351e9dfe146a29f9fb2d67a2081b640f3a4dfbef33e3811bd606a5",
+    "s3f-gpu.csv": "5c49e80715ca594dff43c3b40ae812cd9819d0c62d7a601cbd4d7b00a47b0eea",
+    "s3f-snr.json": "db496dff85babf0e5bd15360f70caf257ef5fb1bd220b12a872cb3b75a91ab7e",
+    "sensitivity.json": "fe835510a8499e5caa770f530e62c890682b55a02231195fd3850fcc854a741d",
+    "short.json": "42d4e242a4156adb6b866fefacdd54e2393af45b62c6b9b0c013e556fc70df97",
+    "spectral.json": "0307a883a63151c0f646e141be40dbd0c1617039446519a1af364cd0ca1c4924",
+    "transfer.json": "14fe64484e2d8665bcb546367dc7225948c9621c7c72187c141b3345fbd906ab"
+  },
+  "report_files_sha256": {
+    "README.md": "570470ff3de206fdbf9a20b9afea87e5ffe452363383de32f40155b78ff072cc",
+    "duration.png": "56153289982f9cf78b3d6af645c35de403de18f2ad56d244a11e15909d3303c6",
+    "interaction.png": "8bd619871c79f4b3eb2a2c208956b3bcf883179c2fc9cddcfe943bc0c78c3b9d",
+    "sensitivity.png": "68159dbcc96380d3b71219e10efe558a73b006de1d14fe56edc3f414a3f9cb1a",
+    "研究方案.md": "376eb911119818a23fb5bcbbde65c94cd5e145b5b7aba9f7a1908d1ae8902447",
+    "论文初稿.docx": "1860dfd3746e657babb0d7ff84f3cbc926669a9d57fd93ea8001ca3cc10a8c65",
+    "论文初稿.md": "e7b2863e5ac1316854cea974b33c61f94c08086856704aa2fea474b0dcf9c7c5",
+    "论文初稿.pdf": "dd414d54e1c5dbba3b25a58137c1d883668eb702dde04cb66da8e6768ba38ad6",
+    "运行指南.md": "8a5f94d9faf33780fb6baaf195068224c63ef25b5f2b2dc152d5dcdbde7d0d11"
+  }
+}

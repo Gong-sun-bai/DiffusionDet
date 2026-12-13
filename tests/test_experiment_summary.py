@@ -127,6 +127,17 @@ class SummaryTests(unittest.TestCase):
         self.assertIsNone(entry['metrics']['unified_test'])
         self.assertIn(str(comparison.relative_to(self.root)), entry['evidence']['sources'])
 
+    def test_auxiliary_index_is_separate_from_formal_runs(self):
+        path = self.root / "docs/reports/paired-background/study.json"
+        path.parent.mkdir(parents=True)
+        path.write_text("{}")
+        before = summary.collect(self.root)
+        self.assertEqual(before["auxiliary_studies"]["paired-background"],
+                         "docs/reports/paired-background/study.json")
+        path.unlink()
+        self.assertEqual(summary.collect(self.root, before), before)
+        self.assertEqual([r["exp_id"] for r in before["experiments"]], ["lpi-003"])
+
     def test_document_refresh_only_changes_marked_blocks(self):
         (self.root / 'docs').mkdir()
         text = '人工结论\n' + summary.BLOCK_START + '\n旧表\n' + summary.BLOCK_END + '\n尾部\n'

@@ -1,0 +1,138 @@
+{
+  "lpi-002": {
+    "seed": 40244023,
+    "best_val_ap_percent": 93.41053451812623,
+    "test": {
+      "f1": {
+        "AP": 0.9348013114520649,
+        "AP50": 0.989153070639972,
+        "AP75": 0.9683311521340423,
+        "F1": 0.9890823898231524,
+        "FN_obj": 1434,
+        "FP_obj": 1157,
+        "N_images": 49500,
+        "N_obj": 118800,
+        "Pd": 0.9879292929292929,
+        "Pd_localization": 0.9908754208754209,
+        "TP_obj": 117366,
+        "class": "all",
+        "group": "overall",
+        "joint_supported": false,
+        "operating_point": "f1",
+        "snr_db": null,
+        "threshold": 0.43
+      },
+      "low_fa": {
+        "AP": 0.9348013114520649,
+        "AP50": 0.989153070639972,
+        "AP75": 0.9683311521340423,
+        "F1": 0.914416398179697,
+        "FN_obj": 448,
+        "FP_obj": 21706,
+        "N_images": 49500,
+        "N_obj": 118800,
+        "Pd": 0.9962289562289562,
+        "Pd_localization": 0.9971717171717172,
+        "TP_obj": 118352,
+        "class": "all",
+        "group": "overall",
+        "joint_supported": false,
+        "operating_point": "low_fa",
+        "snr_db": null,
+        "threshold": 0.00905770715326071
+      }
+    },
+    "background": {
+      "f1": {
+        "FP_win": 0,
+        "N_noise": 4950,
+        "Pfa": 0.0,
+        "Pfa_below_1e-6_supported": false,
+        "Pfa_upper95": 0.0006050153434647311,
+        "TN_win": 4950,
+        "confidence_method": "one-sided 95% Clopper-Pearson",
+        "evidence": "无法证明 Pfa < 10⁻⁶"
+      },
+      "low_fa": {
+        "FP_win": 0,
+        "N_noise": 4950,
+        "Pfa": 0.0,
+        "Pfa_below_1e-6_supported": false,
+        "Pfa_upper95": 0.0006050153434647311,
+        "TN_win": 4950,
+        "confidence_method": "one-sided 95% Clopper-Pearson",
+        "evidence": "无法证明 Pfa < 10⁻⁶"
+      }
+    },
+    "source": "runs/lpi/lpi-002__timm-mnv4-shared-img640-bs24-ep200-seed40244023/evaluations/20260928T073309.460774Z/report/metrics.json",
+    "sha256": "f8a5e7289f1a9bc914981034bdfbdf7604939699b44059f584cfc459d475b78d"
+  },
+  "lpi-003": {
+    "seed": 1,
+    "best_val_ap_percent": 92.59235184170545,
+    "test": {
+      "f1": {
+        "AP": 0.9279864169592701,
+        "AP50": 0.9902851007192388,
+        "AP75": 0.9653112679544175,
+        "F1": 0.9874406216997446,
+        "FN_obj": 1457,
+        "FP_obj": 1528,
+        "N_images": 49500,
+        "N_obj": 118800,
+        "Pd": 0.9877356902356902,
+        "Pd_localization": 0.991439393939394,
+        "TP_obj": 117343,
+        "class": "all",
+        "group": "overall",
+        "joint_supported": false,
+        "operating_point": "f1",
+        "snr_db": null,
+        "threshold": 0.24
+      },
+      "low_fa": {
+        "AP": 0.9279864169592701,
+        "AP50": 0.9902851007192388,
+        "AP75": 0.9653112679544175,
+        "F1": 0.9847857889237199,
+        "FN_obj": 995,
+        "FP_obj": 2645,
+        "N_images": 49500,
+        "N_obj": 118800,
+        "Pd": 0.9916245791245791,
+        "Pd_localization": 0.9943434343434343,
+        "TP_obj": 117805,
+        "class": "all",
+        "group": "overall",
+        "joint_supported": false,
+        "operating_point": "low_fa",
+        "snr_db": null,
+        "threshold": 0.05820726230740548
+      }
+    },
+    "background": {
+      "f1": {
+        "FP_win": 0,
+        "N_noise": 4950,
+        "Pfa": 0.0,
+        "Pfa_below_1e-6_supported": false,
+        "Pfa_upper95": 0.0006050153434647311,
+        "TN_win": 4950,
+        "confidence_method": "one-sided 95% Clopper-Pearson",
+        "evidence": "无法证明 Pfa < 10⁻⁶"
+      },
+      "low_fa": {
+        "FP_win": 13,
+        "N_noise": 4950,
+        "Pfa": 0.0026262626262626263,
+        "Pfa_below_1e-6_supported": false,
+        "Pfa_upper95": 0.004172233899968122,
+        "TN_win": 4937,
+        "confidence_method": "one-sided 95% Clopper-Pearson",
+        "evidence": "无法证明 Pfa < 10⁻⁶"
+      }
+    },
+    "source": "runs/lpi/lpi-003__timm-mnv4-flow-t0mix-img640-bs24-full-ep200-seed40244023/evaluations/20261206T075921.613946Z/report/metrics.json",
+    "sha256": "39bc0dd34bb7112bcb453aaac474021f72328297917904727b661e6757921ae7"
+  }
+}

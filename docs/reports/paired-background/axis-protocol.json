@@ -1,0 +1,13 @@
+{
+  "scope": "由短程探索提出的独立假设。冻结检测器与 41 点尺度，不拟合任何参数。检验在混合与更强偏移下的错误框和虚警改善。",
+  "arms": ["raw","analytic","frequency","time","no_offset","row"],
+  "stage": "medium",
+  "primary_detector": "lpi-002",
+  "transfer_detector": "lpi-001",
+  "point": "每个检测器在自身原图 cal 最大化 F1，全部校正臂共用该阈值和逐图随机框。确认集一次性统计，计时去掉前 30 张。",
+  "primary": "analytic - raw 的全体图目标级 F1。按信号场景、各背景族分层，5000 次成对重采样，固定 seed 2917。",
+  "checks": {"min_f1": 0.02, "min_ci_lower": 0.0, "min_shift_pd": -0.01, "min_mixed_pd": -0.02, "min_white_pd_each": -0.01, "min_ap": -0.005, "max_extra_windows_per_family": 1, "max_p95_ratio": 1.15},
+  "ablation": "frequency、time、no_offset、row 分别只保留频率校正、只保留时间校正、移除单位均值约束、逐行中位数。相对前三者报告 98.33% 双侧配对区间，不能用最高结果替换主方案。",
+  "decision": "增益、非劣与代价全部通过才支持全面改进。另一骨干仅作外部结构验证，不能挽救主检验。未通过则报告具体取舍。",
+  "followup": "补做原始输入与校正输入的同权重热启动对照，评估训练周期对增益的影响。正式 200 轮和另行封存的 test 在独立确认支持后再启动。"
+}

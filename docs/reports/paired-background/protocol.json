@@ -1,0 +1,18 @@
+{
+  "scope": "冻结已完成的检测器，独立训练背景校正器。主分析使用同一检测器在未校正 cal 上选择的 F1 阈值。",
+  "detector": "lpi-002",
+  "transfer_detector": "lpi-001",
+  "data_seed": 2026121307,
+  "inference_seed": 40244023,
+  "seeds": [40244023, 40244024, 40244025],
+  "train": {"batch": 32, "lr": 0.002, "weight_decay": 0.0001, "optimizer": "AdamW", "schedule": "cosine", "checkpoint": "last", "early_stop": false},
+  "epochs": {"short": 30, "medium": 45, "full": 60},
+  "arms": ["raw", "row", "analytic", "mix", "twin", "free"],
+  "primary": "twin - raw, object Pd pooled over white_-14, color_-10, color_-14 and burst_-10",
+  "threshold": "raw-cal-f1",
+  "checks": {"min_shift": 0.02, "min_white_each": -0.01, "min_ap": -0.005, "max_extra_windows_per_family": 1, "max_p95_ratio": 1.15},
+  "screen": "所有主判据通过才扩至中程。相同初始化的 mix 是去信号的对照，free 是去掉能量约束的对照。各自校准仅为敏感性分析。",
+  "confirm": "固定三种子，均值满足主判据，各种子均满足分族空窗要求，至少二者主效应为正，主差的场景配对区间下界大于零，且均值优于 analytic，方进入 full。",
+  "claims": "分别与 analytic、mix、free 做配对比较。只有在独立终测上胜过相应对照，且差值场景区间经三项 Bonferroni 校正后下界为正，才支持相应贡献。",
+  "bootstrap": {"samples": 5000, "seed": 2917}
+}

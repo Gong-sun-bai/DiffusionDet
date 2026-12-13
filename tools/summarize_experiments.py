@@ -447,6 +447,12 @@ def collect(root=ROOT, previous=None):
     result = {'schema_version': 1, 'units': 'AP/Pd/Pfa/Precision/F1 in [0,1]; time in seconds',
               'primary_comparison': {'source': PRIMARY, 'experiments': sorted(fixed)} if fixed else (previous or {}).get('primary_comparison'),
               'experiments': [entries[k] for k in sorted(entries)]}
+    # 辅助研究使用独立数据和冻结检测器，保留独立索引，不参加正式排名。
+    studies = dict((previous or {}).get('auxiliary_studies', {}))
+    for path in sorted((root / 'docs/reports').glob('*/study.json')):
+        studies[path.parent.name] = rel(path, root)
+    if studies:
+        result['auxiliary_studies'] = studies
     validate(result)
     return result
 

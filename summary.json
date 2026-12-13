@@ -1,4 +1,7 @@
 {
+  "auxiliary_studies": {
+    "paired-background": "docs/reports/paired-background/study.json"
+  },
   "experiments": [
     {
       "budget": {
