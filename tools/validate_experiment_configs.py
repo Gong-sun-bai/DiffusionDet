@@ -15,8 +15,10 @@ sys.path.insert(0, str(REPOSITORY_ROOT))
 
 from experiment_manager import (
     ExperimentError,
+    LPI_TRANSPORT_TEST_ID_RE,
     metadata_from_cfg,
     validate_checkpoint_policy,
+    validate_early_stopping_policy,
     validate_metadata,
     validate_training_parameters,
     validate_training_plot_policy,
@@ -30,7 +32,6 @@ EXPECTED_HISTORICAL_IDS = {
     "sar-002",
     "sar-003",
     "sar-004",
-    "panda-000",
 }
 EXPECTED_SAR_TEST_IDS = {"sar-test-001"}
 STANDALONE_HISTORICAL_IDS = {f"sar-{index:03d}" for index in range(5)}
@@ -329,6 +330,14 @@ def main() -> int:
                 )
             ids[metadata.experiment_id] = relative
             validate_metadata(metadata)
+            in_test_dir = path.parent == experiment_root / "test"
+            if in_test_dir and ("-test-" not in metadata.experiment_id or path.stem != metadata.experiment_id):
+                raise ExperimentError("test 目录的 YAML 文件名必须与测试 ID 一致。")
+            transport_test = LPI_TRANSPORT_TEST_ID_RE.fullmatch(metadata.experiment_id)
+            if transport_test:
+                expected = "flow_matching" if transport_test["method"] == "flow" else "diffusion"
+                if not in_test_dir or nested_value(config, "MODEL.DiffusionDet.TRANSPORT") != expected:
+                    raise ExperimentError("框传输测试须使用 test/<ID>.yaml 并匹配传输方式。")
             if metadata.experiment_id not in EXPECTED_HISTORICAL_IDS:
                 validate_training_parameters(
                     seed=int(config.get("SEED", -1)),
@@ -336,6 +345,7 @@ def main() -> int:
                     steps=as_sequence(config["SOLVER"].get("STEPS", ())),
                 )
             validate_checkpoint_policy(config)
+            validate_early_stopping_policy(config)
             validate_training_plot_policy(config)
             validate_weights(str(config.get("MODEL", {}).get("WEIGHTS", "")))
             if "OUTPUT_DIR" in raw:

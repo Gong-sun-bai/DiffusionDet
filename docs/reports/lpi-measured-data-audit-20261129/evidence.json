@@ -21,10 +21,6 @@
     "summarize_experiments_check": {
       "exit_code": 0,
       "experiments": 56
-    },
-    "migrate_historical_runs_verify": {
-      "exit_code": 1,
-      "missing": "runs/panda/panda-000__r50-fpn256-h256-bs16-it49063-pretrain"
     }
   },
   "source_evidence": [

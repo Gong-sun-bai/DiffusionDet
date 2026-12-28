@@ -5,6 +5,382 @@
   "experiments": [
     {
       "budget": {
+        "batch": 24,
+        "epochs": 4,
+        "max_iter": 6600,
+        "observed_last_epoch": null,
+        "observed_last_iteration": 6600
+      },
+      "checkpoints": {
+        "best": "runs/lpi/ddim-test-001__timm-mnv4-ddim-img640-bs24-warmstart-ep4-seed40244023/model_best.pth",
+        "final": "runs/lpi/ddim-test-001__timm-mnv4-ddim-img640-bs24-warmstart-ep4-seed40244023/model_final.pth"
+      },
+      "config": "configs/experiments/test/ddim-test-001.yaml",
+      "dataset": "lpi",
+      "dirty": true,
+      "evaluations": [],
+      "evidence": {
+        "availability": "available",
+        "checkpoint_exists": {
+          "best": true,
+          "final": true
+        },
+        "extractor_version": 4,
+        "run_dir_exists": true,
+        "signature": {
+          "best_checkpoint.json": [
+            105,
+            1795980507671482170
+          ],
+          "config.yaml": [
+            8386,
+            1795970121197232008
+          ],
+          "experiment_manifest.json": [
+            6207,
+            1795980508397487255
+          ],
+          "last_checkpoint": [
+            15,
+            1795980507670482163
+          ],
+          "log.txt": [
+            239215,
+            1795980507429480474
+          ],
+          "lpi_initialization.json": [
+            1057,
+            1795970123687288345
+          ],
+          "lpi_preflight.json": [
+            4720,
+            1795970121451237748
+          ],
+          "metrics.json": [
+            283406,
+            1795980507673482184
+          ],
+          "model_best.pth": [
+            72979121,
+            1795980507580481532
+          ],
+          "result_summary.json": [
+            159,
+            1795980508398487262
+          ]
+        },
+        "sources": [
+          "configs/experiments/test/ddim-test-001.yaml",
+          "runs/lpi/ddim-test-001__timm-mnv4-ddim-img640-bs24-warmstart-ep4-seed40244023/best_checkpoint.json",
+          "runs/lpi/ddim-test-001__timm-mnv4-ddim-img640-bs24-warmstart-ep4-seed40244023/config.yaml",
+          "runs/lpi/ddim-test-001__timm-mnv4-ddim-img640-bs24-warmstart-ep4-seed40244023/experiment_manifest.json",
+          "runs/lpi/ddim-test-001__timm-mnv4-ddim-img640-bs24-warmstart-ep4-seed40244023/last_checkpoint",
+          "runs/lpi/ddim-test-001__timm-mnv4-ddim-img640-bs24-warmstart-ep4-seed40244023/log.txt",
+          "runs/lpi/ddim-test-001__timm-mnv4-ddim-img640-bs24-warmstart-ep4-seed40244023/lpi_initialization.json",
+          "runs/lpi/ddim-test-001__timm-mnv4-ddim-img640-bs24-warmstart-ep4-seed40244023/lpi_preflight.json",
+          "runs/lpi/ddim-test-001__timm-mnv4-ddim-img640-bs24-warmstart-ep4-seed40244023/metrics.json",
+          "runs/lpi/ddim-test-001__timm-mnv4-ddim-img640-bs24-warmstart-ep4-seed40244023/result_summary.json"
+        ]
+      },
+      "exp_id": "ddim-test-001",
+      "git_commit": "370f2e3430fba7a1bf85580c564b10311733ffe9",
+      "kind": "screening",
+      "limitations": [],
+      "metrics": {
+        "native_val": {
+          "best": {
+            "AP": 0.9333372773284965,
+            "AP50": 0.9919676290924134,
+            "AP75": 0.968298842115397,
+            "APl": 0.9452583782933046,
+            "APm": 0.9248665388452231,
+            "APs": null,
+            "iteration": 6600
+          },
+          "final": {
+            "AP": 0.9333372773284965,
+            "AP50": 0.9919676290924134,
+            "AP75": 0.968298842115397,
+            "APl": 0.9452583782933046,
+            "APm": 0.9248665388452231,
+            "APs": null,
+            "iteration": 6600
+          }
+        },
+        "unified_test": null
+      },
+      "missing_fields": {
+        "metrics.native_val.undefined_AP": "COCOeval 无有效目标的分组返回负值，索引以 null 表示",
+        "metrics.unified_test": "无固定统一 test 评价；其他评价见 evaluations"
+      },
+      "model": "mobilenetv4_conv_small.e3600_r256_in1k",
+      "parameters": {
+        "basis": "model.parameters_before_fusion_including_frozen_excluding_buffers",
+        "count": 6038121,
+        "sources": [
+          "runs/lpi/ddim-test-001__timm-mnv4-ddim-img640-bs24-warmstart-ep4-seed40244023/lpi_initialization.json"
+        ]
+      },
+      "run_dir": "runs/lpi/ddim-test-001__timm-mnv4-ddim-img640-bs24-warmstart-ep4-seed40244023",
+      "seed": 40244023,
+      "source_snapshot": {
+        "archive_sha256": "2b33dced99d147f809349a326bbb79e6bcd0216acbb1eabdcc522232b4d06dd2",
+        "directory": "runs/lpi/ddim-test-001__timm-mnv4-ddim-img640-bs24-warmstart-ep4-seed40244023/source_snapshots/2b33dced99d147f809349a326bbb79e6bcd0216acbb1eabdcc522232b4d06dd2",
+        "file_count": 473,
+        "tree_sha256": "c2d24c8a385b89e6adbd80b7fd150be5249405b54c7cb031ddd871e9c22b05df"
+      },
+      "status": "completed",
+      "timing": {
+        "basis": "sum_native_Total_training_time",
+        "recorded": [
+          "[11/30 03:23:04] d2.engine.hooks INFO: Total training time: 2:47:36 (0:05:52 on hooks)"
+        ],
+        "seconds": 10056.0
+      },
+      "workspace_status": [
+        "M .gitignore",
+        " M AGENTS.md",
+        " M README.md",
+        " M configs/experiments/lpi/lpi-003.yaml",
+        " D configs/experiments/lpi/lpi-004.yaml",
+        " D configs/experiments/panda/panda-000.yaml",
+        " M detectron2/engine/train_loop.py",
+        " M diffusiondet/checkpointing.py",
+        " M diffusiondet/config.py",
+        " M diffusiondet/datasets.py",
+        " M docs/archive/20261119/AGENTS.md",
+        " M docs/archive/20261119/README.md",
+        " M \"docs/archive/20261119/docs/\\345\\256\\236\\351\\252\\214\\346\\227\\245\\345\\277\\227.md\"",
+        " M \"docs/archive/20261119/docs/\\346\\224\\271\\350\\277\\233\\350\\277\\207\\347\\250\\213\\344\\270\\216\\345\\256\\236\\351\\252\\214\\347\\273\\223\\346\\236\\234\\345\\210\\206\\346\\236\\220.md\"",
+        " M \"docs/archive/20261119/docs/\\346\\225\\260\\346\\215\\256\\351\\233\\206\\350\\257\\264\\346\\230\\216.md\"",
+        " M docs/archive/20261119/implementation-verification.json",
+        " M docs/archive/20261119/implementation-verification.md",
+        " M docs/archive/20261119/index.md",
+        " M docs/archive/20261119/manifest.json",
+        " M docs/reports/lpi-flow-matching/README.md",
+        " M docs/reports/lpi-measured-data-audit-20261129/README.md",
+        " M docs/reports/lpi-measured-data-audit-20261129/evidence.json",
+        " M docs/reports/lpi-six-models-20261013/README.md",
+        " M docs/reports/lpi-six-models-20261013/verification.json",
+        " M docs/reports/lpi-two-source-study-20261129/verification.json",
+        " M \"docs/\\345\\256\\236\\351\\252\\214\\346\\227\\245\\345\\277\\227.md\"",
+        " M \"docs/\\346\\224\\271\\350\\277\\233\\350\\277\\207\\347\\250\\213\\344\\270\\216\\345\\256\\236\\351\\252\\214\\347\\273\\223\\346\\236\\234\\345\\210\\206\\346\\236\\220.md\"",
+        " M \"docs/\\346\\225\\260\\346\\215\\256\\351\\233\\206\\350\\257\\264\\346\\230\\216.md\"",
+        " M experiment_manager.py",
+        " M summary.json",
+        " M tests/test_experiment.py",
+        " M tests/test_experiment_summary.py",
+        " M tests/test_training_checkpoint_period.py",
+        " M tools/check_project_docs.py",
+        " M tools/lpi_diffusion_train.py",
+        " M tools/migrate_historical_runs.py",
+        " M tools/report_lpi_results.py",
+        " M tools/smoke_lpi.py",
+        " M tools/summarize_experiments.py",
+        " M tools/validate_experiment_configs.py",
+        " M train_net.py",
+        "?? configs/experiments/test/",
+        "?? \"docs/FlowDet\\345\\257\\271\\346\\257\\224\\345\\256\\236\\351\\252\\214.md\"",
+        "?? tests/test_loss_early_stopping.py",
+        "?? tests/test_lpi_transport_comparison.py",
+        "?? tools/compare_lpi_transports.py"
+      ]
+    },
+    {
+      "budget": {
+        "batch": 24,
+        "epochs": 4,
+        "max_iter": 6600,
+        "observed_last_epoch": null,
+        "observed_last_iteration": 6600
+      },
+      "checkpoints": {
+        "best": "runs/lpi/flow-test-001__timm-mnv4-flow-t0mix-img640-bs24-warmstart-ep4-seed40244023/model_best.pth",
+        "final": "runs/lpi/flow-test-001__timm-mnv4-flow-t0mix-img640-bs24-warmstart-ep4-seed40244023/model_final.pth"
+      },
+      "config": "configs/experiments/test/flow-test-001.yaml",
+      "dataset": "lpi",
+      "dirty": true,
+      "evaluations": [],
+      "evidence": {
+        "availability": "available",
+        "checkpoint_exists": {
+          "best": true,
+          "final": true
+        },
+        "extractor_version": 4,
+        "run_dir_exists": true,
+        "signature": {
+          "best_checkpoint.json": [
+            105,
+            1795990972290514666
+          ],
+          "config.yaml": [
+            8411,
+            1795980516524543985
+          ],
+          "evaluations/20261129T222254.652545Z/comparison.json": [
+            863474,
+            1795992220484678614
+          ],
+          "evaluations/20261129T222254.652545Z/report.md": [
+            1030,
+            1795992220484678614
+          ],
+          "experiment_manifest.json": [
+            6228,
+            1795990972982516579
+          ],
+          "last_checkpoint": [
+            15,
+            1795990972290514666
+          ],
+          "log.txt": [
+            239049,
+            1795990972047513995
+          ],
+          "lpi_initialization.json": [
+            1409,
+            1795980518997561179
+          ],
+          "lpi_preflight.json": [
+            4726,
+            1795980516760545627
+          ],
+          "metrics.json": [
+            283541,
+            1795990972292514672
+          ],
+          "model_best.pth": [
+            72879881,
+            1795990972202514423
+          ],
+          "result_summary.json": [
+            159,
+            1795990972984516585
+          ]
+        },
+        "sources": [
+          "configs/experiments/test/flow-test-001.yaml",
+          "runs/lpi/flow-test-001__timm-mnv4-flow-t0mix-img640-bs24-warmstart-ep4-seed40244023/best_checkpoint.json",
+          "runs/lpi/flow-test-001__timm-mnv4-flow-t0mix-img640-bs24-warmstart-ep4-seed40244023/config.yaml",
+          "runs/lpi/flow-test-001__timm-mnv4-flow-t0mix-img640-bs24-warmstart-ep4-seed40244023/evaluations/20261129T222254.652545Z/comparison.json",
+          "runs/lpi/flow-test-001__timm-mnv4-flow-t0mix-img640-bs24-warmstart-ep4-seed40244023/evaluations/20261129T222254.652545Z/report.md",
+          "runs/lpi/flow-test-001__timm-mnv4-flow-t0mix-img640-bs24-warmstart-ep4-seed40244023/experiment_manifest.json",
+          "runs/lpi/flow-test-001__timm-mnv4-flow-t0mix-img640-bs24-warmstart-ep4-seed40244023/last_checkpoint",
+          "runs/lpi/flow-test-001__timm-mnv4-flow-t0mix-img640-bs24-warmstart-ep4-seed40244023/log.txt",
+          "runs/lpi/flow-test-001__timm-mnv4-flow-t0mix-img640-bs24-warmstart-ep4-seed40244023/lpi_initialization.json",
+          "runs/lpi/flow-test-001__timm-mnv4-flow-t0mix-img640-bs24-warmstart-ep4-seed40244023/lpi_preflight.json",
+          "runs/lpi/flow-test-001__timm-mnv4-flow-t0mix-img640-bs24-warmstart-ep4-seed40244023/metrics.json",
+          "runs/lpi/flow-test-001__timm-mnv4-flow-t0mix-img640-bs24-warmstart-ep4-seed40244023/result_summary.json"
+        ]
+      },
+      "exp_id": "flow-test-001",
+      "git_commit": "370f2e3430fba7a1bf85580c564b10311733ffe9",
+      "kind": "screening",
+      "limitations": [],
+      "metrics": {
+        "native_val": {
+          "best": {
+            "AP": 0.9328570870728814,
+            "AP50": 0.9912585247459371,
+            "AP75": 0.9662358933419006,
+            "APl": 0.9456886294516192,
+            "APm": 0.9242590551801291,
+            "APs": null,
+            "iteration": 6600
+          },
+          "final": {
+            "AP": 0.9328570870728814,
+            "AP50": 0.9912585247459371,
+            "AP75": 0.9662358933419006,
+            "APl": 0.9456886294516192,
+            "APm": 0.9242590551801291,
+            "APs": null,
+            "iteration": 6600
+          }
+        },
+        "unified_test": null
+      },
+      "missing_fields": {
+        "metrics.native_val.undefined_AP": "COCOeval 无有效目标的分组返回负值，索引以 null 表示",
+        "metrics.unified_test": "无固定统一 test 评价；其他评价见 evaluations"
+      },
+      "model": "mobilenetv4_conv_small.e3600_r256_in1k",
+      "parameters": {
+        "basis": "model.parameters_before_fusion_including_frozen_excluding_buffers",
+        "count": 6038121,
+        "sources": [
+          "runs/lpi/flow-test-001__timm-mnv4-flow-t0mix-img640-bs24-warmstart-ep4-seed40244023/lpi_initialization.json"
+        ]
+      },
+      "run_dir": "runs/lpi/flow-test-001__timm-mnv4-flow-t0mix-img640-bs24-warmstart-ep4-seed40244023",
+      "seed": 40244023,
+      "source_snapshot": {
+        "archive_sha256": "6f415023f23b207016ca57b167fd4909d0b8ae2d85de1ffde1e2ca0e63540f47",
+        "directory": "runs/lpi/flow-test-001__timm-mnv4-flow-t0mix-img640-bs24-warmstart-ep4-seed40244023/source_snapshots/6f415023f23b207016ca57b167fd4909d0b8ae2d85de1ffde1e2ca0e63540f47",
+        "file_count": 473,
+        "tree_sha256": "a83f2e5541f563032295c30a5a75f0270b7f3978f2329b700a4356376c8c262b"
+      },
+      "status": "completed",
+      "timing": {
+        "basis": "sum_native_Total_training_time",
+        "recorded": [
+          "[11/30 06:17:31] d2.engine.hooks INFO: Total training time: 2:48:48 (0:05:49 on hooks)"
+        ],
+        "seconds": 10128.0
+      },
+      "workspace_status": [
+        "M .gitignore",
+        " M AGENTS.md",
+        " M README.md",
+        " M configs/experiments/lpi/lpi-003.yaml",
+        " D configs/experiments/lpi/lpi-004.yaml",
+        " D configs/experiments/panda/panda-000.yaml",
+        " M detectron2/engine/train_loop.py",
+        " M diffusiondet/checkpointing.py",
+        " M diffusiondet/config.py",
+        " M diffusiondet/datasets.py",
+        " M docs/archive/20261119/AGENTS.md",
+        " M docs/archive/20261119/README.md",
+        " M \"docs/archive/20261119/docs/\\345\\256\\236\\351\\252\\214\\346\\227\\245\\345\\277\\227.md\"",
+        " M \"docs/archive/20261119/docs/\\346\\224\\271\\350\\277\\233\\350\\277\\207\\347\\250\\213\\344\\270\\216\\345\\256\\236\\351\\252\\214\\347\\273\\223\\346\\236\\234\\345\\210\\206\\346\\236\\220.md\"",
+        " M \"docs/archive/20261119/docs/\\346\\225\\260\\346\\215\\256\\351\\233\\206\\350\\257\\264\\346\\230\\216.md\"",
+        " M docs/archive/20261119/implementation-verification.json",
+        " M docs/archive/20261119/implementation-verification.md",
+        " M docs/archive/20261119/index.md",
+        " M docs/archive/20261119/manifest.json",
+        " M docs/reports/lpi-flow-matching/README.md",
+        " M docs/reports/lpi-measured-data-audit-20261129/README.md",
+        " M docs/reports/lpi-measured-data-audit-20261129/evidence.json",
+        " M docs/reports/lpi-six-models-20261013/README.md",
+        " M docs/reports/lpi-six-models-20261013/verification.json",
+        " M docs/reports/lpi-two-source-study-20261129/verification.json",
+        " M \"docs/\\345\\256\\236\\351\\252\\214\\346\\227\\245\\345\\277\\227.md\"",
+        " M \"docs/\\346\\224\\271\\350\\277\\233\\350\\277\\207\\347\\250\\213\\344\\270\\216\\345\\256\\236\\351\\252\\214\\347\\273\\223\\346\\236\\234\\345\\210\\206\\346\\236\\220.md\"",
+        " M \"docs/\\346\\225\\260\\346\\215\\256\\351\\233\\206\\350\\257\\264\\346\\230\\216.md\"",
+        " M experiment_manager.py",
+        " M summary.json",
+        " M tests/test_experiment.py",
+        " M tests/test_experiment_summary.py",
+        " M tests/test_training_checkpoint_period.py",
+        " M tools/check_project_docs.py",
+        " M tools/lpi_diffusion_train.py",
+        " M tools/migrate_historical_runs.py",
+        " M tools/report_lpi_results.py",
+        " M tools/smoke_lpi.py",
+        " M tools/summarize_experiments.py",
+        " M tools/validate_experiment_configs.py",
+        " M train_net.py",
+        "?? configs/experiments/test/",
+        "?? \"docs/FlowDet\\345\\257\\271\\346\\257\\224\\345\\256\\236\\351\\252\\214.md\"",
+        "?? tests/test_loss_early_stopping.py",
+        "?? tests/test_lpi_transport_comparison.py",
+        "?? tools/compare_lpi_transports.py"
+      ]
+    },
+    {
+      "budget": {
         "batch": 12,
         "epochs": 200,
         "max_iter": 660000
@@ -602,73 +978,142 @@
     {
       "budget": {
         "batch": 24,
-        "epochs": null,
-        "max_iter": 330000
+        "epochs": 200,
+        "max_iter": 330000,
+        "observed_last_epoch": null,
+        "observed_last_iteration": 330000
       },
       "checkpoints": {
-        "best": null,
-        "final": null
+        "best": "runs/lpi/lpi-003__timm-mnv4-flow-t0mix-img640-bs24-full-ep200-seed40244023/model_best.pth",
+        "final": "runs/lpi/lpi-003__timm-mnv4-flow-t0mix-img640-bs24-full-ep200-seed40244023/model_latest.pth"
       },
       "config": "configs/experiments/lpi/lpi-003.yaml",
       "dataset": "lpi",
       "dirty": true,
-      "evaluations": [],
+      "evaluations": [
+        {
+          "metrics": {
+            "AP": 0.9279864169592701,
+            "AP50": 0.9902851007192388,
+            "AP75": 0.9653112679544175,
+            "F1": 0.9874406216997446,
+            "Pd": 0.9877356902356902
+          },
+          "path": "runs/lpi/lpi-003__timm-mnv4-flow-t0mix-img640-bs24-full-ep200-seed40244023/evaluations/20261206T075921.613946Z"
+        }
+      ],
       "evidence": {
         "availability": "available",
         "checkpoint_exists": {
-          "best": false,
-          "final": false
+          "best": true,
+          "final": true
         },
         "extractor_version": 4,
         "run_dir_exists": true,
         "signature": {
+          "best_checkpoint.json": [
+            107,
+            1796397964902879379
+          ],
           "config.yaml": [
-            8321,
-            1795928850947624512
+            8265,
+            1795999993720606080
+          ],
+          "evaluations/20261206T075921.613946Z/evaluation.json": [
+            545,
+            1796546078645692675
+          ],
+          "evaluations/20261206T075921.613946Z/report/metrics.json": [
+            72766,
+            1796546076481689246
+          ],
+          "evaluations/20261206T075921.613946Z/test/manifest.json": [
+            1878,
+            1796545748079945192
+          ],
+          "evaluations/20261206T075921.613946Z/val/manifest.json": [
+            1874,
+            1796544251876847985
           ],
           "experiment_manifest.json": [
-            4509,
-            1795929882576477492
+            6392,
+            1796467876747732467
+          ],
+          "last_checkpoint": [
+            16,
+            1796467586560856355
           ],
           "log.txt": [
-            35748,
-            1795929881959514658
+            10162720,
+            1796467874707733125
           ],
           "lpi_initialization.json": [
             598,
-            1795928853108494338
+            1796000036019767162
           ],
           "lpi_preflight.json": [
-            2239,
-            1795928851167611260
+            3671,
+            1795999993958606992
           ],
           "metrics.json": [
-            31502,
-            1795929881960514598
+            14002305,
+            1796467875580732843
+          ],
+          "model_best.pth": [
+            72880073,
+            1796397964797876324
+          ],
+          "result_summary.json": [
+            679,
+            1796467876748732467
           ]
         },
         "sources": [
           "configs/experiments/lpi/lpi-003.yaml",
-          "runs/lpi/lpi-003__timm-mnv4-flow-t0mix-img640-bs24-ep200-seed40244023/config.yaml",
-          "runs/lpi/lpi-003__timm-mnv4-flow-t0mix-img640-bs24-ep200-seed40244023/experiment_manifest.json",
-          "runs/lpi/lpi-003__timm-mnv4-flow-t0mix-img640-bs24-ep200-seed40244023/log.txt",
-          "runs/lpi/lpi-003__timm-mnv4-flow-t0mix-img640-bs24-ep200-seed40244023/lpi_initialization.json",
-          "runs/lpi/lpi-003__timm-mnv4-flow-t0mix-img640-bs24-ep200-seed40244023/lpi_preflight.json",
-          "runs/lpi/lpi-003__timm-mnv4-flow-t0mix-img640-bs24-ep200-seed40244023/metrics.json"
+          "runs/lpi/lpi-003__timm-mnv4-flow-t0mix-img640-bs24-full-ep200-seed40244023/best_checkpoint.json",
+          "runs/lpi/lpi-003__timm-mnv4-flow-t0mix-img640-bs24-full-ep200-seed40244023/config.yaml",
+          "runs/lpi/lpi-003__timm-mnv4-flow-t0mix-img640-bs24-full-ep200-seed40244023/evaluations/20261206T075921.613946Z/evaluation.json",
+          "runs/lpi/lpi-003__timm-mnv4-flow-t0mix-img640-bs24-full-ep200-seed40244023/evaluations/20261206T075921.613946Z/report/metrics.json",
+          "runs/lpi/lpi-003__timm-mnv4-flow-t0mix-img640-bs24-full-ep200-seed40244023/evaluations/20261206T075921.613946Z/test/manifest.json",
+          "runs/lpi/lpi-003__timm-mnv4-flow-t0mix-img640-bs24-full-ep200-seed40244023/evaluations/20261206T075921.613946Z/val/manifest.json",
+          "runs/lpi/lpi-003__timm-mnv4-flow-t0mix-img640-bs24-full-ep200-seed40244023/experiment_manifest.json",
+          "runs/lpi/lpi-003__timm-mnv4-flow-t0mix-img640-bs24-full-ep200-seed40244023/last_checkpoint",
+          "runs/lpi/lpi-003__timm-mnv4-flow-t0mix-img640-bs24-full-ep200-seed40244023/log.txt",
+          "runs/lpi/lpi-003__timm-mnv4-flow-t0mix-img640-bs24-full-ep200-seed40244023/lpi_initialization.json",
+          "runs/lpi/lpi-003__timm-mnv4-flow-t0mix-img640-bs24-full-ep200-seed40244023/lpi_preflight.json",
+          "runs/lpi/lpi-003__timm-mnv4-flow-t0mix-img640-bs24-full-ep200-seed40244023/metrics.json",
+          "runs/lpi/lpi-003__timm-mnv4-flow-t0mix-img640-bs24-full-ep200-seed40244023/result_summary.json"
         ]
       },
       "exp_id": "lpi-003",
-      "git_commit": "369739db49f702f776b0aaec603ee07b390573fb",
+      "git_commit": "370f2e3430fba7a1bf85580c564b10311733ffe9",
       "kind": "formal",
       "limitations": [],
       "metrics": {
         "native_val": {
-          "best": null,
-          "final": null
+          "best": {
+            "AP": 0.9259235184170546,
+            "AP50": 0.9909049417471766,
+            "AP75": 0.962342776155753,
+            "APl": 0.939814570232456,
+            "APm": 0.9173317491143849,
+            "APs": null,
+            "iteration": 280499
+          },
+          "final": {
+            "AP": 0.9247382740243563,
+            "AP50": 0.9893171087173678,
+            "AP75": 0.960648938187302,
+            "APl": 0.9394061344509936,
+            "APm": 0.9168751286299147,
+            "APs": null,
+            "iteration": 330000
+          }
         },
         "unified_test": null
       },
       "missing_fields": {
+        "metrics.native_val.undefined_AP": "COCOeval 无有效目标的分组返回负值，索引以 null 表示",
         "metrics.unified_test": "无固定统一 test 评价；其他评价见 evaluations"
       },
       "model": "mobilenetv4_conv_small.e3600_r256_in1k",
@@ -676,111 +1121,81 @@
         "basis": "model.parameters_before_fusion_including_frozen_excluding_buffers",
         "count": 6038121,
         "sources": [
-          "runs/lpi/lpi-003__timm-mnv4-flow-t0mix-img640-bs24-ep200-seed40244023/lpi_initialization.json"
+          "runs/lpi/lpi-003__timm-mnv4-flow-t0mix-img640-bs24-full-ep200-seed40244023/lpi_initialization.json",
+          "runs/lpi/lpi-003__timm-mnv4-flow-t0mix-img640-bs24-full-ep200-seed40244023/evaluations/20261206T075921.613946Z/test/manifest.json",
+          "runs/lpi/lpi-003__timm-mnv4-flow-t0mix-img640-bs24-full-ep200-seed40244023/evaluations/20261206T075921.613946Z/val/manifest.json"
         ]
       },
-      "run_dir": "runs/lpi/lpi-003__timm-mnv4-flow-t0mix-img640-bs24-ep200-seed40244023",
-      "seed": 40244023,
+      "run_dir": "runs/lpi/lpi-003__timm-mnv4-flow-t0mix-img640-bs24-full-ep200-seed40244023",
+      "seed": 1,
       "source_snapshot": {
-        "archive_sha256": "4ab0ba96d593527f1918384be6a1a401fab5030267d8214ae0f372ea1e27e170",
-        "directory": "runs/lpi/lpi-003__timm-mnv4-flow-t0mix-img640-bs24-ep200-seed40244023/source_snapshots/4ab0ba96d593527f1918384be6a1a401fab5030267d8214ae0f372ea1e27e170",
-        "file_count": 419,
-        "tree_sha256": "a678f3afe144f09bf71a0bd2820709fc8ecb7f9fb3c482b3860e4c88f6076612"
+        "archive_sha256": "f6e81e1397269fcb2c54c115552e2d14495826e836b4578ce236e516ce4540d3",
+        "directory": "runs/lpi/lpi-003__timm-mnv4-flow-t0mix-img640-bs24-full-ep200-seed40244023/source_snapshots/f6e81e1397269fcb2c54c115552e2d14495826e836b4578ce236e516ce4540d3",
+        "file_count": 473,
+        "tree_sha256": "3b67493705120d90835a47d484bbe74794973139937e72034aba2cb3aac99972"
       },
-      "status": "failed",
+      "status": "completed",
+      "termination": {
+        "completed_epochs": 200,
+        "completed_iterations": 330000,
+        "planned_iterations": 330000,
+        "reason": "max_iter"
+      },
       "timing": {
         "basis": "sum_native_Total_training_time",
         "recorded": [
-          "[11/29 13:24:41] d2.engine.hooks INFO: Total training time: 0:17:04 (0:00:02 on hooks)"
+          "[12/05 18:46:28] d2.engine.hooks INFO: Total training time: 5 days, 9:55:20 (3:32:56 on hooks)"
         ],
-        "seconds": 1024.0
+        "seconds": 467720.0
       },
       "workspace_status": [
-        "M AGENTS.md",
+        "M .gitignore",
+        " M AGENTS.md",
         " M README.md",
+        " M configs/experiments/lpi/lpi-003.yaml",
+        " D configs/experiments/lpi/lpi-004.yaml",
+        " D configs/experiments/panda/panda-000.yaml",
+        " M detectron2/engine/train_loop.py",
+        " M diffusiondet/checkpointing.py",
         " M diffusiondet/config.py",
-        " M diffusiondet/detector.py",
+        " M diffusiondet/datasets.py",
+        " M docs/archive/20261119/AGENTS.md",
+        " M docs/archive/20261119/README.md",
+        " M \"docs/archive/20261119/docs/\\345\\256\\236\\351\\252\\214\\346\\227\\245\\345\\277\\227.md\"",
+        " M \"docs/archive/20261119/docs/\\346\\224\\271\\350\\277\\233\\350\\277\\207\\347\\250\\213\\344\\270\\216\\345\\256\\236\\351\\252\\214\\347\\273\\223\\346\\236\\234\\345\\210\\206\\346\\236\\220.md\"",
+        " M \"docs/archive/20261119/docs/\\346\\225\\260\\346\\215\\256\\351\\233\\206\\350\\257\\264\\346\\230\\216.md\"",
+        " M docs/archive/20261119/implementation-verification.json",
+        " M docs/archive/20261119/implementation-verification.md",
+        " M docs/archive/20261119/index.md",
+        " M docs/archive/20261119/manifest.json",
+        " M docs/reports/lpi-flow-matching/README.md",
+        " M docs/reports/lpi-measured-data-audit-20261129/README.md",
+        " M docs/reports/lpi-measured-data-audit-20261129/evidence.json",
+        " M docs/reports/lpi-six-models-20261013/README.md",
+        " M docs/reports/lpi-six-models-20261013/verification.json",
+        " M docs/reports/lpi-two-source-study-20261129/verification.json",
         " M \"docs/\\345\\256\\236\\351\\252\\214\\346\\227\\245\\345\\277\\227.md\"",
         " M \"docs/\\346\\224\\271\\350\\277\\233\\350\\277\\207\\347\\250\\213\\344\\270\\216\\345\\256\\236\\351\\252\\214\\347\\273\\223\\346\\236\\234\\345\\210\\206\\346\\236\\220.md\"",
+        " M \"docs/\\346\\225\\260\\346\\215\\256\\351\\233\\206\\350\\257\\264\\346\\230\\216.md\"",
+        " M experiment_manager.py",
         " M summary.json",
+        " M tests/test_experiment.py",
         " M tests/test_experiment_summary.py",
-        " M tests/test_lpi_baseline.py",
-        " M tests/test_lpi_metrics.py",
-        " M tools/lpi_common.py",
+        " M tests/test_training_checkpoint_period.py",
+        " M tools/check_project_docs.py",
         " M tools/lpi_diffusion_train.py",
-        " M tools/lpi_metrics.py",
-        " M tools/lpi_predict.py",
+        " M tools/migrate_historical_runs.py",
+        " M tools/report_lpi_results.py",
         " M tools/smoke_lpi.py",
         " M tools/summarize_experiments.py",
-        "?? configs/experiments/lpi/lpi-003.yaml",
-        "?? docs/reports/lpi-measured-data-audit-20261129/",
-        "?? tests/test_flow_matching.py",
-        "?? tests/test_lpi_flow_bootstrap.py",
-        "?? tests/test_lpi_flow_pilot.py",
-        "?? tools/lpi_flow_bootstrap.py",
-        "?? tools/screen_lpi_flow.py"
+        " M tools/validate_experiment_configs.py",
+        " M train_net.py",
+        "?? configs/experiments/test/",
+        "?? \"docs/FlowDet\\345\\257\\271\\346\\257\\224\\345\\256\\236\\351\\252\\214.md\"",
+        "?? tests/test_loss_early_stopping.py",
+        "?? tests/test_lpi_transport_comparison.py",
+        "?? tools/compare_lpi_transports.py"
       ]
-    },
-    {
-      "budget": {
-        "batch": 24,
-        "epochs": null,
-        "max_iter": 330000
-      },
-      "checkpoints": {
-        "best": null,
-        "final": null
-      },
-      "config": "configs/experiments/lpi/lpi-004.yaml",
-      "dataset": "lpi",
-      "dirty": null,
-      "evaluations": [],
-      "evidence": {
-        "availability": "missing",
-        "checkpoint_exists": {
-          "best": false,
-          "final": false
-        },
-        "run_dir_exists": false,
-        "sources": [
-          "configs/experiments/lpi/lpi-004.yaml"
-        ]
-      },
-      "exp_id": "lpi-004",
-      "git_commit": null,
-      "kind": "formal",
-      "limitations": [
-        "原始记录未提供 git_commit，不能用当前 HEAD 补填。",
-        "原始记录缺少可统一换算的耗时。"
-      ],
-      "metrics": {
-        "native_val": {
-          "best": null,
-          "final": null
-        },
-        "unified_test": null
-      },
-      "missing_fields": {
-        "git_commit": "历史执行未记录，不以当前 HEAD 补造",
-        "metrics.unified_test": "无固定统一 test 评价；其他评价见 evaluations",
-        "parameters.count": "缺少可核验的精确计数；若有历史四舍五入值则单独保留",
-        "source_snapshot": "记录未提供源码快照",
-        "timing.seconds": "缺少完整可换算的计时证据"
-      },
-      "model": "mobilenetv4_conv_small.e3600_r256_in1k",
-      "parameters": {
-        "basis": null,
-        "count": null
-      },
-      "run_dir": "runs/lpi/lpi-004__timm-mnv4-flow-t0mix-img640-bs24-ep200-seed40244023",
-      "seed": 40244023,
-      "source_snapshot": null,
-      "status": "planned",
-      "timing": {
-        "basis": null,
-        "seconds": null
-      },
-      "workspace_status": null
     },
     {
       "budget": {
@@ -3184,72 +3599,6 @@
         "?? tools/lpi_flow_bootstrap.py",
         "?? tools/screen_lpi_flow.py"
       ]
-    },
-    {
-      "budget": {
-        "batch": 16,
-        "epochs": null,
-        "max_iter": 49063
-      },
-      "checkpoints": {
-        "best": null,
-        "final": null
-      },
-      "config": "configs/experiments/panda/panda-000.yaml",
-      "dataset": "panda",
-      "dirty": null,
-      "evaluations": [],
-      "evidence": {
-        "availability": "partial",
-        "checkpoint_exists": {
-          "best": false,
-          "final": false
-        },
-        "run_dir_exists": false,
-        "sources": [
-          "configs/experiments/panda/panda-000.yaml",
-          "docs/archive/20261119/docs/实验日志.md"
-        ]
-      },
-      "exp_id": "panda-000",
-      "git_commit": null,
-      "kind": "formal",
-      "limitations": [
-        "PANDA 数据与历史运行目录本机缺失；AP 来自历史记录，未重新核验。",
-        "原始记录未提供 git_commit，不能用当前 HEAD 补填。",
-        "原始记录缺少可统一换算的耗时。"
-      ],
-      "metrics": {
-        "native_val": {
-          "best": null,
-          "final": {
-            "AP": 0.1324
-          }
-        },
-        "unified_test": null
-      },
-      "missing_fields": {
-        "git_commit": "历史执行未记录，不以当前 HEAD 补造",
-        "metrics.unified_test": "无固定统一 test 评价；其他评价见 evaluations",
-        "parameters.count": "缺少可核验的精确计数；若有历史四舍五入值则单独保留",
-        "source_snapshot": "记录未提供源码快照",
-        "timing.seconds": "缺少完整可换算的计时证据"
-      },
-      "model": "r50-fpn256-h256-bs16-it49063-pretrain",
-      "parameters": {
-        "basis": "historical_state_dict_elements_rounded_million",
-        "count": null,
-        "million_recorded": 110.67
-      },
-      "run_dir": "runs/panda/panda-000__r50-fpn256-h256-bs16-it49063-pretrain",
-      "seed": -1,
-      "source_snapshot": null,
-      "status": "completed",
-      "timing": {
-        "basis": null,
-        "seconds": null
-      },
-      "workspace_status": null
     },
     {
       "budget": {

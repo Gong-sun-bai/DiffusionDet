@@ -151,6 +151,8 @@ class TrainerBase:
                     self.before_step()
                     self.run_step()
                     self.after_step()
+                    if self.max_iter < max_iter and self.iter + 1 >= self.max_iter:
+                        break
                 # self.iter == max_iter can be used by `after_train` to
                 # tell whether the training successfully finished or failed
                 # due to exceptions.

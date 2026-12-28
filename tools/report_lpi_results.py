@@ -797,7 +797,7 @@ def main():
     args = parser.parse_args()
     output = args.output_dir.resolve()
     # 汇总工具只能写报告目录，不允许误把正式实验或冻结数据当作输出目录。
-    protected = [ROOT / name for name in ("runs", "LPI_COCO", "SAR_COCO_ship", "panda_coco_data")]
+    protected = [ROOT / name for name in ("runs", "LPI_COCO", "SAR_COCO_ship")]
     protected.append(ROOT / "docs/reports/lpi-four-models-20260928")
     require(
         not any(output == path or path in output.parents for path in protected),

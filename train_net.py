@@ -41,6 +41,7 @@ from diffusiondet.util.model_ema import add_model_ema_configs, may_build_model_e
 from diffusiondet.datasets import register_project_datasets
 from diffusiondet.checkpointing import (
     LatestCheckpointer,
+    LossEarlyStopping,
     PersistentBestCheckpointer,
 )
 from diffusiondet.training_visualization import (
@@ -49,6 +50,7 @@ from diffusiondet.training_visualization import (
 )
 from experiment_manager import (
     configure_experiment,
+    early_stopping_monitor_start,
     finish_experiment,
     initialize_experiment,
     validate_output_state,
@@ -109,6 +111,17 @@ class Trainer(DefaultTrainer):
             else self.full_max_iter
         )
         self.cfg = cfg
+        early = cfg.SOLVER.EARLY_STOPPING
+        self.loss_early_stopping = (
+            LossEarlyStopping(
+                epoch_iters=early.EPOCH_ITERS,
+                monitor_start=early_stopping_monitor_start(cfg),
+                patience=early.PATIENCE,
+                min_rel_delta=early.MIN_REL_DELTA,
+            )
+            if early.ENABLED
+            else None
+        )
 
         self.register_hooks(self.build_hooks())
 
@@ -243,6 +256,7 @@ class Trainer(DefaultTrainer):
             hooks.IterationTimer(),
             EMAHook(self.cfg, self.model) if cfg.MODEL_EMA.ENABLED else None,  # EMA hook
             hooks.LRScheduler(),
+            self.loss_early_stopping,
             hooks.PreciseBN(
                 # Run at the same freq as (but before) evaluation.
                 cfg.TEST.EVAL_PERIOD,
@@ -343,6 +357,20 @@ class Trainer(DefaultTrainer):
                 self.after_train()
         return getattr(self, "_last_eval_results", None)
 
+    def recovered_terminal_iteration(self):
+        """Use an already saved terminal checkpoint to finish validation only."""
+        if self.loss_early_stopping is not None:
+            stop = self.loss_early_stopping.stop_iteration
+            if stop is not None and stop != self.start_iter:
+                raise ValueError("早停记录与恢复迭代数不一致。")
+            if stop is not None:
+                return self.start_iter
+        if self.run_until_iter is not None and self.start_iter >= self.max_iter:
+            return self.run_until_iter
+        if self.start_iter == self.full_max_iter:
+            return self.full_max_iter
+        return None
+
 
 # 先合并配置、注册扩展，再检查实验身份和输出目录；评估输出进入时间戳目录。
 # 模型结构由配置控制，不能在本入口按实验 ID 注入模型改动。
@@ -429,14 +457,22 @@ def main(args):
 
         trainer = Trainer(cfg, run_until_iter=context.run_until_iter)
         trainer.resume_or_load(resume=args.resume)
-        if (
-            args.resume
-            and context.run_until_iter is not None
-            and trainer.start_iter >= trainer.max_iter
-        ):
-            results = trainer.evaluate_resumed_rung(context.run_until_iter)
+        recovered = trainer.recovered_terminal_iteration() if args.resume else None
+        if recovered is not None:
+            results = trainer.evaluate_resumed_rung(recovered)
         else:
             results = trainer.train()
+        termination = None
+        if trainer.loss_early_stopping is not None:
+            stop = trainer.loss_early_stopping.stop_iteration
+            termination = {
+                "reason": "loss_plateau" if stop is not None else "max_iter",
+                "completed_iterations": trainer.iter,
+                "completed_epochs": trainer.iter // trainer.loss_early_stopping.epoch_iters,
+                "planned_iterations": trainer.full_max_iter,
+            }
+            if results is None:
+                results = getattr(trainer, "_last_eval_results", None)
         if comm.is_main_process():
             paused = (
                 context.run_until_iter is not None
@@ -446,6 +482,7 @@ def main(args):
                 context,
                 results=results,
                 status="paused" if paused else "completed",
+                termination=termination,
             )
         return results
     except BaseException as error:

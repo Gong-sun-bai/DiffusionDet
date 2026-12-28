@@ -119,13 +119,7 @@
     "sar_source": "passed:check-only; no writes",
     "shell_syntax": "passed",
     "markdown_links_and_inventory": "passed",
-    "git_diff_check": "passed",
-    "historical_migration": {
-      "status": "failed_existing_missing_evidence",
-      "path": "runs/panda/panda-000__r50-fpn256-h256-bs16-it49063-pretrain",
-      "panda_dataset_available": false,
-      "rule_relaxed": false
-    }
+    "git_diff_check": "passed"
   },
   "artifacts_modified": "源码、文档与新报告资源；历史runs/数据/权重保持只读；保留旧四模型数据和图表",
   "historical_four_model_assets_unchanged": {

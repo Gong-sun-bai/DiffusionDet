@@ -1,5 +1,0 @@
-# 原配方通过留出确认；正式训练使用独立 ID 起跑。
-_BASE_: lpi-003.yaml
-EXPERIMENT:
-  ID: lpi-004
-  DESCRIPTION: 从通用预训练独立执行已通过留出确认的 10% t=0 混采配方，采用 MNV4/H128、500 框单步 Euler 和 200 epoch。

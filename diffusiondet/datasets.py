@@ -18,21 +18,13 @@ DATASETS = {
         "SAR_COCO_ship/annotations/instances_val2017.json",
         "SAR_COCO_ship/val2017",
     ),
-    "panda_yolo_train": (
-        "panda_coco_data/annotations/instances_train2017.json",
-        "panda_coco_data/train2017",
-    ),
-    "panda_yolo_val": (
-        "panda_coco_data/annotations/instances_val2017.json",
-        "panda_coco_data/val2017",
-    ),
 }
 
 
-# 本地数据入口：一次注册 SAR/PANDA/LPI，路径以仓库根目录解析。
+# 集中注册 SAR 和 LPI 数据集，路径相对于仓库根目录解析。
 # 任务选择由配置 DATASETS.* 决定，不能靠注释注册语句切换。
 def register_project_datasets(repository_root):
-    """Register SAR, PANDA and LPI datasets using absolute local paths."""
+    """Register SAR and LPI datasets using absolute local paths."""
     repository_root = Path(repository_root).resolve()
     registered = set(DatasetCatalog.list())
     for name, (json_relpath, image_relpath) in DATASETS.items():

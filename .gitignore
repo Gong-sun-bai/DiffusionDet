@@ -58,7 +58,6 @@ Thumbs.db
 /projects/*/datasets/
 
 # Repository-specific datasets and downloaded pretrained weights
-/panda_coco_data/
 /SAR_COCO_ship/
 /SAR_COCO/
 /LPI_COCO/

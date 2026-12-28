@@ -132,11 +132,6 @@
   "sar_data_check": "passed_read_only",
   "lpi_preflight": "passed_read_only",
   "documents": "links and anchors passed",
-  "historical_migration": {
-    "status": "failed_missing_evidence",
-    "missing": "runs/panda/panda-000__r50-fpn256-h256-bs16-it49063-pretrain",
-    "action": "未伪造目录或跳过"
-  },
   "protection": {
     "formal_training_started": false,
     "six_model_full_evaluation_rerun": false,

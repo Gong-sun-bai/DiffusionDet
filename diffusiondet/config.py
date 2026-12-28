@@ -96,6 +96,11 @@ def add_diffusiondet_config(cfg):
     # Keep the upstream checkpoint behavior unless an experiment explicitly
     # requests a single overwritten latest checkpoint.
     cfg.SOLVER.CHECKPOINT_RETENTION = "all"
+    cfg.SOLVER.EARLY_STOPPING = CN()
+    cfg.SOLVER.EARLY_STOPPING.ENABLED = False
+    cfg.SOLVER.EARLY_STOPPING.EPOCH_ITERS = 0
+    cfg.SOLVER.EARLY_STOPPING.PATIENCE = 10
+    cfg.SOLVER.EARLY_STOPPING.MIN_REL_DELTA = 0.005
 
     # Optional validation-driven best checkpoint.
     cfg.TEST.BEST_CHECKPOINT = CN()

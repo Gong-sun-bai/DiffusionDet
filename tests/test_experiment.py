@@ -123,7 +123,7 @@ class ValidationTests(unittest.TestCase):
     def test_valid_and_invalid_experiment_ids(self):
         validate_experiment_id("sar-005")
         validate_experiment_id("sar-test-001")
-        validate_experiment_id("panda-000")
+        validate_experiment_id("lpi-000")
         for value in (
             "SAR-005",
             "sar-5",
@@ -161,7 +161,7 @@ class ValidationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             with self.assertRaisesRegex(ExperimentError, "前缀"):
                 configure_experiment(
-                    make_cfg(**{"EXPERIMENT.ID": "panda-005"}),
+                    make_cfg(**{"EXPERIMENT.ID": "lpi-005"}),
                     make_args(),
                     Path(temporary),
                 )

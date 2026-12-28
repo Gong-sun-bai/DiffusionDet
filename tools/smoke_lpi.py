@@ -332,6 +332,9 @@ def main():
             options["TRANSPORT"] = a.transport
             if a.transport == "flow_matching":
                 options.update(BOX_RENEWAL=False, ENSEMBLE_MODE="final_only")
+            else:
+                for key in ("FLOW_T0_PROB", "FLOW_ENDPOINT_LOSS_WEIGHT"):
+                    options.pop(key, None)
         cfg["EXPERIMENT"].update(
             ID=a.test_id,
             NAME="img640-short-smoke",
@@ -342,6 +345,8 @@ def main():
         cfg["SOLVER"].update(
             MAX_ITER=a.iterations, STEPS="()", WARMUP_ITERS=0, CHECKPOINT_PERIOD=a.iterations
         )
+        if "EARLY_STOPPING" in cfg["SOLVER"]:
+            cfg["SOLVER"]["EARLY_STOPPING"]["ENABLED"] = False
         cfg["TEST"]["EVAL_PERIOD"] = a.iterations
         cfg["TRAINING_PLOTS"] = {"ENABLED": False}
     config = work / "config.yaml"

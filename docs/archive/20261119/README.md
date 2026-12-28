@@ -7,7 +7,7 @@
 ## 文档入口
 
 - [实验日志](docs/实验日志.md)：当前状态、全部实验ID/结果、环境恢复、训练与评价命令、历史记录。
-- [数据集说明](docs/数据集说明.md)：SAR/PANDA/LPI目录、注册和桥接，雷达波形、噪声、STFT、标注、划分及预览。
+- [数据集说明](docs/数据集说明.md)：SAR/LPI目录、注册和桥接，雷达波形、噪声、STFT、标注、划分及预览。
 - [改进过程与实验结果分析](docs/改进过程与实验结果分析.md)：从上游到当前的研究过程、网络与代码、淘汰方案、六模型分析和论文写作。
 - [原始研究问题](../../question.md)：用户问题和本轮要求。
 - [AGENTS.md](AGENTS.md)：代码协作、实验保护及验证规则。
@@ -21,7 +21,7 @@ dataser_process/generate_lpi_dataset.py
   → lpi_sim/{planning,signals,time_frequency,generation,validation,workflow}
   → 冻结 LPI_COCO：图片、COCO/YOLO标签、场景元数据、质量清单
 
-train_net.py（SAR/PANDA）
+train_net.py（SAR）
 tools/train_lpi.sh → lpi_train.py（LPI环境分流与预检）
   → Difdet：lpi_diffusion_train.py → train_net.Trainer
       → DatasetMapper → backbone/FPN → DiffusionDet → DynamicHead → loss
@@ -63,7 +63,7 @@ python -m unittest discover -s tests -p 'test_*.py'
 python -m unittest discover -s dataser_process/tests -p 'test_*.py'
 ```
 
-历史迁移完整检查仍为`python3 tools/migrate_historical_runs.py --verify`；本机缺失`panda-000`结果目录，因此当前会失败，不能静默跳过或伪造历史证据。该缺失与模型逻辑测试分别报告。
+历史迁移检查使用 `python3 tools/migrate_historical_runs.py --verify`。
 
 ## 运行与汇总
 

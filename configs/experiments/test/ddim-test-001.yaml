@@ -1,0 +1,118 @@
+# LPI 末期权重配对对照，采用全量 train/val。
+EXPERIMENT:
+  ID: ddim-test-001 # 独立实验编号。
+  NAME: timm-mnv4-ddim-img640-bs24-warmstart-ep4-seed40244023 # 输出目录的实验名称。
+  DATASET: lpi # 使用 LPI 数据集及 runs/lpi 分类目录。
+  DESCRIPTION: "从同一来源的 LPI 末期参数热启动，重建优化器，比较 DDIM。"
+  OUTPUT_ROOT: ./runs # 实验产物根目录。
+SEED: 40244023 # 固定模型初始化、样本顺序和随机候选框。
+
+MODEL:
+  DEVICE: cuda # 使用 GPU 运行。
+  META_ARCHITECTURE: DiffusionDet # 候选框生成与检测的元架构。
+  WEIGHTS: "runs/lpi/lpi-002__timm-mnv4-shared-img640-bs24-ep200-seed40244023/model_latest.pth" # 从固定 lpi-002 的末期模型权重开始，优化器重新初始化。
+  PIXEL_MEAN: [123.675, 116.280, 103.530] # RGB 输入的逐通道减均值。
+  PIXEL_STD: [58.395, 57.120, 57.375] # RGB 输入的逐通道缩放。
+  BACKBONE:
+    NAME: build_timm_fpn_backbone # timm 特征骨干与 FPN 构建器。
+  TIMM:
+    NAME: mobilenetv4_conv_small.e3600_r256_in1k # 骨干模型及 ImageNet 预训练配方。
+    PRETRAINED: false # 从上面的 LPI 检测权重加载全部共享状态。
+    OUT_INDICES: [1, 2, 3, 4] # 提供四层逐级下采样特征。
+    OUT_FEATURES: [stage1, stage2, stage3, stage4] # 特征输出的注册名称。
+  FPN:
+    IN_FEATURES: [stage1, stage2, stage3, stage4] # 由低至高依次接收四层骨干特征。
+    OUT_CHANNELS: 128 # 全部金字塔层输出宽度。
+  ROI_HEADS:
+    IN_FEATURES: [p2, p3, p4, p5] # 送入动态头的 RoI 层。
+  ROI_BOX_HEAD:
+    POOLER_TYPE: ROIAlignV2 # 使用半像素对齐的 RoI 池化。
+    POOLER_RESOLUTION: 7 # 每个候选框池化为 7×7。
+    POOLER_SAMPLING_RATIO: 2 # 每个池化格的采样比例。
+  DiffusionDet:
+    NUM_CLASSES: 5 # LPI 调制分类数。
+    NUM_PROPOSALS: 500 # 每图候选框数。
+    HIDDEN_DIM: 128 # 动态头特征宽度。
+    NUM_HEADS: 6 # 每次采样调用中的级联细化层数。
+    HEAD_SHARING: full # 共享各级动态头参数。
+    INFERENCE_HEAD_STAGE: -1 # 使用最后一级预测。
+    NHEADS: 8 # 动态头注意力头数。
+    DIM_FEEDFORWARD: 2048 # 前馈层宽度。
+    DIM_DYNAMIC: 64 # 动态卷积的中间宽度。
+    DEEP_SUPERVISION: true # 对每级动态头施加检测损失。
+    CLASS_WEIGHT: 2.0 # 分类损失权重。
+    L1_WEIGHT: 5.0 # 框坐标 L1 损失权重。
+    GIOU_WEIGHT: 2.0 # 框 GIoU 损失权重。
+    OTA_K: 5 # Dynamic-K 匹配使用的候选数量上限。
+    USE_FOCAL: true # 使用 Focal 分类损失。
+    TRANSPORT: diffusion # 框空间传输及推理采样方式。
+    FLOW_T0_PROB: 0.0 # 训练时使用纯高斯起点的 Flow 混采比例。
+    FLOW_ENDPOINT_LOSS_WEIGHT: 0.0 # 可选端点辅助监督权重，零为关闭。
+    SNR_SCALE: 2.0 # 框坐标映射到内部状态空间的尺度。
+    SAMPLE_STEP: 1 # 每图调用完整动态头的采样步数。
+    DDIM_ETA: 1.0 # DDIM 多步噪声系数，单步时不影响结果。
+    BOX_RENEWAL: false # 多步推理时是否续补低分候选框。
+    ENSEMBLE_MODE: final_only # 以最后一次采样结果作为预测。
+    USE_NMS: true # 启用分类别 NMS。
+    DISTILLATION:
+      ENABLED: false # 是否使用训练期蒸馏教师。
+
+DATASETS:
+  TRAIN: '("lpi_train",)' # 完整 39,600 图训练划分。
+  TEST: '("lpi_val",)' # 原生验证使用完整 9,900 图。
+DATALOADER:
+  NUM_WORKERS: 4 # 图像加载进程数。
+  SAMPLER_TRAIN: TrainingSampler # 使用固定种子的训练采样器。
+  FILTER_EMPTY_ANNOTATIONS: false # 保留纯噪声观测窗。
+
+INPUT:
+  FORMAT: RGB # 按 RGB 三通道读取。
+  MIN_SIZE_TRAIN: [640] # 训练输入短边。
+  MAX_SIZE_TRAIN: 640 # 训练输入长边上限。
+  MIN_SIZE_TEST: 640 # 验证输入短边。
+  MAX_SIZE_TEST: 640 # 验证输入长边上限。
+  RANDOM_FLIP: none # 禁用随机翻转。
+  CROP:
+    ENABLED: false # 禁用训练随机裁剪。
+
+SOLVER:
+  IMS_PER_BATCH: 24 # 单卡每步图像数，1 epoch 为 1,650 步。
+  OPTIMIZER: ADAMW # 采用 AdamW。
+  BASE_LR: 3.36e-06 # Warmup 结束后的基础学习率。
+  BACKBONE_MULTIPLIER: 1.0 # 骨干学习率相对基础值的倍率。
+  WEIGHT_DECAY: 0.0001 # AdamW 权重衰减。
+  LR_SCHEDULER_NAME: WarmupMultiStepLR # 线性热身后按里程碑衰减。
+  MAX_ITER: 6600 # 最多 4 个 epoch。
+  STEPS: [3300] # 第 2 个 epoch 末降至末期学习率。
+  GAMMA: 0.1 # 触发衰减时的学习率倍率。
+  WARMUP_ITERS: 110 # 学习率热身步数。
+  WARMUP_FACTOR: 0.01 # 起始学习率相对基础值的倍率。
+  WARMUP_METHOD: linear # 线性提升学习率。
+  CLIP_GRADIENTS:
+    ENABLED: true # 启用梯度裁剪。
+    CLIP_TYPE: full_model # 按全模型梯度范数裁剪。
+    CLIP_VALUE: 1.0 # 全局范数上限。
+  AMP:
+    ENABLED: false # 使用 FP32。
+  CHECKPOINT_PERIOD: 3300 # 每 2 个 epoch 保存权重。
+  CHECKPOINT_RETENTION: all # 保留共同里程碑及终点权重。
+  EARLY_STOPPING:
+    ENABLED: false # 固定配对预算，关闭早停。
+    EPOCH_ITERS: 1650 # 一个 epoch 对应的优化步数。
+    PATIENCE: 10 # 连续多少个完整 epoch 改善不足时停止。
+    MIN_REL_DELTA: 0.005 # 相对参考 loss 的最低下降比例，0.005 表示 0.5%。
+
+TEST:
+  EVAL_PERIOD: 3300 # 每 2 个 epoch 做一次原生全量验证。
+  DETECTIONS_PER_IMAGE: 100 # 每张图最多保留的检测数。
+  BEST_CHECKPOINT:
+    ENABLED: true # 保存原生验证最佳的 model_best.pth。
+    METRIC: bbox/AP # 用验证集 COCO AP 选 best。
+    MODE: max # 保留 AP 最高的一次。
+  AUG:
+    ENABLED: false # 禁用测试时增强。
+
+TRAINING_PLOTS:
+  ENABLED: true # 写入训练与验证曲线。
+  PERIOD: 200 # 每 200 步刷新训练曲线。
+VERSION: 2 # Detectron2 配置格式版本。

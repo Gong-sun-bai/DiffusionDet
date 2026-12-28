@@ -10,6 +10,94 @@ import tempfile
 from pathlib import Path
 
 from detectron2.engine.train_loop import HookBase
+from detectron2.utils import comm
+
+
+class LossEarlyStopping(HookBase):
+    """Stop on a plateau of unsmoothed training loss over complete epochs."""
+
+    def __init__(self, *, epoch_iters, monitor_start, patience, min_rel_delta):
+        self.epoch_iters = epoch_iters
+        self.monitor_start = monitor_start
+        self.patience = patience
+        self.min_rel_delta = min_rel_delta
+        self.stop_iteration = None
+        self._last_step = monitor_start
+        self._loss_sum = 0.0
+        self._count = 0
+        self._reference_loss = None
+        self._wait = 0
+
+    def state_dict(self):
+        return {
+            "last_step": self._last_step,
+            "loss_sum": self._loss_sum,
+            "count": self._count,
+            "reference_loss": self._reference_loss,
+            "wait": self._wait,
+            "stop_iteration": self.stop_iteration,
+        }
+
+    def load_state_dict(self, state_dict):
+        self._last_step = state_dict["last_step"]
+        self._loss_sum = state_dict["loss_sum"]
+        self._count = state_dict["count"]
+        self._reference_loss = state_dict["reference_loss"]
+        self._wait = state_dict["wait"]
+        self.stop_iteration = state_dict["stop_iteration"]
+
+    def before_train(self):
+        if self._last_step != max(self.monitor_start, self.trainer.start_iter):
+            raise ValueError("loss 早停状态与已完成的优化步数不一致。")
+
+    def _observe(self, step):
+        metric = self.trainer.storage.latest().get("total_loss")
+        if metric is None or metric[1] != self.trainer.iter or not math.isfinite(metric[0]):
+            raise ValueError(f"第 {step} 步缺少有效的原始 total_loss，无法计算早停。")
+        self._loss_sum += float(metric[0])
+        self._count += 1
+        self._last_step = step
+
+    def _finish_epoch(self, step):
+        if self._count != self.epoch_iters:
+            raise ValueError("loss 早停窗口未包含一个完整 epoch。")
+        mean = self._loss_sum / self._count
+        self._loss_sum = 0.0
+        self._count = 0
+        reference = self._reference_loss
+        if reference is None or (
+            mean < reference and (reference - mean) >= abs(reference) * self.min_rel_delta
+        ):
+            self._reference_loss = mean
+            self._wait = 0
+        else:
+            self._wait += 1
+        self.trainer.storage.put_scalars(
+            smoothing_hint=False,
+            **{"early_stop/epoch_loss_mean": mean, "early_stop/epochs_without_improvement": self._wait},
+        )
+        logging.getLogger(__name__).info(
+            "Loss plateau monitor at epoch %d: mean=%g, reference=%g, wait=%d/%d",
+            step // self.epoch_iters, mean, self._reference_loss, self._wait, self.patience,
+        )
+        return self._wait >= self.patience and step < self.trainer.max_iter
+
+    def after_step(self):
+        step = self.trainer.iter + 1
+        if step <= self.monitor_start:
+            return
+        stop = False
+        at_epoch_end = (step - self.monitor_start) % self.epoch_iters == 0
+        if comm.is_main_process():
+            self._observe(step)
+            if at_epoch_end:
+                stop = self._finish_epoch(step)
+        # EventStorage 的总 loss 已由 trainer 聚合到主进程。
+        # 只在整轮结束时同步，所有进程在同一优化步退出。
+        if at_epoch_end and comm.all_gather(stop)[0]:
+            self.stop_iteration = step
+            self.trainer.max_iter = step
+            logging.getLogger(__name__).info("Loss plateau stopped training after %d steps.", step)
 
 
 # 本地实验保障：latest 携带 optimizer/scheduler/iteration 用于恢复。

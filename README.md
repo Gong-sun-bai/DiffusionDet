@@ -77,7 +77,7 @@ python tools/validate_experiment_configs.py
 
 ## 4. 快速开始
 
-以下命令均在 Difdet 环境、仓库根目录执行。首次训练需联网获取通用预训练权重。已完成的六模型受保护，新实验先创建独立配置。示例 `lpi-005` 使用前须确认尚未占用。
+以下命令均在 Difdet 环境、仓库根目录执行。首次训练需联网获取通用预训练权重。已完成的实验运行目录受保护，新实验先创建独立配置。示例 `lpi-005` 使用前须确认尚未占用。
 
 ```bash
 python tools/new_lpi_experiment.py --from lpi-001 --id lpi-005
@@ -114,11 +114,11 @@ python tools/smoke_lpi.py lpi-001 --test-id lpi-test-017 --iterations 2
 
 测试指标不进入正式排名。新 YOLO 实验可从 `yolo-lpi-001` 创建 `yolo-lpi-004`，再通过相同训练 / 评价入口执行。
 
-框传输由 `MODEL.DiffusionDet.TRANSPORT` 选择，默认使用 `diffusion`。通过短训留出确认的单步 Flow 配方已冻结为待启动的 `lpi-004`。 [正式配置](configs/experiments/lpi/lpi-004.yaml) · [短训分析与训练指令](docs/reports/lpi-flow-matching/README.md)
+框传输由 `MODEL.DiffusionDet.TRANSPORT` 选择，默认使用 `diffusion`。全量单步 Flow 实验 `lpi-003` 已完成 200 epochs，训练种子为 `1`。 [正式配置](configs/experiments/lpi/lpi-003.yaml)
 
 ## 5. 核心结果
 
-六模型均完成 200 epochs。下表固定采用各自 best 的统一 **test** 评价；Pd / F1 使用 val 冻结的 f1 工作点，参数为融合前 `model.parameters()`（含冻结参数、不含 buffers）。
+下表锁定 2026-10-13 的六模型主批次，均训练 200 epochs，种子为 `40244023`。指标采用各自 best 的统一 **test** 评价，Pd / F1 使用 val 冻结的 f1 工作点，参数为融合前 `model.parameters()`（含冻结参数、不含 buffers）。
 
 <!-- experiment-summary:lpi:start -->
 
@@ -135,13 +135,13 @@ python tools/smoke_lpi.py lpi-001 --test-id lpi-test-017 --iterations 2
 
 六者在 f1 工作点均为背景虚警窗 `0/4950`，单侧 95% 上限为 `0.0006050153`，不能认证 `Pfa < 10⁻⁶`。完整分 SNR / 类别结果与固定评价批次见[六模型报告](docs/reports/lpi-six-models-20261013/README.md)；实验选择与限制见[分析文档](docs/改进过程与实验结果分析.md)。
 
+后续全量对照中，Flow `lpi-003` 的 best 统一 test AP 为 92.7986%，比 DDIM `lpi-002` 低 0.6815 个百分点。 [全量 Flow 对照](docs/FlowDet对比实验.md#全量-flow-正式实验)
+
 ## 6. 待办与已知问题
 
 * 开展跨种子复现与模块消融，区分骨干、宽度、共享头的独立作用。
 
 * 补充真实雷达数据泛化与独立背景窗证据；当前未认证极低虚警率，也无端侧速度结论。
-
-* 本机 PANDA 历史目录缺失，历史迁移核验会报告失败；保留缺失证据说明，不补造目录。
 
 * 旧预测保留原实现指纹；源码变化后 `--reuse` 仍严格核验，不能直接复用不匹配的旧预测。
 

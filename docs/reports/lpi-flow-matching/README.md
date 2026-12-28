@@ -1,6 +1,6 @@
 # LPI 框空间 Flow Matching 短训分析
 
-2026-11-29。**10% 的 \(t=0\) 混采配方通过短训留出确认。** 以同一 MNV4 模型、500 个候选框和一次六级检测头调用比较，留出 AP 提高 6.91 个百分点，−10 和 −8 dB 的 Pd 均提高。后续正式复核的配置为 `lpi-004`。 [留出报告](../../../runs/lpi/lpi-test-015__mnv4-flow-pilot-time-zero/evaluations/20261128T165839.077765Z/flow_pilot.json) · [正式配置](../../../configs/experiments/lpi/lpi-004.yaml)
+2026-11-29。**10% 的 \(t=0\) 混采配方通过短训留出确认。** 以同一 MNV4 模型、500 个候选框和一次六级检测头调用比较，留出 AP 提高 6.91 个百分点，−10 和 −8 dB 的 Pd 均提高。 [留出报告](../../../runs/lpi/lpi-test-015__mnv4-flow-pilot-time-zero/evaluations/20261128T165839.077765Z/flow_pilot.json) · [后续全量对照](../../FlowDet对比实验.md#全量-flow-正式实验)
 
 ## 改动与验证
 
@@ -28,19 +28,8 @@
 | F1 工作点背景虚警窗 | 0/66 | 0/66 | 0 |
 | low_fa 工作点背景虚警窗 | 0/66 | 1/66 | +1 |
 
-500 次配对场景 bootstrap 的 ΔAP 95% 区间为 **+3.56 至 +10.34 点**。F1 工作点下，目标级 `FP_obj` 从 578 降至 440；low_fa 下则从 1,644 增至 6,500，Precision 从 46.01% 降至 19.12%，即使 Pd 从 88.45% 升至 97.03%。正式复核应同时报告 Pd、Precision、F1、`FP_obj` 与背景窗虚警。0/66 和 1/66 窗的单侧 95% 上限分别为 4.44% 和 6.99%。该结论限于单种子短训和验证留出图，正式统一 test AP 仍待测量。 [完整指标、阈值与计时](../../../runs/lpi/lpi-test-015__mnv4-flow-pilot-time-zero/evaluations/20261128T165839.077765Z/flow_pilot.json)
+500 次配对场景 bootstrap 的 ΔAP 95% 区间为 **+3.56 至 +10.34 点**。F1 工作点下，目标级 `FP_obj` 从 578 降至 440；low_fa 下则从 1,644 增至 6,500，Precision 从 46.01% 降至 19.12%，Pd 从 88.45% 升至 97.03%。0/66 和 1/66 窗的单侧 95% 上限分别为 4.44% 和 6.99%。结果适用于这次单种子短训的验证留出图。 [完整指标、阈值与计时](../../../runs/lpi/lpi-test-015__mnv4-flow-pilot-time-zero/evaluations/20261128T165839.077765Z/flow_pilot.json)
 
-## 正式训练指令
+## 后续实验
 
-`lpi-003` 已按要求中止，最后一条训练记录为零基 `iter=742`，尚未产生可恢复权重或正式评价。其运行目录保留。新配置 `lpi-004` 沿用同一配方，从通用预训练独立起跑，640 FP32、Batch 24、seed `40244023`，200 epochs 共 330,000 iter。 [中止清单](../../../runs/lpi/lpi-003__timm-mnv4-flow-t0mix-img640-bs24-ep200-seed40244023/experiment_manifest.json) · [新配置](../../../configs/experiments/lpi/lpi-004.yaml)
-
-决定启动正式实验时，在仓库根目录依次运行：
-
-```bash
-bash tools/train_lpi.sh lpi-004 --check-only
-bash tools/train_lpi.sh lpi-004
-# 训练完成且 model_best.pth 存在后执行统一评价
-bash tools/evaluate_lpi.sh lpi-004
-```
-
-正式评价用 best 在完整 val 冻结两个工作点，再在完整 test 与固定 `lpi-002` 对照。预登记目标为 test AP 至少 **93.9801%**，同时检查 AP75 至多下降 1 点、两档低 SNR Pd 各至多下降 2 点、两个工作点背景虚警各至多增加 1 窗，以及同设备配对计时的 P95 至多增加 5%。 [固定对照](../lpi-six-models-20261013/comparison.json)
+两组后续实验分别检验成熟权重的迁移和独立全量训练表现。 [末期权重配对](../../FlowDet对比实验.md#结果) · [全量对照](../../FlowDet对比实验.md#全量-flow-正式实验)

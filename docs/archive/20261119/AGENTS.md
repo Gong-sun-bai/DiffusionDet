@@ -44,7 +44,6 @@ python -c "import torch, ultralytics; print(torch.__version__, torch.cuda.is_ava
 本仓库是 DiffusionDet 的本地研究分支，主要研究：
 
 - SAR 船舶单类别检测；
-- PANDA 四类别检测；
 - ResNet-50、ResNet-18、MobileNetV4 与 RepViT 的精度/体量权衡；
 - 六级动态头共享、`timm` 轻量 backbone、扩散采样和查询一致蒸馏；
 - 固定基线后的单因素模型与训练策略消融。
@@ -56,7 +55,7 @@ python -c "import torch, ultralytics; print(torch.__version__, torch.cuda.is_ava
 | --- | --- |
 | `train_net.py` | 训练、恢复、评估 |
 | `experiment_manager.py` | 实验元数据校验、目录保护、清单生命周期 |
-| `diffusiondet/datasets.py` | SAR/PANDA 集中注册 |
+| `diffusiondet/datasets.py` | SAR/LPI 集中注册 |
 | `configs/experiments/` | 本地历史、基线与消融配置 |
 | `configs/yolo/sar_ship/` | SAR YOLO 数据描述与三代 nano 训练配置 |
 | `tools/prepare_sar_yolo_dataset.py` | 从原始 SAR COCO 标注幂等生成 YOLO TXT 标签和图片硬链接 |
@@ -77,15 +76,14 @@ train/val/test=39600/9900/49500，含 10% 纯噪声。2026-09-12 正式全量已
 
 实际本地目录：
 
-- `SAR_COCO_ship/`：31,783 张训练图、7,946 张验证图，单类 `ship`；
-- `panda_coco_data/`：3,925 张训练图、562 张验证图，四类别。
+- `SAR_COCO_ship/`：31,783 张训练图、7,946 张验证图，单类 `ship`。
 
 YOLO 训练继续复用 `SAR_COCO_ship/train2017` 与 `val2017` 图片；生成的 TXT 标签、图片硬链接和数据清单位于被 Git 忽略的 `SAR_COCO_ship/yolo/`，不得改写原始 COCO JSON。这里不能使用目录软链接，因为 Ultralytics 会解析真实路径并丢失 `/images/` 标签映射语义。
 
 `diffusiondet/datasets.py` 会基于仓库根目录同时注册：
 
 - `sar_ship_train` / `sar_ship_val`
-- `panda_yolo_train` / `panda_yolo_val`
+- `lpi_train` / `lpi_val` / `lpi_test`
 
 禁止再靠注释注册语句切换数据集。数据集和权重均不提交 Git。
 
@@ -113,7 +111,6 @@ runs/<DATASET>/<ID>__<NAME>/
 - `sar-013`：RepViT-M0.9 预训练 50k finalist，AP 61.98、9.44M 参数；
 - `sar-014`：查询一致蒸馏 50k screening，AP 60.36，已淘汰；
 - `sar-015` / `sar-016`：两名 finalist 的固定种子完整训练均已完成，最佳 AP 分别为 67.8786 / 67.2254；
-- `panda-000`：历史 PANDA 四类别基线。
 - `yolo-sar-001`：计划中的 YOLO26n 预训练统一对比；
 - `yolo-sar-002`：计划中的 YOLO11n 预训练统一对比；
 - `yolo-sar-003`：计划中的 YOLOv8n 预训练统一对比。
@@ -135,7 +132,7 @@ runs/<DATASET>/<ID>__<NAME>/
 - `SOLVER.CHECKPOINT_RETENTION=latest` 会周期性覆盖 `model_latest.pth`；启用 `TEST.BEST_CHECKPOINT` 时按验证指标覆盖 `model_best.pth`，`last_checkpoint` 仍必须指向 latest 以用于续训。
 - 不修改历史 `config.yaml`、`log.txt`、`metrics.json` 和权重；运行清单使用 schema v2 的 `description` 汇总说明，新结论写入实验日志。
 
-`sar-015`、`sar-016` 已完成，不得原地重跑、恢复或延长。SAR/PANDA 正式训练沿用提交后逐个启动的规则；LPI 按用户 2026-09-12 的新要求允许先训练验证再提交，保存源码快照，不使用自动正式训练队列。YOLO 对比须先按 `docs/实验日志.md` 第 5.7 节准备数据，再分别运行：
+`sar-015`、`sar-016` 已完成，不得原地重跑、恢复或延长。SAR 正式训练沿用提交后逐个启动的规则；LPI 按用户 2026-09-12 的新要求允许先训练验证再提交，保存源码快照，不使用自动正式训练队列。YOLO 对比须先按 `docs/实验日志.md` 第 5.7 节准备数据，再分别运行：
 
 ```bash
 yolo detect train cfg=configs/yolo/sar_ship/yolo-sar-001-yolo26n-pretrained.yaml
@@ -185,7 +182,6 @@ EXPERIMENT:
 | `sar-014` | SAR screening | 9.44M | 60.36 | 蒸馏低于无蒸馏学生，已淘汰 |
 | `sar-015` | SAR | 9.44M | 67.88 | 单种子；当前 10M 以下精度优先方案 |
 | `sar-016` | SAR | 6.04M | 67.23 | 单种子；当前体量与验证速度优先方案 |
-| `panda-000` | PANDA | 110.67M | 13.24 | 四类别，不可与 SAR 横比 |
 
 最终指标读取metrics.json最后一条bbox/AP并与log.txt复核；最佳指标另外核对best_checkpoint.json和实际best权重。LPI论文主表采用固定best统一test，参数为融合前model.parameters()；历史state_dict全张量元素数另列。
 
@@ -250,4 +246,3 @@ git diff --check
 - 先保存改前源码，再固定输入比较输出、损失、梯度、一次优化更新、RNG与仿真图像/标签；不等价的执行逻辑改动撤回。工具为tools/verify_readability_refactor.py，使用临时目录，不创建正式运行。
 - 注释也改变生成器/推理源码指纹。历史报告核验记录内部一致性，不将旧预测改标为当前源码；训练恢复保持配置/数据/状态/checkpoint检查并记录每次源码快照；生成器--resume和评价--reuse继续严格核验实现指纹，禁止放宽或伪造旧指纹。
 - 完整测试使用Difdet Python：tests当前覆盖模型/实验/评价，dataser_process/tests覆盖仿真不变量。系统python3适用于无ML依赖的静态验证。
-- 本机缺失runs/panda/panda-000__r50-fpn256-h256-bs16-it49063-pretrain；migrate_historical_runs.py --verify当前因此失败。记录证据缺失，不伪造目录或静默跳过。

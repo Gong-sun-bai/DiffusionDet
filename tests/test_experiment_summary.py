@@ -127,6 +127,27 @@ class SummaryTests(unittest.TestCase):
         self.assertIsNone(entry['metrics']['unified_test'])
         self.assertIn(str(comparison.relative_to(self.root)), entry['evidence']['sources'])
 
+    def test_transport_comparisons_are_discovered_as_screening_only(self):
+        from experiment_manager import ExperimentError, metadata_from_cfg, validate_metadata
+        from tools.lpi_common import discover_configs
+
+        paired = self.root / "configs/experiments/test"
+        paired.mkdir(parents=True)
+        for identity in ("flow-test-001", "ddim-test-001"):
+            config = {
+                "EXPERIMENT": {"ID": identity, "NAME": "one-budget", "DATASET": "lpi"},
+                "SOLVER": {"MAX_ITER": 6600, "IMS_PER_BATCH": 24},
+            }
+            validate_metadata(metadata_from_cfg(config))
+            (paired / (identity + ".yaml")).write_text(yaml.safe_dump(config))
+            config["EXPERIMENT"]["DATASET"] = "sar_ship"
+            with self.assertRaises(ExperimentError):
+                validate_metadata(metadata_from_cfg(config))
+        entries = summary.config_entries(self.root)
+        self.assertEqual(set(discover_configs(self.root)), {"lpi-003"})
+        self.assertEqual(entries["flow-test-001"]["kind"], "screening")
+        self.assertEqual(entries["ddim-test-001"]["status"], "planned")
+
     def test_auxiliary_index_is_separate_from_formal_runs(self):
         path = self.root / "docs/reports/paired-background/study.json"
         path.parent.mkdir(parents=True)

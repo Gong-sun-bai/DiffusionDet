@@ -5,7 +5,7 @@
 ## 固定结果与生成方式
 
 - [comparison.json](comparison.json)：六模型训练/评价来源、环境、源码快照、输入与预测哈希、阈值、原始计数及差值。
-- [verification.json](verification.json)：重构对照、测试、六权重加载与静态检查范围；PANDA证据缺失单独记录。
+- [verification.json](verification.json)：重构对照、测试、六权重加载与静态检查范围。
 - [metrics.csv](metrics.csv)：864行；六模型×12分组（总体及11档SNR）×6类别（all及五类）×2工作点。
 - [tables.md](tables.md)：主表、训练、双工作点、背景、差值、全部SNR×类别表；百分数显示。
 

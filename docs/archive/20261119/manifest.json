@@ -1,37 +1,37 @@
 {
   "date": "2026-11-19",
   "source_commit": "82e05503af8ab2160d77d0694a08ea743331747e",
-  "note": "改前正文归档，仅调整Markdown相对链接；原始内容SHA-256另存。",
+  "note": "保留来源提交与原始内容 SHA-256。归档适配相对链接，部分段落于 2026-11-30 随项目范围清理；archived_sha256 对应现存文件。",
   "files": [
     {
       "source": "README.md",
       "archived": "docs/archive/20261119/README.md",
       "original_sha256": "329db584e5b51e46fd0536b3ed506823799e87ac9d6446724ec5af5ef28f854c",
-      "archived_sha256": "e4d78f41fa737c46d0c78584b03f71060945bb64d8301ef2a8b25337fb0fa9b8"
+      "archived_sha256": "efb48bb9cb1111f52ec38e1dc9ca0de166daffc848731614785b1d8f92280756"
     },
     {
       "source": "AGENTS.md",
       "archived": "docs/archive/20261119/AGENTS.md",
       "original_sha256": "c0d07698ca6a684093158ee30634634e1dcbbcb63e7d5ca3c322edc65c19b76d",
-      "archived_sha256": "c0d07698ca6a684093158ee30634634e1dcbbcb63e7d5ca3c322edc65c19b76d"
+      "archived_sha256": "64edc5acd94734e9856ff61432c8b42267d548cc81247518e1a677a5464748e4"
     },
     {
       "source": "docs/实验日志.md",
       "archived": "docs/archive/20261119/docs/实验日志.md",
       "original_sha256": "056fb062d280ae38089bb6bd143ee3ffde65556d85c2e43ade577dce32d54945",
-      "archived_sha256": "a24f1a7df87c6541f90012dabc6653623302c4aa2b12ea1f596a1ff7c01cac2c"
+      "archived_sha256": "dae6f47d3110fb8501c0fc97656364a94449a030fab40d167081c479dd079d71"
     },
     {
       "source": "docs/数据集说明.md",
       "archived": "docs/archive/20261119/docs/数据集说明.md",
       "original_sha256": "3817ba9f0747b4a4168940663af6aeabba8162d3bd737023ce754ec1fa46b0f1",
-      "archived_sha256": "829b4a1a54dbfbad64eab7971f7d2536797377044ca97ba3492ca915aed90964"
+      "archived_sha256": "4e49e52d6d007ac6913ec2bf94f0a35996b3affdbea277900551f9f3fac61a64"
     },
     {
       "source": "docs/改进过程与实验结果分析.md",
       "archived": "docs/archive/20261119/docs/改进过程与实验结果分析.md",
       "original_sha256": "d8d7b189ee048506c0ffe233bf34a03b0ab9f1933db7967df610594178009eef",
-      "archived_sha256": "a667fecc4bd1aaf7f2dc242c7a4ea47b9495a01cbe9c8bba4a592c2269e23a11"
+      "archived_sha256": "b4daf6b35a93461d53bd86067d70c7f32caec94ed3e89a6f41daa8783cecb400"
     }
   ]
 }

@@ -6,7 +6,10 @@ import re
 from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
-EXPECTED = {"实验日志.md", "数据集说明.md", "改进过程与实验结果分析.md", "question.md"}
+EXPECTED = {
+    "实验日志.md", "数据集说明.md", "改进过程与实验结果分析.md", "question.md",
+    "FlowDet对比实验.md",
+}
 
 
 def anchors(path):
@@ -52,4 +55,4 @@ if __name__ == "__main__":
     errors = check()
     if errors:
         raise SystemExit("\n".join(errors))
-    print("四份顶层文档、README/AGENTS及报告资源的本地链接/锚点通过。")
+    print("顶层文档、README/AGENTS 及报告资源的本地链接和锚点通过。")

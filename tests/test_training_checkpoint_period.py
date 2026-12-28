@@ -14,6 +14,16 @@ class ScreeningCheckpointPeriodTests(unittest.TestCase):
         self.assertEqual(Trainer.checkpoint_period(5000, None, 254264), 5000)
         self.assertEqual(Trainer.checkpoint_period(5000, 254264, 254264), 5000)
 
+    def test_fixed_budget_resume_at_terminal_checkpoint_only_needs_validation(self):
+        trainer = object.__new__(Trainer)
+        trainer.loss_early_stopping = None
+        trainer.run_until_iter = None
+        trainer.full_max_iter = trainer.max_iter = 6600
+        trainer.start_iter = 3300
+        self.assertIsNone(trainer.recovered_terminal_iteration())
+        trainer.start_iter = 6600
+        self.assertEqual(trainer.recovered_terminal_iteration(), 6600)
+
     def test_recovered_rung_runs_hooks_at_exact_iteration_without_step(self):
         trainer = object.__new__(Trainer)
         calls = []

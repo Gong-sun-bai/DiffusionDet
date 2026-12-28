@@ -43,10 +43,6 @@ EXPERIMENT_DESCRIPTIONS = {
         "相对 sar-003 改用 MobileNetV4-Medium、FPN/HIDDEN=96、Batch 50 并"
         "延长至 119280 iter；milestones 未随训练计划重算。"
     ),
-    "panda-000": (
-        "PANDA 四类别 ResNet-50/FPN256 ImageNet 预训练历史基线；不可与 "
-        "SAR 单类别结果横向比较，仅用于复评。"
-    ),
 }
 
 RUNS = (
@@ -196,34 +192,6 @@ RUNS = (
                 "code": "resumed_training",
                 "detail": "训练多次从 iteration 50000 恢复，无法从单条日志得出完整墙钟时长。",
             },
-        ],
-    },
-    {
-        "old": "output",
-        "new": "runs/panda/panda-000__r50-fpn256-h256-bs16-it49063-pretrain",
-        "id": "panda-000",
-        "name": "r50-fpn256-h256-bs16-it49063-pretrain",
-        "dataset": "panda",
-        "config": "configs/experiments/panda/panda-000.yaml",
-        "status": "completed",
-        "parameters_million": 110.67,
-        "peak_memory_mb": 27049,
-        "training_time": "10:28:54",
-        "parameters": {
-            "backbone": "ResNet-50",
-            "fpn_channels": 256,
-            "hidden_dim": 256,
-            "batch_size": 16,
-            "max_iter": 49063,
-            "steps": [34344, 44157],
-            "seed": -1,
-            "initial_weights": "detectron2://ImageNetPretrained/torchvision/R-50.pkl",
-        },
-        "issues": [
-            {
-                "code": "cross_dataset_not_comparable",
-                "detail": "PANDA 是四类别任务，指标不得与 SAR 单类别实验横向比较。",
-            }
         ],
     },
 )

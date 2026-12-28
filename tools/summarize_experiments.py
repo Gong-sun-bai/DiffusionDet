@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 PRIMARY = 'docs/reports/lpi-six-models-20261013/comparison.json'
 BLOCK_START = '<!-- experiment-summary:lpi:start -->'
 BLOCK_END = '<!-- experiment-summary:lpi:end -->'
-ID = re.compile(r'(?:yolo-)?(?:sar|lpi|panda)(?:-test)?-\d{3}')
+ID = re.compile(r'(?:(?:yolo-)?(?:sar|lpi)(?:-test)?|(?:flow|ddim)-test)-\d{3}')
 AP_KEYS = ('AP', 'AP50', 'AP75', 'APs', 'APm', 'APl')
 
 
@@ -90,12 +90,17 @@ def config_entries(root):
         e['model'] = model_name(cfg) or meta.get('NAME')
         e['seed'] = cfg.get('seed' if yolo else 'SEED')
         solver = cfg.get('SOLVER', {})
+        max_iter = solver.get('MAX_ITER')
+        epoch_iters = solver.get('EARLY_STOPPING', {}).get('EPOCH_ITERS', 0)
+        epochs = cfg.get('epochs') if yolo else None
+        if max_iter and epoch_iters > 0 and max_iter % epoch_iters == 0:
+            epochs = max_iter // epoch_iters
         e['budget'] = {'batch': cfg.get('batch') if yolo else solver.get('IMS_PER_BATCH'),
-                       'max_iter': None if yolo else solver.get('MAX_ITER'),
-                       'epochs': cfg.get('epochs') if yolo else None}
+                       'max_iter': None if yolo else max_iter, 'epochs': epochs}
         run = root / cfg['project'] / cfg['name'] if yolo else root / meta.get('OUTPUT_ROOT', './runs') / meta['DATASET'] / (identity + '__' + meta['NAME'])
         e['run_dir'] = rel(run, root)
-        e['kind'] = 'screening' if 'screen' in meta.get('NAME', '') else e['kind']
+        if path.parent == root / 'configs/experiments/test' or 'screen' in meta.get('NAME', ''):
+            e['kind'] = 'screening'
         e['evidence']['sources'] = [rel(path, root)]
         result[identity] = e
     return result
@@ -123,6 +128,11 @@ def source_files(run):
     files += sorted(run.glob('evaluations/*/result_summary.json'))
     files += sorted(run.glob('evaluations/*/evaluation.json'))
     files += sorted(run.glob('evaluations/*/flow_pilot.json'))
+    for comparison in sorted(run.glob('evaluations/*/comparison.json')):
+        files.append(comparison)
+        report = comparison.with_name('report.md')
+        if report.is_file():
+            files.append(report)
     files += sorted(run.glob('evaluations/*/report/metrics.json'))
     files += sorted(run.glob('evaluations/*/val/manifest.json'))
     files += sorted(run.glob('evaluations/*/test/manifest.json'))
@@ -228,6 +238,9 @@ def run_entry(run, base, root, fixed=None):
     if history:
         e['budget']['observed_last_iteration'] = history[-1].get('iteration')
         e['budget']['observed_last_epoch'] = history[-1].get('epoch')
+    termination = manifest.get('execution', {}).get('termination')
+    if termination:
+        e['termination'] = termination
     best_path = run / 'best_checkpoint.json'
     if best_path.is_file() and not fixed:
         b = read(best_path)
@@ -375,13 +388,6 @@ def collect(root=ROOT, previous=None):
     # Preserve documented historical observations even when their raw run is unavailable.
     archive = root / 'docs/archive/20261119/docs/实验日志.md'
     if archive.is_file():
-        if 'panda-000' in entries and 'panda-000' not in runs:
-            e = entries['panda-000']
-            e['status'] = 'completed'
-            e['metrics']['native_val']['final'] = {'AP': 0.1324}
-            e['parameters'] = {'count': None, 'million_recorded': 110.67, 'basis': 'historical_state_dict_elements_rounded_million'}
-            e['evidence']['sources'] = sorted(set(e['evidence']['sources'] + [rel(archive, root)]))
-            e['limitations'] = ['PANDA 数据与历史运行目录本机缺失；AP 来自历史记录，未重新核验。']
         if 'lpi-test-009' not in runs and 'lpi-test-009' not in entries:
             e = empty_entry('lpi-test-009')
             e.update(status='completed', dataset='lpi', model='R50', source_experiment='lpi-000',

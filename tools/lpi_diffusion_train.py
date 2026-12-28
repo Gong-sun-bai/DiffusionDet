@@ -48,16 +48,22 @@ def initialization_record(cfg, model):
 # 仅在首次预训练加载成功、首个优化步骤之前记录；恢复不覆盖也不补造指纹。
 class InitializationProvenanceMixin:
     def resume_or_load(self, resume=True):
-        result = super().resume_or_load(resume=resume)
+        initializer = getattr(self, "lpi_weight_initializer", None)
+        if initializer is not None and not resume:
+            extra = initializer(self.cfg, self.model)
+            result = None
+        else:
+            extra = {}
+            result = super().resume_or_load(resume=resume)
         path = Path(self.cfg.OUTPUT_DIR) / "lpi_initialization.json"
         # A resumed checkpoint can never stand in for the original initialization,
         # including older runs whose initialization record is absent.
         if not resume and not path.exists():
-            write_json(path, initialization_record(self.cfg, self.model))
+            write_json(path, {**initialization_record(self.cfg, self.model), **extra})
         return result
 
 
-def main():
+def main(*, initializer=None):
     pre = argparse.ArgumentParser(add_help=False)
     pre.add_argument("--preflight", type=Path, required=True)
     known, rest = pre.parse_known_args()
@@ -65,7 +71,7 @@ def main():
     native_trainer = train_net.Trainer
 
     class ProvenanceTrainer(InitializationProvenanceMixin, native_trainer):
-        pass
+        lpi_weight_initializer = staticmethod(initializer) if initializer is not None else None
 
     train_net.Trainer = ProvenanceTrainer
 

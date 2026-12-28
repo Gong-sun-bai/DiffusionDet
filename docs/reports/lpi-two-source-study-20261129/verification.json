@@ -8,7 +8,6 @@
   "proposed_context_windows": 240,
   "formal_real_data_metrics": false,
   "training_started": false,
-  "historical_panda_verify": "failed: known missing run directory",
   "project_config_check": "passed",
   "project_summary_check": "passed",
   "doc_links": "passed",

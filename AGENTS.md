@@ -17,11 +17,11 @@ python3 tools/summarize_experiments.py --check
 python3 tools/migrate_historical_runs.py --verify
 ```
 
-本机 PANDA 历史目录缺失，最后一项已知失败。明确报告缺失，不能伪造目录、静默跳过或把已完成历史实验改成 planned。保留用户已有未跟踪材料。
+历史运行缺失时记录实际状态和缺失证据。保留用户已有未跟踪材料。
 
 ## 研究目标与当前进展
 
-主线是**轻量化 DiffusionDet 用于 LPI 雷达时频信号检测**：以原生框空间扩散为对照，用标准预训练 RepViT / MobileNetV4、H128 窄 FPN / 动态头、六级参数共享降低体量。SAR 为前期筛选，PANDA 为历史探索。
+主线是**轻量化 DiffusionDet 用于 LPI 雷达时频信号检测**：以原生框空间扩散为对照，用标准预训练 RepViT / MobileNetV4、H128 窄 FPN / 动态头、六级参数共享降低体量。SAR 为前期筛选。
 
 六模型均完成 200 epochs 与 best 统一 val/test，禁止原地重跑、恢复或延长。固定主批次为 `docs/reports/lpi-six-models-20261013/comparison.json`；旧四模型报告仅为 2026-09-28 截点，不能覆盖。
 
@@ -40,7 +40,11 @@ f1 工作点六者背景均 `0/4950`，95% 单侧上限 `0.0006050153`；low_fa 
 
 SAR：`sar-006` 为固定种子 / 固定 256 基线（best AP 67.7707%）；`sar-007`～`014` 为筛选；正式 `sar-015` RepViT / `016` MNV4 best AP 67.8786% / 67.2254%，均单种子且禁止原地重跑。`sar-002` invalid；`yolo-sar-001/002/003` 仍 planned。全部历史限制查索引，不以新规则追溯修改旧运行。
 
-框空间 Flow Matching 通过 `MODEL.DiffusionDet.TRANSPORT` 选择。10% `t=0` 混采配方 `lpi-test-015` 已通过 500 框单步留出确认。`lpi-003` 在首份检查点前中止，`lpi-004` 是待启动的独立正式配置。详见[短训报告](docs/reports/lpi-flow-matching/README.md)和[实验索引](summary.json)。下一可用正式 ID 为 `lpi-005`、`yolo-lpi-004`、`sar-017`、`yolo-sar-004`。测试 ID 使用前复查配置、索引、运行目录和缓存。
+框空间 Flow Matching 通过 `MODEL.DiffusionDet.TRANSPORT` 选择。`lpi-test-015` 已通过 500 框单步留出确认。末期权重对比 `flow-test-001` 和 `ddim-test-001` 中，Flow 通过共同 loss 判据，全量 val AP 为 93.286% / 93.314%（Flow / DDIM）。 [末期权重对比](docs/FlowDet对比实验.md#结果)
+
+正式全量 `lpi-003` 完成 200 epochs（330,000 步）。其原生 best val AP 为 92.5924%，best 统一 test AP 为 92.7986%，分别比 `lpi-002` 低 0.8182 和 0.6815 个百分点。f1 背景虚警窗均为 `0/4950`，low_fa 为 Flow `13/4950`、DDIM `0/4950`。正式对照单独报告，六模型主批次锁定于 2026-10-13。 [全量 Flow 对照](docs/FlowDet对比实验.md#全量-flow-正式实验) · [实验索引](summary.json)
+
+下一正式 ID 候选为 `lpi-005`、`yolo-lpi-004`、`sar-017`、`yolo-sar-004`。测试 ID 使用前复查配置、索引、运行目录和缓存。
 
 ## 模块职责与数据流
 
@@ -68,13 +72,14 @@ evaluate_lpi.sh → lpi_evaluate.py
 | `diffusiondet/detector.py` / `head.py` / `loss.py` | 选定的框传输、动态头、匹配与损失 |
 | `diffusiondet/timm_backbone.py` / `mobilenetv4.py` | 标准 timm / 本地轻骨干适配 |
 | `detectron2/modeling/backbone/{resnet,fpn}.py` | ResNet 与 FPN |
-| `diffusiondet/dataset_mapper.py` / `datasets.py` | 映射增强，集中注册 LPI / SAR / PANDA |
+| `diffusiondet/dataset_mapper.py` / `datasets.py` | 映射增强，集中注册 LPI / SAR |
 | `configs/experiments/lpi/` / `configs/yolo/lpi/` | 当前六模型与新增独立实验配置 |
 | `tools/new_lpi_experiment.py` / `lpi_common.py` | 新 ID 克隆、动态发现、跨环境执行、身份与数据校验 |
 | `tools/lpi_train.py` / `lpi_yolo.py` | LPI 两框架预检及训练适配 |
 | `tools/lpi_predict.py` / `lpi_metrics.py` | 可追溯完整预测、统一指标与置信上限 |
 | `tools/smoke_lpi.py` / `profile_lpi_batch.py` | 独立测试 ID 的链路 / 容量验证 |
 | `tools/screen_lpi_flow.py` | 场景冻结、传输方式配对短训与留出确认 |
+| `tools/compare_lpi_transports.py` | 两种框传输的末期权重配对对比与全量 val |
 | `demo.py` | 单图 / 目录可视化与 JSON；完整权重、固定 seed、输出保护 |
 | `tools/summarize_experiments.py` | 增量统一索引、只读检查、显式文档表格刷新 |
 | `tools/report_lpi_results.py` | 固定主批次的论文汇总 / 图表，不默认改选最新评价 |
@@ -96,9 +101,9 @@ Difdet 使用本仓库 Detectron2 CPU-only `_C`；普通 ROIAlign / NMS 走 Torc
 
 LPI 固定 `LPI_COCO/`，99,000 图 / 237,600 框，五类、11 档 SNR（−10～10 dB，步长 2）、10% 纯噪声，train / val / test = 39,600 / 9,900 / 49,500。场景先划分、再展开 SNR；纯噪声 `snr_db=null`，不得赋 SNR。COCO image_root 为仓库 `LPI_COCO`，file_name 自带 `images/<split>/`；类 ID 1～5，YOLO 为 0～4。注册 `lpi_train/val/test`，保留空标注。
 
-历史数据 `SAR_COCO_ship` 为 31,783 / 7,946 张单类 ship；PANDA 历史 3,925 / 562 张四类，本机缺失。SAR YOLO 用硬链接，不能用会破坏 Ultralytics `/images/` 语义的目录软链接；不改原 COCO JSON。数据和权重不提交 Git。
+历史数据 `SAR_COCO_ship` 为 31,783 / 7,946 张单类 ship。SAR YOLO 用硬链接，不能用会破坏 Ultralytics `/images/` 语义的目录软链接；不改原 COCO JSON。数据和权重不提交 Git。
 
-LPI 固定 640、无增强、通用预训练、FP32、seed40244023。Batch 为 R50 / RepViT / MNV4 / YOLO26 / 11 / v8 = 12 / 16 / 24 / 72 / 80 / 96，可用显存预检下限 20 GiB。OOM 不自动降 Batch，不得绕过 LPI 适配用通用 YOLO 入口。
+LPI 固定 640、无增强、通用预训练、FP32。六模型主批次种子为 `40244023`，`lpi-003` 冻结配置的种子为 `1`，运行目录沿用 `seed40244023` 后缀。Batch 为 R50 / RepViT / MNV4 / YOLO26 / 11 / v8 = 12 / 16 / 24 / 72 / 80 / 96，可用显存预检下限 20 GiB。OOM 不自动降 Batch，不得绕过 LPI 适配用通用 YOLO 入口。
 
 ## 实验与证据保护
 
@@ -109,7 +114,9 @@ LPI 固定 640、无增强、通用预训练、FP32、seed40244023。Batch 为 R
 - R50 现存目录有 `_orgin` 后缀。历史评价显式 `--run-dir` 并校验身份 / 冻结配置；不重命名旧目录、不创建兼容软链接。
 - 历史 config、log、metrics、权重、预测与指纹均不可追溯改写。注释也改变实现指纹；旧报告只证明当时内部一致性，不将旧预测改标为当前源码。
 - 生成器 resume 与评价 reuse 继续严格核验实现指纹；训练恢复核验配置 / 数据 / 状态 / checkpoint 并追加源码快照。初始化指纹仅首次预训练成功加载后写入，恢复不覆盖、不补造。
-- SAR/PANDA 正式训练先提交再逐个启动；LPI 允许先训练验证再提交，保存未提交源码快照，不使用自动正式队列。
+- SAR 正式训练先提交再逐个启动。LPI 允许先验证训练再提交，保存未提交源码快照。正式实验逐个启动。
+- 单项训练或连续训练组合预计超过 2 小时，由 AI 完成配置、脚本、预检和启动说明，交由用户启动。当轮用户明确指令可授权启动指定实验。
+- 新建实验 YAML 直接列出身份、模型与初始化、数据、训练预算、学习率、采样、验证、保存及早停的关键参数，并为可调值添加中文注释。新建测试 YAML 放在 `configs/experiments/test/`，文件名和 `EXPERIMENT.ID` 一致，使用 `<前缀>-test-<三位编号>`。
 - summary 增量保留缺失历史；状态与文件可用性分开，未知为 null 并注明原因；新评价不自动替换固定六模型主批次。自动汇总失败只报告，不能改变训练完成状态。
 
 ## 验证与维护

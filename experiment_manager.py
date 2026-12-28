@@ -6,8 +6,10 @@ rules can be tested before the model environment is restored.
 
 from __future__ import annotations
 
+import ast
 import json
 import hashlib
+import math
 import os
 import platform
 import re
@@ -25,6 +27,7 @@ from typing import Any, Iterable, Mapping, Optional, Sequence
 EXPERIMENT_ID_RE = re.compile(
     r"^(?P<prefix>[a-z][a-z0-9]*)(?P<test>-test)?-\d{3}$"
 )
+LPI_TRANSPORT_TEST_ID_RE = re.compile(r"(?P<method>flow|ddim)-test-\d{3}")
 NAME_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 DATASET_RE = re.compile(r"^[a-z][a-z0-9_]*$")
 PREDICTION_FILENAME = "instances_predictions.pth"
@@ -122,7 +125,10 @@ def validate_metadata(
         raise ExperimentError("EXPERIMENT.DATASET 必须是小写 snake_case 名称。")
     id_match = EXPERIMENT_ID_RE.fullmatch(metadata.experiment_id)
     expected_prefix = metadata.dataset.split("_", 1)[0]
-    if id_match is None or id_match.group("prefix") != expected_prefix:
+    if LPI_TRANSPORT_TEST_ID_RE.fullmatch(metadata.experiment_id):
+        if metadata.dataset != "lpi":
+            raise ExperimentError("Flow/DDIM 测试编号仅用于 LPI 数据集。")
+    elif id_match is None or id_match.group("prefix") != expected_prefix:
         raise ExperimentError(
             "EXPERIMENT.ID 前缀必须与 EXPERIMENT.DATASET 的短名一致。"
         )
@@ -191,6 +197,44 @@ def validate_checkpoint_policy(cfg: Any) -> None:
         raise ExperimentError(
             "启用 TEST.BEST_CHECKPOINT 时 DATASETS.TEST 不能为空。"
         )
+
+
+def early_stopping_monitor_start(cfg: Any) -> int:
+    """Return the optimizer-step boundary before the first full monitored epoch."""
+    epoch_iters = _get(cfg, "SOLVER.EARLY_STOPPING.EPOCH_ITERS")
+    steps = _get(cfg, "SOLVER.STEPS", ())
+    if isinstance(steps, str):
+        steps = ast.literal_eval(steps)
+    last_lr_change = max(int(_get(cfg, "SOLVER.WARMUP_ITERS", 0)), *steps, 0)
+    return ((last_lr_change + epoch_iters - 1) // epoch_iters) * epoch_iters
+
+
+def validate_early_stopping_policy(cfg: Any) -> None:
+    enabled = _get(cfg, "SOLVER.EARLY_STOPPING.ENABLED", False)
+    if type(enabled) is not bool:
+        raise ExperimentError("SOLVER.EARLY_STOPPING.ENABLED 必须为布尔值。")
+    if not enabled:
+        return
+    for name in ("EPOCH_ITERS", "PATIENCE"):
+        value = _get(cfg, f"SOLVER.EARLY_STOPPING.{name}")
+        if type(value) is not int or value <= 0:
+            raise ExperimentError(f"SOLVER.EARLY_STOPPING.{name} 必须为正整数。")
+    delta = _get(cfg, "SOLVER.EARLY_STOPPING.MIN_REL_DELTA")
+    if type(delta) not in (int, float) or not math.isfinite(delta) or not 0 <= delta < 1:
+        raise ExperimentError("SOLVER.EARLY_STOPPING.MIN_REL_DELTA 必须位于 [0, 1)。")
+    if _get(cfg, "SOLVER.CHECKPOINT_RETENTION") != "latest":
+        raise ExperimentError("启用早停时，SOLVER.CHECKPOINT_RETENTION 必须为 latest。")
+    if not _get(cfg, "TEST.BEST_CHECKPOINT.ENABLED", False):
+        raise ExperimentError("启用早停时须配置验证和 best 权重。")
+    try:
+        first_epoch_end = (
+            early_stopping_monitor_start(cfg)
+            + _get(cfg, "SOLVER.EARLY_STOPPING.EPOCH_ITERS")
+        )
+    except (SyntaxError, TypeError, ValueError) as error:
+        raise ExperimentError("早停配置的学习率调度无效。") from error
+    if first_epoch_end > int(_get(cfg, "SOLVER.MAX_ITER", 0)):
+        raise ExperimentError("训练上限必须覆盖末次学习率变化后的一个完整监控 epoch。")
 
 
 def validate_training_plot_policy(cfg: Any) -> None:
@@ -262,6 +306,10 @@ def configure_experiment(
                 "--run-until-iter 必须大于 0 且不超过 SOLVER.MAX_ITER。"
             )
     validate_checkpoint_policy(cfg)
+    if mode != "evaluation" and not repeated_training:
+        validate_early_stopping_policy(cfg)
+        if run_until_iter is not None and _get(cfg, "SOLVER.EARLY_STOPPING.ENABLED", False):
+            raise ExperimentError("--run-until-iter 不能与 loss 早停同时使用。")
     validate_training_plot_policy(cfg)
 
     weights = str(_get(cfg, "MODEL.WEIGHTS", "") or "")
@@ -433,6 +481,11 @@ def _key_parameters(cfg: Any) -> dict[str, Any]:
         "DATASETS.TRAIN",
         "DATASETS.TEST",
     )
+    if _get(cfg, "SOLVER.EARLY_STOPPING.ENABLED", False):
+        keys += tuple(
+            f"SOLVER.EARLY_STOPPING.{name}"
+            for name in ("ENABLED", "EPOCH_ITERS", "PATIENCE", "MIN_REL_DELTA")
+        )
     values: dict[str, Any] = {}
     for key in keys:
         value = _get(cfg, key)
@@ -523,6 +576,7 @@ def finish_experiment(
     results: Any = None,
     error: Optional[BaseException] = None,
     status: Optional[str] = None,
+    termination: Optional[Mapping[str, Any]] = None,
 ) -> None:
     manifest_path = context.output_dir / MANIFEST_FILENAME
     if not manifest_path.is_file():
@@ -545,18 +599,20 @@ def finish_experiment(
         if error is not None
         else None
     )
+    if termination is not None:
+        payload["execution"]["termination"] = dict(termination)
     atomic_write_json(manifest_path, payload)
     if error is None and payload["status"] == "completed":
-        atomic_write_json(
-            context.output_dir / SUMMARY_FILENAME,
-            {
-                "schema_version": SUMMARY_SCHEMA_VERSION,
-                "experiment_id": context.metadata.experiment_id,
-                "status": "completed",
-                "finished_at": payload["execution"]["finished_at"],
-                "results": _json_safe(results),
-            },
-        )
+        summary = {
+            "schema_version": SUMMARY_SCHEMA_VERSION,
+            "experiment_id": context.metadata.experiment_id,
+            "status": "completed",
+            "finished_at": payload["execution"]["finished_at"],
+            "results": _json_safe(results),
+        }
+        if termination is not None:
+            summary["termination"] = dict(termination)
+        atomic_write_json(context.output_dir / SUMMARY_FILENAME, summary)
     # Index failures must never change the completed experiment's status.
     try:
         from tools.summarize_experiments import safe_refresh
